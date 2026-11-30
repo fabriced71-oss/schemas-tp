@@ -2,7 +2,7 @@
  "id": "sivdpzhy",
  "titre": "Lundi S4 – Volet roulant avec voyant de signalisation ",
  "semaine": 4,
- "updatedAt": "2026-11-30T07:35:43.983Z",
+ "updatedAt": "2026-11-30T07:36:46.655Z",
  "els": [
   {
    "id": "o8kjuz89",
@@ -261,50 +261,48 @@
  "orient": {},
  "binomes": [
   [
-   "hzzonox3",
-   "s5bas3jo"
+   "wp1yz0j8",
+   "4wksj1km"
   ],
   [
-   "568xt5xk",
-   "wp1yz0j8"
-  ],
-  [
-   "s3dk4zyb",
-   "oddzc9v7"
-  ],
-  [
-   "fkbv2aoa",
-   "k07b6fxi"
-  ],
-  [
-   "t2ffd34e",
-   "uxin4zqx"
-  ],
-  [
-   "bdbw7d8a",
-   "nqqsciba"
+   "3peivxaw",
+   "fkbv2aoa"
   ],
   [
    "y3oh8f93",
    "368ocbqw"
   ],
   [
-   "3peivxaw",
+   "hzzonox3",
+   "k07b6fxi"
+  ],
+  [
+   "bdbw7d8a",
+   "nqqsciba"
+  ],
+  [
+   "9c14r03q",
+   "oddzc9v7"
+  ],
+  [
+   "uxin4zqx",
+   "568xt5xk"
+  ],
+  [
+   "s5bas3jo",
    "lyz74ymn"
   ],
   [
-   "fu4p2hsi",
-   "9c14r03q"
-  ],
-  [
-   "4wksj1km",
+   "t2ffd34e",
    "qoguj9ly"
   ]
  ],
- "binomesAt": "2026-11-30T07:35:23.981Z",
+ "binomesAt": "2026-11-30T07:36:26.654Z",
  "absents": [
   "0059pcjo",
   "hlkx9j5w",
-  "02lba9t5"
+  "02lba9t5",
+  "s3dk4zyb",
+  "fu4p2hsi"
  ]
 }
