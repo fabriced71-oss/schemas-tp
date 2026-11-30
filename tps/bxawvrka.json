@@ -2,8 +2,28 @@
  "id": "bxawvrka",
  "titre": "Mardi S4 – TP",
  "semaine": 4,
- "updatedAt": "2026-11-30T13:37:40.611Z",
+ "updatedAt": "2026-11-30T13:42:15.517Z",
  "els": [
+  {
+   "id": "al2fed3k",
+   "k": "wire",
+   "color": "m12",
+   "style": "line",
+   "pts": [
+    [
+     240,
+     595
+    ],
+    [
+     730,
+     595
+    ],
+    [
+     730,
+     335
+    ]
+   ]
+  },
   {
    "id": "0excgdwb",
    "k": "comp",
@@ -90,6 +110,61 @@
    "w": 16.27810650887574,
    "rot": 0,
    "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "yjdjpl0u",
+   "k": "comp",
+   "type": "hublot",
+   "cx": 750,
+   "cy": 300,
+   "w": 100,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "tzvbbt4j",
+   "k": "comp",
+   "type": "O_vv",
+   "cx": 350,
+   "cy": 555,
+   "w": 100,
+   "rot": 0,
+   "label": "VV1",
+   "showLabel": true
+  },
+  {
+   "id": "xraxhg0e",
+   "k": "comp",
+   "type": "O_bp",
+   "cx": 590,
+   "cy": 555,
+   "w": 100,
+   "rot": 0,
+   "label": "BP1",
+   "showLabel": true
+  },
+  {
+   "id": "ogskwk79",
+   "k": "comp",
+   "type": "boite",
+   "cx": 500,
+   "cy": 405,
+   "w": 100,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
+  },
+  {
+   "id": "xz05i3y1",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 375,
+   "cy": 285,
+   "w": 110,
+   "rot": 0,
+   "label": "L2",
    "showLabel": true
   }
  ],
