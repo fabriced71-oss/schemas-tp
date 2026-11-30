@@ -2,7 +2,7 @@
  "id": "t83xp856",
  "titre": "Mercredi S4 – TP arrêt d'urgence MX et MN",
  "semaine": 4,
- "updatedAt": "2026-11-30T18:04:11.085Z",
+ "updatedAt": "2026-11-30T18:06:40.659Z",
  "els": [
   {
    "id": "lr8p0uq6",
@@ -129,8 +129,8 @@
    "id": "53ke7s8n",
    "k": "comp",
    "type": "AUp",
-   "cx": 600,
-   "cy": 545,
+   "cx": 445,
+   "cy": 550,
    "w": 90,
    "rot": 0,
    "label": "AU1",
@@ -151,7 +151,7 @@
    "id": "4a2mohvp",
    "k": "comp",
    "type": "lampe",
-   "cx": 705,
+   "cx": 645,
    "cy": 150,
    "w": 110,
    "rot": 0,
