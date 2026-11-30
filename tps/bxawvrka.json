@@ -2,7 +2,7 @@
  "id": "bxawvrka",
  "titre": "Mardi S4 – TP moulure BP et VV ",
  "semaine": 4,
- "updatedAt": "2026-11-30T18:12:18.625Z",
+ "updatedAt": "2026-11-30T18:14:02.005Z",
  "els": [
   {
    "id": "al2fed3k",
@@ -116,8 +116,8 @@
    "id": "yjdjpl0u",
    "k": "comp",
    "type": "hublot",
-   "cx": 765,
-   "cy": 340,
+   "cx": 715,
+   "cy": 285,
    "w": 189,
    "rot": 0,
    "label": "L1",
@@ -160,8 +160,8 @@
    "id": "wnx8tkr9",
    "k": "comp",
    "type": "TLe",
-   "cx": 760,
-   "cy": 295,
+   "cx": 510,
+   "cy": 355,
    "w": 35,
    "rot": 0,
    "label": "TL1",
@@ -210,13 +210,13 @@
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Télérupteur</td><td>TL2</td></tr><tr><td class=\"n\">1</td><td>Châssis 3 rangées</td><td>CH1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP2</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient Oteo</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Poussoir Oteo</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Prise 2P+T Oteo</td><td>PC1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur de branchement 500 mA</td><td>DB1</td></tr><tr><td class=\"n\">1</td><td>Panneau de contrôle (GTL)</td><td>GTL1</td></tr><tr><td class=\"n\">1</td><td>Hublot étanche</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Télérupteur encastrable</td><td>TL1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage. Moulures : 16×12 (1 tronçon).</p>",
-  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 par télérupteur TL1 depuis 1 bouton poussoir (BP1).</li><li>Réaliser le câblage : circuit prise de courant commandé 2P+T : PC1.depuis VV1&nbsp;</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1 et D2.</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 par télérupteur TL1 et TL2 depuis 2 boutons poussoirs (BP1 et BP2).</li><li>Réaliser le câblage : circuit prise de courant 2P+T : PC1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1 et D2.</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr><tr><td>Prises 16 A</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>5 socles maxi</td></tr><tr><td>Prises 16 A</td><td>2,5 mm²</td><td>Disjoncteur 20 A</td><td>8 socles maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
   "edited": true,
   "gen": {
    "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Télérupteur</td><td>TL2</td></tr><tr><td class=\"n\">1</td><td>Châssis 3 rangées</td><td>CH1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP2</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient Oteo</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Poussoir Oteo</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Prise 2P+T Oteo</td><td>PC1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur de branchement 500 mA</td><td>DB1</td></tr><tr><td class=\"n\">1</td><td>Panneau de contrôle (GTL)</td><td>GTL1</td></tr><tr><td class=\"n\">1</td><td>Hublot étanche</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Télérupteur encastrable</td><td>TL1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage. Moulures : 16×12 (1 tronçon).</p>",
-   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 par télérupteur TL1 depuis 1 bouton poussoir (BP1).</li><li>Réaliser le câblage : circuit prise de courant 2P+T : PC1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1 et D2.</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 par télérupteur TL1 et TL2 depuis 2 boutons poussoirs (BP1 et BP2).</li><li>Réaliser le câblage : circuit prise de courant 2P+T : PC1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1 et D2.</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr><tr><td>Prises 16 A</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>5 socles maxi</td></tr><tr><td>Prises 16 A</td><td>2,5 mm²</td><td>Disjoncteur 20 A</td><td>8 socles maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {}
@@ -227,10 +227,118 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "bdbw7d8a",
+   "s3dk4zyb"
+  ],
+  [
+   "uxin4zqx",
+   "k07b6fxi"
+  ],
+  [
+   "0059pcjo",
+   "3peivxaw"
+  ],
+  [
+   "fkbv2aoa",
+   "s5bas3jo"
+  ],
+  [
+   "fu4p2hsi",
+   "568xt5xk"
+  ],
+  [
+   "nqqsciba",
+   "lyz74ymn"
+  ],
+  [
+   "02lba9t5",
+   "4wksj1km"
+  ],
+  [
+   "368ocbqw",
+   "y3oh8f93"
+  ],
+  [
+   "qoguj9ly",
+   "wp1yz0j8"
+  ],
+  [
+   "oddzc9v7",
+   "9c14r03q"
+  ],
+  [
+   "t2ffd34e",
+   "hlkx9j5w"
+  ],
+  [
+   "hzzonox3"
+  ]
+ ],
+ "binomesAt": "2026-11-30T18:13:37.709Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
+ "defis": [
+  [
+   [
+    "oddzc9v7",
+    "9c14r03q"
+   ],
+   [
+    "fkbv2aoa",
+    "s5bas3jo"
+   ]
+  ],
+  [
+   [
+    "0059pcjo",
+    "3peivxaw"
+   ],
+   [
+    "bdbw7d8a",
+    "s3dk4zyb"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi",
+    "568xt5xk"
+   ],
+   [
+    "02lba9t5",
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "nqqsciba",
+    "lyz74ymn"
+   ],
+   [
+    "368ocbqw",
+    "y3oh8f93"
+   ]
+  ],
+  [
+   [
+    "t2ffd34e",
+    "hlkx9j5w"
+   ],
+   [
+    "hzzonox3"
+   ]
+  ],
+  [
+   [
+    "qoguj9ly",
+    "wp1yz0j8"
+   ],
+   [
+    "uxin4zqx",
+    "k07b6fxi"
+   ]
+  ]
+ ],
+ "defisAt": "2026-11-30T18:13:42.002Z",
  "challenge": null
 }
