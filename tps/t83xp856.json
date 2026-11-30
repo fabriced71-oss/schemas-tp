@@ -1,0 +1,139 @@
+{
+ "id": "t83xp856",
+ "titre": "Mercredi S4 – TP",
+ "semaine": 4,
+ "updatedAt": "2026-11-30T14:47:11.309Z",
+ "els": [],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": [
+  [
+   "fkbv2aoa",
+   "y3oh8f93"
+  ],
+  [
+   "0059pcjo",
+   "4wksj1km"
+  ],
+  [
+   "568xt5xk",
+   "t2ffd34e"
+  ],
+  [
+   "02lba9t5",
+   "oddzc9v7"
+  ],
+  [
+   "nqqsciba",
+   "hlkx9j5w"
+  ],
+  [
+   "3peivxaw",
+   "wp1yz0j8"
+  ],
+  [
+   "368ocbqw",
+   "s3dk4zyb"
+  ],
+  [
+   "lyz74ymn",
+   "s5bas3jo"
+  ],
+  [
+   "fu4p2hsi",
+   "uxin4zqx"
+  ],
+  [
+   "k07b6fxi",
+   "bdbw7d8a"
+  ],
+  [
+   "hzzonox3",
+   "qoguj9ly"
+  ],
+  [
+   "9c14r03q"
+  ]
+ ],
+ "binomesAt": "2026-11-30T14:46:51.308Z",
+ "absents": [],
+ "defis": [
+  [
+   [
+    "3peivxaw",
+    "wp1yz0j8"
+   ],
+   [
+    "nqqsciba",
+    "hlkx9j5w"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "s5bas3jo"
+   ],
+   [
+    "hzzonox3",
+    "qoguj9ly"
+   ]
+  ],
+  [
+   [
+    "368ocbqw",
+    "s3dk4zyb"
+   ],
+   [
+    "568xt5xk",
+    "t2ffd34e"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi",
+    "uxin4zqx"
+   ],
+   [
+    "02lba9t5",
+    "oddzc9v7"
+   ]
+  ],
+  [
+   [
+    "9c14r03q"
+   ],
+   [
+    "0059pcjo",
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "k07b6fxi",
+    "bdbw7d8a"
+   ],
+   [
+    "fkbv2aoa",
+    "y3oh8f93"
+   ]
+  ]
+ ],
+ "defisAt": "2026-11-30T14:46:51.308Z",
+ "challenge": {
+  "cfg": {
+   "p": 3,
+   "e": 2,
+   "t": 15,
+   "dur": 20
+  },
+  "res": {},
+  "start": {}
+ }
+}
