@@ -2,8 +2,163 @@
  "id": "t83xp856",
  "titre": "Mercredi S4 – TP",
  "semaine": 4,
- "updatedAt": "2026-11-30T14:56:11.732Z",
- "els": [],
+ "updatedAt": "2026-11-30T15:18:59.565Z",
+ "els": [
+  {
+   "id": "lr8p0uq6",
+   "k": "comp",
+   "type": "chassis",
+   "cx": 150,
+   "cy": 525,
+   "w": 260,
+   "rot": 0,
+   "label": "CH1",
+   "showLabel": true
+  },
+  {
+   "id": "huex7524",
+   "k": "comp",
+   "type": "GTL",
+   "cx": 140,
+   "cy": 160,
+   "w": 220,
+   "rot": 0,
+   "label": "GTL1",
+   "showLabel": true
+  },
+  {
+   "id": "7kyklj64",
+   "k": "comp",
+   "type": "linky",
+   "cx": 100,
+   "cy": 155,
+   "w": 103,
+   "rot": 0,
+   "label": "CPT1",
+   "showLabel": true
+  },
+  {
+   "id": "iy7rqytu",
+   "k": "comp",
+   "type": "DB",
+   "cx": 195,
+   "cy": 155,
+   "w": 62,
+   "rot": 0,
+   "label": "DB1",
+   "showLabel": true
+  },
+  {
+   "id": "c5no1d1i",
+   "k": "comp",
+   "type": "I2",
+   "cx": 85.87412587412588,
+   "cy": 395.7272727272727,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "fet6c0ml",
+   "k": "comp",
+   "type": "I2",
+   "cx": 85.87412587412588,
+   "cy": 524.8181818181818,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "lspu3gf9",
+   "k": "comp",
+   "type": "MXmod",
+   "cx": 108.77622377622379,
+   "cy": 395.7272727272727,
+   "w": 9.160839160839162,
+   "rot": 0,
+   "label": "MX1",
+   "showLabel": true
+  },
+  {
+   "id": "fwjatxxs",
+   "k": "comp",
+   "type": "MNmod",
+   "cx": 108.77622377622379,
+   "cy": 524.8181818181818,
+   "w": 9.160839160839162,
+   "rot": 0,
+   "label": "MN1",
+   "showLabel": true
+  },
+  {
+   "id": "4189b9i2",
+   "k": "comp",
+   "type": "D2",
+   "cx": 131.67832167832168,
+   "cy": 395.7272727272727,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "4d35upgt",
+   "k": "comp",
+   "type": "D2",
+   "cx": 131.67832167832168,
+   "cy": 524.8181818181818,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "w7hkyas5",
+   "k": "comp",
+   "type": "boite",
+   "cx": 520,
+   "cy": 365,
+   "w": 100,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
+  },
+  {
+   "id": "53ke7s8n",
+   "k": "comp",
+   "type": "AUp",
+   "cx": 600,
+   "cy": 545,
+   "w": 90,
+   "rot": 0,
+   "label": "AU1",
+   "showLabel": true
+  },
+  {
+   "id": "sskh0qau",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 480,
+   "cy": 150,
+   "w": 110,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "4a2mohvp",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 705,
+   "cy": 150,
+   "w": 110,
+   "rot": 0,
+   "label": "L2",
+   "showLabel": true
+  }
+ ],
  "tab": [],
  "fond": true,
  "tp": null,
@@ -128,9 +283,9 @@
  "defisAt": "2026-11-30T14:46:51.308Z",
  "challenge": {
   "cfg": {
-   "p": 3,
-   "e": 2,
-   "t": 15,
+   "p": 6,
+   "e": 0,
+   "t": 14,
    "dur": 20
   },
   "res": {},
