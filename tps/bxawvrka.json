@@ -1,0 +1,34 @@
+{
+ "id": "bxawvrka",
+ "titre": "Mardi S4 – TP",
+ "semaine": 4,
+ "updatedAt": "2026-11-30T13:32:16.682Z",
+ "els": [
+  {
+   "id": "0excgdwb",
+   "k": "comp",
+   "type": "chassis",
+   "cx": 145,
+   "cy": 505,
+   "w": 260,
+   "rot": 0,
+   "label": "CH1",
+   "showLabel": true
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null
+}
