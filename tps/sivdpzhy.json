@@ -2,7 +2,7 @@
  "id": "sivdpzhy",
  "titre": "Lundi S4 – Volet roulant avec voyant de signalisation ",
  "semaine": 4,
- "updatedAt": "2026-11-30T09:59:37.479Z",
+ "updatedAt": "2026-11-30T10:11:37.048Z",
  "els": [
   {
    "id": "o8kjuz89",
@@ -306,5 +306,58 @@
   "0059pcjo",
   "hlkx9j5w",
   "fu4p2hsi"
- ]
+ ],
+ "defis": [
+  [
+   [
+    "368ocbqw",
+    "t2ffd34e"
+   ],
+   [
+    "oddzc9v7",
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "uxin4zqx",
+    "3peivxaw"
+   ],
+   [
+    "9c14r03q",
+    "s5bas3jo"
+   ]
+  ],
+  [
+   [
+    "y3oh8f93",
+    "fkbv2aoa"
+   ],
+   [
+    "qoguj9ly",
+    "568xt5xk"
+   ]
+  ],
+  [
+   [
+    "nqqsciba",
+    "hzzonox3"
+   ],
+   [
+    "02lba9t5",
+    "s3dk4zyb"
+   ]
+  ],
+  [
+   [
+    "bdbw7d8a",
+    "k07b6fxi"
+   ],
+   [
+    "wp1yz0j8",
+    "lyz74ymn"
+   ]
+  ]
+ ],
+ "defisAt": "2026-11-30T10:11:17.045Z"
 }
