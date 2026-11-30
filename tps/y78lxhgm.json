@@ -2,7 +2,7 @@
  "id": "y78lxhgm",
  "titre": "Lundi S4 – contacteur jour nuit pour ECS avec horloge ",
  "semaine": 4,
- "updatedAt": "2026-11-27T12:47:57.424Z",
+ "updatedAt": "2026-11-30T07:09:41.157Z",
  "els": [
   {
    "id": "e8lshcy8",
@@ -215,7 +215,10 @@
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li><li><span style=\"font-size: 10.5pt;\">Réaliser le câblage : la commande volet roulant VR1 sur L1, L2 qui simulera la montée sur L1 et la descente sur L2</span></li><li><span style=\"font-size: 10.5pt;\">Réaliser le câblage : L3 qui simulera le fonctionnement du </span>chauffe<span style=\"font-size: 10.5pt;\">&nbsp;eau sur la </span>Sortie<span style=\"font-size: 10.5pt;\">&nbsp;de </span>câble<span style=\"font-size: 10.5pt;\">&nbsp;SC1.</span><br></li><li>Réaliser le câblage : commande du contacteur KM1 depuis Le contact Enedis C1C2, qui sera remplacer par l'installation d'une horloge régler sur 23h a 6h du matin pour les heures creuses.</li><li>Réaliser le câblage : raccordement de la sortie de câble SC1 avec connecteurs automatique souple rigide . qui sera le raccordement chauffe eau.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1, D2 et D3</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (17 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours au choix .</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tbody><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>ECS</td><td>&nbsp; &nbsp; &nbsp;mm²</td><td>Disjoncteur &nbsp; &nbsp; &nbsp;A</td><td><br></td></tr><tr><td>Volet roulant</td><td>&nbsp; &nbsp; &nbsp;mm²</td><td>Disjoncteur &nbsp; &nbsp; &nbsp;A</td><td>—</td></tr></tbody></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
-  "edited": true
+  "edited": true,
+  "pages": {
+   "enonce": true
+  }
  },
  "uni": [],
  "multi": [],
