@@ -2,17 +2,94 @@
  "id": "bxawvrka",
  "titre": "Mardi S4 – TP",
  "semaine": 4,
- "updatedAt": "2026-11-30T13:32:16.682Z",
+ "updatedAt": "2026-11-30T13:37:40.611Z",
  "els": [
   {
    "id": "0excgdwb",
    "k": "comp",
    "type": "chassis",
-   "cx": 145,
-   "cy": 505,
-   "w": 260,
+   "cx": 125,
+   "cy": 545,
+   "w": 231,
    "rot": 0,
    "label": "CH1",
+   "showLabel": true
+  },
+  {
+   "id": "pqzsrlwn",
+   "k": "comp",
+   "type": "GTL",
+   "cx": 125,
+   "cy": 170,
+   "w": 220,
+   "rot": 0,
+   "label": "GTL1",
+   "showLabel": true
+  },
+  {
+   "id": "0n5c4scg",
+   "k": "comp",
+   "type": "linky",
+   "cx": 85,
+   "cy": 170,
+   "w": 107,
+   "rot": 0,
+   "label": "CPT1",
+   "showLabel": true
+  },
+  {
+   "id": "hzkzerae",
+   "k": "comp",
+   "type": "DB",
+   "cx": 180,
+   "cy": 160,
+   "w": 56,
+   "rot": 0,
+   "label": "DB1",
+   "showLabel": true
+  },
+  {
+   "id": "0aazcmtg",
+   "k": "comp",
+   "type": "I2",
+   "cx": 51.74852071005917,
+   "cy": 430.1461538461538,
+   "w": 32.55621301775148,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "e411wwxc",
+   "k": "comp",
+   "type": "I2",
+   "cx": 51.74852071005917,
+   "cy": 544.8384615384615,
+   "w": 32.55621301775148,
+   "rot": 0,
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "5i16ayhv",
+   "k": "comp",
+   "type": "D2",
+   "cx": 76.16568047337279,
+   "cy": 430.1461538461538,
+   "w": 16.27810650887574,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "dqkybw3l",
+   "k": "comp",
+   "type": "D2",
+   "cx": 76.16568047337279,
+   "cy": 544.8384615384615,
+   "w": 16.27810650887574,
+   "rot": 0,
+   "label": "D2",
    "showLabel": true
   }
  ],
