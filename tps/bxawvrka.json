@@ -2,7 +2,7 @@
  "id": "bxawvrka",
  "titre": "Mardi S4 – TP moulure BP et VV ",
  "semaine": 4,
- "updatedAt": "2026-11-30T18:11:03.608Z",
+ "updatedAt": "2026-11-30T18:12:18.625Z",
  "els": [
   {
    "id": "al2fed3k",
@@ -11,16 +11,16 @@
    "style": "line",
    "pts": [
     [
-     240,
-     695
+     235,
+     585
     ],
     [
-     730,
-     695
+     725,
+     585
     ],
     [
-     730,
-     435
+     725,
+     325
     ]
    ]
   },
@@ -127,8 +127,8 @@
    "id": "tzvbbt4j",
    "k": "comp",
    "type": "O_vv",
-   "cx": 350,
-   "cy": 655,
+   "cx": 410,
+   "cy": 545,
    "w": 100,
    "rot": 0,
    "label": "VV1",
@@ -138,8 +138,8 @@
    "id": "xraxhg0e",
    "k": "comp",
    "type": "O_bp",
-   "cx": 565,
-   "cy": 650,
+   "cx": 550,
+   "cy": 545,
    "w": 100,
    "rot": 0,
    "label": "BP1",
@@ -171,8 +171,8 @@
    "id": "my1rf6g7",
    "k": "comp",
    "type": "O_prise",
-   "cx": 695,
-   "cy": 735,
+   "cx": 675,
+   "cy": 625,
    "w": 100,
    "rot": 0,
    "label": "PC1",
@@ -182,9 +182,9 @@
    "id": "hjkvqfjo",
    "k": "comp",
    "type": "BP",
-   "cx": 395,
-   "cy": 490,
-   "w": 90,
+   "cx": 320,
+   "cy": 500,
+   "w": 74,
    "rot": 0,
    "label": "BP2",
    "showLabel": true
