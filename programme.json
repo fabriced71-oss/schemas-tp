@@ -701,7 +701,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-01T09:23:10.142Z",
+ "updatedAt": "2026-12-01T09:27:10.227Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -759,7 +759,8 @@
    "desc": "Schémas tableau, commande, puissance et filaire, questions de synthèse, auto-évaluation (zones de dessin sur tablette ou ordinateur).",
    "bundled": "appli_salon",
    "vis": true,
-   "url": "https://eidf-applis.netlify.app/applis/salon-coiffure.html"
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/tp-a-distance-salon-de-coiffure.html",
+   "slug": "tp-a-distance-salon-de-coiffure"
   },
   {
    "id": "app_hub",
