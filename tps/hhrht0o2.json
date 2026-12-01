@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-01T09:35:59.492Z",
+ "updatedAt": "2026-12-01T10:20:08.601Z",
  "els": [
   {
    "id": "e44krowi",
@@ -169,7 +169,12 @@
   },
   "res": {
    "3peivxaw|uxin4zqx": {
-    "p": 1
+    "p": 6,
+    "t": 27
+   },
+   "bdbw7d8a|k07b6fxi": {
+    "p": 6,
+    "t": 14
    }
   },
   "start": {}
