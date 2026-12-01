@@ -2,28 +2,17 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-01T13:16:41.648Z",
+ "updatedAt": "2026-12-01T18:37:08.410Z",
  "els": [
   {
-   "id": "e44krowi",
+   "id": "allxe5ol",
    "k": "comp",
-   "type": "BDE",
-   "cx": 525,
-   "cy": 205,
-   "w": 140,
+   "type": "chassis",
+   "cx": 135,
+   "cy": 510,
+   "w": 260,
    "rot": 0,
-   "label": "B1",
-   "showLabel": true
-  },
-  {
-   "id": "3o0n1pmt",
-   "k": "comp",
-   "type": "hublot",
-   "cx": 290,
-   "cy": 195,
-   "w": 100,
-   "rot": 0,
-   "label": "L1",
+   "label": "CH1",
    "showLabel": true
   },
   {
@@ -36,6 +25,83 @@
    "rot": 0,
    "label": "BP1",
    "showLabel": true
+  },
+  {
+   "id": "mnuyhq4o",
+   "k": "comp",
+   "type": "I2",
+   "cx": 52.55244755244756,
+   "cy": 380.7272727272727,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "9ls8kzf4",
+   "k": "comp",
+   "type": "I2",
+   "cx": 52.55244755244756,
+   "cy": 509.8181818181818,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "9iegz6l4",
+   "k": "comp",
+   "type": "D2",
+   "cx": 80.03496503496504,
+   "cy": 380.7272727272727,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "ozyr51kd",
+   "k": "comp",
+   "type": "D2",
+   "cx": 80.03496503496504,
+   "cy": 509.8181818181818,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "y7gfaa4t",
+   "k": "comp",
+   "type": "KM",
+   "cx": 98.35664335664336,
+   "cy": 380.7272727272727,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "KM1",
+   "showLabel": true
+  },
+  {
+   "id": "1suexqjs",
+   "k": "comp",
+   "type": "KM",
+   "cx": 116.67832167832168,
+   "cy": 380.7272727272727,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "KM2",
+   "showLabel": true
+  },
+  {
+   "id": "p1b4c3d4",
+   "k": "comp",
+   "type": "boite",
+   "cx": 555,
+   "cy": 315,
+   "w": 144,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
   }
  ],
  "tab": [],
@@ -169,20 +235,7 @@
   },
   "res": {
    "3peivxaw|uxin4zqx": {
-    "p": 6,
-    "t": 27
-   },
-   "bdbw7d8a|k07b6fxi": {
-    "p": 6,
-    "t": 14
-   },
-   "hzzonox3|nqqsciba": {
-    "p": 6,
-    "t": 34
-   },
-   "9c14r03q|s5bas3jo": {
-    "p": 6,
-    "t": 23
+    "p": 1
    }
   },
   "start": {}
