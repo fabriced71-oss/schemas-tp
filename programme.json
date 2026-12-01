@@ -701,7 +701,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-01T08:44:48.723Z",
+ "updatedAt": "2026-12-01T09:23:10.142Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -758,10 +758,20 @@
    "type": "TP à distance",
    "desc": "Schémas tableau, commande, puissance et filaire, questions de synthèse, auto-évaluation (zones de dessin sur tablette ou ordinateur).",
    "bundled": "appli_salon",
+   "vis": true,
+   "url": "https://eidf-applis.netlify.app/applis/salon-coiffure.html"
+  },
+  {
+   "id": "app_hub",
+   "titre": "Page des applis EIDF (liens à toucher)",
+   "type": "Autre",
+   "desc": "Une seule page avec toutes les applis : scannez-la une fois, puis touchez l’appli voulue.",
+   "url": "https://eidf-applis.netlify.app/",
    "vis": true
   }
  ],
  "appsInstalled": [
-  "app_salon"
+  "app_salon",
+  "app_hub"
  ]
 }
