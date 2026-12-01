@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-01T20:38:45.314Z",
+ "updatedAt": "2026-12-01T20:39:55.988Z",
  "els": [
   {
    "id": "allxe5ol",
@@ -135,8 +135,8 @@
    "id": "sbjziw74",
    "k": "comp",
    "type": "M_bob_km",
-   "cx": 650,
-   "cy": 310,
+   "cx": 610,
+   "cy": 315,
    "w": 65,
    "rot": 0,
    "label": "KM1",
@@ -162,6 +162,28 @@
    "w": 57,
    "rot": 0,
    "label": "HP1",
+   "showLabel": true
+  },
+  {
+   "id": "8ixg83x4",
+   "k": "comp",
+   "type": "M_lampe",
+   "cx": 875,
+   "cy": 315,
+   "w": 52,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "qw29m3wu",
+   "k": "comp",
+   "type": "M_lampe",
+   "cx": 995,
+   "cy": 310,
+   "w": 52,
+   "rot": 0,
+   "label": "L2",
    "showLabel": true
   }
  ],
