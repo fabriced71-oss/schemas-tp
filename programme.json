@@ -701,7 +701,7 @@
    ]
   }
  ],
- "updatedAt": "2026-11-30T13:49:25.554Z",
+ "updatedAt": "2026-12-01T08:44:48.723Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -750,5 +750,18 @@
   "carnet_24",
   "carnet_25",
   "carnet_26"
+ ],
+ "apps": [
+  {
+   "id": "app_salon",
+   "titre": "TP à distance – Salon de coiffure",
+   "type": "TP à distance",
+   "desc": "Schémas tableau, commande, puissance et filaire, questions de synthèse, auto-évaluation (zones de dessin sur tablette ou ordinateur).",
+   "bundled": "appli_salon",
+   "vis": true
+  }
+ ],
+ "appsInstalled": [
+  "app_salon"
  ]
 }
