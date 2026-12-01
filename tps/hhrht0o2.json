@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-11-30T20:51:32.365Z",
+ "updatedAt": "2026-12-01T07:33:05.109Z",
  "els": [
   {
    "id": "e44krowi",
@@ -47,10 +47,127 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "368ocbqw",
+   "wp1yz0j8"
+  ],
+  [
+   "fu4p2hsi",
+   "y3oh8f93"
+  ],
+  [
+   "02lba9t5",
+   "568xt5xk"
+  ],
+  [
+   "9c14r03q",
+   "oddzc9v7"
+  ],
+  [
+   "lyz74ymn",
+   "k07b6fxi"
+  ],
+  [
+   "3peivxaw",
+   "qoguj9ly"
+  ],
+  [
+   "bdbw7d8a",
+   "hzzonox3"
+  ],
+  [
+   "nqqsciba",
+   "uxin4zqx"
+  ],
+  [
+   "s3dk4zyb",
+   "4wksj1km"
+  ],
+  [
+   "s5bas3jo",
+   "0059pcjo"
+  ],
+  [
+   "fkbv2aoa",
+   "t2ffd34e"
+  ],
+  [
+   "hlkx9j5w"
+  ]
+ ],
+ "binomesAt": "2026-12-01T07:32:43.567Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
- "challenge": null
+ "defis": [
+  [
+   [
+    "s3dk4zyb",
+    "4wksj1km"
+   ],
+   [
+    "s5bas3jo",
+    "0059pcjo"
+   ]
+  ],
+  [
+   [
+    "fkbv2aoa",
+    "t2ffd34e"
+   ],
+   [
+    "368ocbqw",
+    "wp1yz0j8"
+   ]
+  ],
+  [
+   [
+    "9c14r03q",
+    "oddzc9v7"
+   ],
+   [
+    "fu4p2hsi",
+    "y3oh8f93"
+   ]
+  ],
+  [
+   [
+    "nqqsciba",
+    "uxin4zqx"
+   ],
+   [
+    "02lba9t5",
+    "568xt5xk"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "k07b6fxi"
+   ],
+   [
+    "3peivxaw",
+    "qoguj9ly"
+   ]
+  ],
+  [
+   [
+    "bdbw7d8a",
+    "hzzonox3"
+   ],
+   [
+    "hlkx9j5w"
+   ]
+  ]
+ ],
+ "defisAt": "2026-12-01T07:32:45.107Z",
+ "challenge": {
+  "cfg": {
+   "p": 6,
+   "e": 0,
+   "t": 14,
+   "dur": 20
+  },
+  "res": {},
+  "start": {}
+ }
 }
