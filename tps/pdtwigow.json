@@ -2,7 +2,7 @@
  "id": "pdtwigow",
  "titre": "Schema chauffe eau 2",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:26:38.761Z",
+ "updatedAt": "2026-12-02T08:27:37.598Z",
  "els": [
   {
    "id": "htrhlp5t",
@@ -374,6 +374,209 @@
      180
     ]
    ]
+  },
+  {
+   "id": "sky6sah4",
+   "k": "comp",
+   "type": "PL_ce_sd",
+   "cx": 362,
+   "cy": 561.5,
+   "w": 844,
+   "rot": 0,
+   "label": "",
+   "showLabel": false
+  },
+  {
+   "id": "iayu4fm7",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     185,
+     270
+    ],
+    [
+     185,
+     205
+    ]
+   ]
+  },
+  {
+   "id": "xe9h2ihp",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     120,
+     270
+    ],
+    [
+     120,
+     210
+    ]
+   ]
+  },
+  {
+   "id": "xh4ql3th",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     120,
+     495
+    ],
+    [
+     120,
+     930
+    ],
+    [
+     190,
+     930
+    ]
+   ]
+  },
+  {
+   "id": "foptmgrk",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     490
+    ],
+    [
+     190,
+     570
+    ]
+   ]
+  },
+  {
+   "id": "kl8dmccg",
+   "k": "wire",
+   "color": "orange",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     705
+    ],
+    [
+     190,
+     795
+    ]
+   ]
+  },
+  {
+   "id": "g3cpnoy0",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     205
+    ],
+    [
+     615,
+     205
+    ],
+    [
+     615,
+     245
+    ]
+   ]
+  },
+  {
+   "id": "ksnl9kw1",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     120,
+     210
+    ],
+    [
+     545,
+     210
+    ],
+    [
+     545,
+     245
+    ]
+   ]
+  },
+  {
+   "id": "4hvdf5ls",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     545,
+     455
+    ],
+    [
+     545,
+     530
+    ]
+   ]
+  },
+  {
+   "id": "d7xt82z6",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     545,
+     670
+    ],
+    [
+     545,
+     940
+    ],
+    [
+     615,
+     940
+    ]
+   ]
+  },
+  {
+   "id": "y0v7n2ee",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     615,
+     455
+    ],
+    [
+     615,
+     535
+    ]
+   ]
+  },
+  {
+   "id": "o73b4y7w",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     615,
+     675
+    ],
+    [
+     615,
+     825
+    ]
+   ]
   }
  ],
  "tab": [],
@@ -385,7 +588,7 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {
-  "els": "land"
+  "els": "port"
  },
  "binomes": null,
  "binomesAt": null,
