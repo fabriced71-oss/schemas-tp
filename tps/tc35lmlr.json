@@ -2,18 +2,27 @@
  "id": "tc35lmlr",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:31:42.307Z",
+ "updatedAt": "2026-12-02T08:32:50.371Z",
  "els": [
   {
    "id": "2qa1av3g",
    "k": "comp",
    "type": "PL_ce_td",
-   "cx": 391.5,
+   "cx": 386.5,
    "cy": 602,
    "w": 763,
    "rot": 0,
    "label": "",
    "showLabel": false
+  },
+  {
+   "id": "le2rgfva",
+   "k": "text",
+   "x": 100,
+   "y": 240,
+   "size": 16,
+   "bold": false,
+   "text": "A"
   }
  ],
  "tab": [],
