@@ -1,0 +1,156 @@
+{
+ "id": "pdtwigow",
+ "titre": "Schema chauffe eau 2",
+ "semaine": 4,
+ "updatedAt": "2026-12-02T08:11:11.136Z",
+ "els": [
+  {
+   "id": "htrhlp5t",
+   "k": "comp",
+   "type": "PL_ce_cab",
+   "cx": 557,
+   "cy": 416.5,
+   "w": 1064,
+   "rot": 0,
+   "label": "",
+   "showLabel": false
+  },
+  {
+   "id": "47onwa2m",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     240,
+     185
+    ],
+    [
+     240,
+     240
+    ],
+    [
+     115,
+     240
+    ],
+    [
+     115,
+     305
+    ]
+   ]
+  },
+  {
+   "id": "870enlw6",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     85,
+     190
+    ],
+    [
+     85,
+     310
+    ]
+   ]
+  },
+  {
+   "id": "qzsp93ka",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     150,
+     305
+    ],
+    [
+     150,
+     260
+    ],
+    [
+     275,
+     260
+    ],
+    [
+     275,
+     310
+    ]
+   ]
+  },
+  {
+   "id": "e05xffvh",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     205,
+     260
+    ],
+    [
+     205,
+     315
+    ]
+   ]
+  },
+  {
+   "id": "w9rf443j",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     180,
+     310
+    ],
+    [
+     180,
+     270
+    ],
+    [
+     310,
+     270
+    ],
+    [
+     310,
+     305
+    ]
+   ]
+  },
+  {
+   "id": "w1tg1q62",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     240,
+     275
+    ],
+    [
+     240,
+     310
+    ]
+   ]
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {
+  "els": "land"
+ },
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null
+}
