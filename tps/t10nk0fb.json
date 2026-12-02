@@ -2,7 +2,7 @@
  "id": "t10nk0fb",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T13:46:57.104Z",
+ "updatedAt": "2026-12-02T13:47:46.252Z",
  "els": [
   {
    "id": "2blithhy",
@@ -156,6 +156,28 @@
    "w": 100,
    "rot": 0,
    "label": "VV3",
+   "showLabel": true
+  },
+  {
+   "id": "hpqt9hqh",
+   "k": "comp",
+   "type": "KM",
+   "cx": 110.6853146853147,
+   "cy": 381.5818181818182,
+   "w": 14.657342657342657,
+   "rot": 0,
+   "label": "KM1",
+   "showLabel": true
+  },
+  {
+   "id": "6tskimif",
+   "k": "comp",
+   "type": "KM",
+   "cx": 125.34265734265733,
+   "cy": 381.5818181818182,
+   "w": 14.657342657342657,
+   "rot": 0,
+   "label": "KM2",
    "showLabel": true
   }
  ],
