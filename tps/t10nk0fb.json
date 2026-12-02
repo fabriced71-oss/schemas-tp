@@ -2,7 +2,7 @@
  "id": "t10nk0fb",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T14:32:41.493Z",
+ "updatedAt": "2026-12-02T14:37:00.755Z",
  "els": [
   {
    "id": "2blithhy",
@@ -71,17 +71,6 @@
    "showLabel": true
   },
   {
-   "id": "gxsrxvzc",
-   "k": "comp",
-   "type": "VV1",
-   "cx": 380,
-   "cy": 440,
-   "w": 90,
-   "rot": 0,
-   "label": "VV1",
-   "showLabel": true
-  },
-  {
    "id": "zrszphsq",
    "k": "comp",
    "type": "GTL",
@@ -140,8 +129,8 @@
    "id": "qkd2dvmy",
    "k": "comp",
    "type": "VVv",
-   "cx": 550,
-   "cy": 440,
+   "cx": 370,
+   "cy": 445,
    "w": 90,
    "rot": 0,
    "label": "VV2",
@@ -178,6 +167,28 @@
    "w": 142,
    "rot": 0,
    "label": "L2",
+   "showLabel": true
+  },
+  {
+   "id": "zgorupi9",
+   "k": "comp",
+   "type": "SAv",
+   "cx": 525,
+   "cy": 450,
+   "w": 90,
+   "rot": 0,
+   "label": "S1",
+   "showLabel": true
+  },
+  {
+   "id": "u6ojc3y2",
+   "k": "comp",
+   "type": "TLe",
+   "cx": 670,
+   "cy": 120,
+   "w": 27,
+   "rot": 0,
+   "label": "TL1",
    "showLabel": true
   }
  ],
