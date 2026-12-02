@@ -1,0 +1,197 @@
+{
+ "id": "t10nk0fb",
+ "titre": "Nouveau TP",
+ "semaine": 4,
+ "updatedAt": "2026-12-02T13:45:34.909Z",
+ "els": [
+  {
+   "id": "y5s4j413",
+   "k": "wire",
+   "color": "m20",
+   "style": "line",
+   "pts": [
+    [
+     265,
+     485
+    ],
+    [
+     715,
+     485
+    ],
+    [
+     715,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "2blithhy",
+   "k": "comp",
+   "type": "chassis",
+   "cx": 140,
+   "cy": 485,
+   "w": 208,
+   "rot": 0,
+   "label": "CH1",
+   "showLabel": true
+  },
+  {
+   "id": "8ywxoezv",
+   "k": "comp",
+   "type": "I2",
+   "cx": 59.38461538461539,
+   "cy": 381.5818181818182,
+   "w": 29.314685314685313,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "kfnllgd8",
+   "k": "comp",
+   "type": "D2",
+   "cx": 81.37062937062937,
+   "cy": 381.5818181818182,
+   "w": 14.657342657342657,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "vhzb6e7l",
+   "k": "comp",
+   "type": "D2",
+   "cx": 96.02797202797203,
+   "cy": 381.5818181818182,
+   "w": 14.657342657342657,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "qcltbs2b",
+   "k": "comp",
+   "type": "boite",
+   "cx": 515,
+   "cy": 285,
+   "w": 100,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
+  },
+  {
+   "id": "bvsmjk4y",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 390,
+   "cy": 125,
+   "w": 110,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "gxsrxvzc",
+   "k": "comp",
+   "type": "VV1",
+   "cx": 380,
+   "cy": 370,
+   "w": 90,
+   "rot": 0,
+   "label": "VV1",
+   "showLabel": true
+  },
+  {
+   "id": "9is36vom",
+   "k": "comp",
+   "type": "O_prise",
+   "cx": 580,
+   "cy": 440,
+   "w": 100,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "w0qbkc9f",
+   "k": "comp",
+   "type": "O_vv",
+   "cx": 680,
+   "cy": 290,
+   "w": 100,
+   "rot": 0,
+   "label": "VV2",
+   "showLabel": true
+  },
+  {
+   "id": "y0tvnfqb",
+   "k": "comp",
+   "type": "P_dcl",
+   "cx": 725,
+   "cy": 120,
+   "w": 90,
+   "rot": 0,
+   "label": "L2",
+   "showLabel": true
+  },
+  {
+   "id": "zrszphsq",
+   "k": "comp",
+   "type": "GTL",
+   "cx": 145,
+   "cy": 180,
+   "w": 224,
+   "rot": 0,
+   "label": "GTL1",
+   "showLabel": true
+  },
+  {
+   "id": "mkg7mo41",
+   "k": "comp",
+   "type": "linky",
+   "cx": 105,
+   "cy": 175,
+   "w": 95,
+   "rot": 0,
+   "label": "CPT1",
+   "showLabel": true
+  },
+  {
+   "id": "6t5lddxv",
+   "k": "comp",
+   "type": "DB",
+   "cx": 200,
+   "cy": 175,
+   "w": 56,
+   "rot": 0,
+   "label": "DB1",
+   "showLabel": true
+  },
+  {
+   "id": "brvcktl2",
+   "k": "comp",
+   "type": "O_vv",
+   "cx": 750,
+   "cy": 290,
+   "w": 100,
+   "rot": 0,
+   "label": "VV3",
+   "showLabel": true
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null
+}
