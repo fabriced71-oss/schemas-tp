@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:06:27.603Z",
+ "updatedAt": "2026-12-02T08:06:48.402Z",
  "els": [
   {
    "id": "pkmxjeuv",
@@ -44,6 +44,26 @@
     [
      120,
      210
+    ]
+   ]
+  },
+  {
+   "id": "1ti1l5im",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     120,
+     495
+    ],
+    [
+     120,
+     930
+    ],
+    [
+     190,
+     930
     ]
    ]
   }
