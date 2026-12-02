@@ -221,6 +221,10 @@ button.chip{cursor:pointer}
 .dlist .ficon svg{width:16px;height:16px}
 .dlist .dmain{flex:1;min-width:0;display:flex;flex-direction:column}
 .dlist .dmain b{font-weight:600;overflow-wrap:anywhere}
+.dlist li.grp{flex-wrap:wrap}
+.dlist .parts{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:4px}
+.dlist .parts .btn{text-align:left}
+.dlist .parts .btn b{color:var(--accent);margin-right:4px}
 .dlist .dmain small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dadd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--line);border-radius:6px}
 .dadd input[type=text],.dadd input[type=url],.dadd select{flex:1 1 180px;min-width:0;background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:5px 8px}
@@ -1314,7 +1318,7 @@ async function renderDay(){
     .map(t=>`<option value="${t.id}">S${t.semaine} – ${esc(t.titre||"Sans titre")}</option>`).join("");
   $("#dayBody").innerHTML=`<p class="hint" style="margin:0">Thème de la semaine : <b>${esc(w.theme)}</b>${progEdit?"":" · Cochez « Mode formateur » sur la page Programme pour ajouter des cours ou des fiches."}</p>
   <section class="dsec"><h4>${IC_DOC} Cours du jour</h4>
-    ${day.cours.length?`<ul class="dlist">${day.cours.map(c=>`<li><span class="ficon">${fileTag(c)}</span><div class="dmain"><b>${esc(c.titre)}</b><small>${c.link?esc(c.link):esc(c.fname||"")+(c.size?" · "+fmtSize(c.size):"")+(c.bundled?" · intégré à l’application":c.gpath?" · sur GitHub":" · sur cet ordinateur")}</small></div><button class="btn" data-copen="${c.id}">Ouvrir</button>${progEdit?`<button class="x" data-cdel="${c.id}" aria-label="Supprimer ce cours">×</button>`:""}</li>`).join("")}</ul>`:`<p class="hint" style="margin:0">Aucun cours déposé pour ce jour.</p>`}
+    ${day.cours.length?`<ul class="dlist">${day.cours.map(c=>c.parts?`<li class="grp"><span class="ficon">${c.parts.length}</span><div class="dmain"><b>${esc(c.titre)}</b><small>${c.parts.length} cours · cliquez sur un numéro pour l’ouvrir</small></div>${progEdit?`<button class="x" data-cdel="${c.id}" aria-label="Supprimer ce module">×</button>`:""}<div class="parts">${c.parts.map((pt,i)=>`<button class="btn" data-cpart="${c.id}" data-pi="${i}"><b>${i+1}</b> ${esc(pt.titre)}</button>`).join("")}</div></li>`:`<li><span class="ficon">${fileTag(c)}</span><div class="dmain"><b>${esc(c.titre)}</b><small>${c.link?esc(c.link):esc(c.fname||"")+(c.size?" · "+fmtSize(c.size):"")+(c.bundled?" · intégré à l’application":c.gpath?" · sur GitHub":" · sur cet ordinateur")}</small></div><button class="btn" data-copen="${c.id}">Ouvrir</button>${progEdit?`<button class="x" data-cdel="${c.id}" aria-label="Supprimer ce cours">×</button>`:""}</li>`).join("")}</ul>`:`<p class="hint" style="margin:0">Aucun cours déposé pour ce jour.</p>`}
     ${progEdit?`<form class="dadd" id="cAdd"><input type="text" id="cTitre" placeholder="Titre du cours"><input type="file" id="cFile" title="Votre fichier de cours (PDF, PowerPoint, Word, image, vidéo…)"><input type="text" inputmode="url" id="cLink" placeholder="ou un lien internet (https://…)"><button class="btn primary">Ajouter le cours</button></form>`:""}
   </section>
   <section class="dsec"><h4>${IC_TOOL} Fiches atelier</h4>
@@ -1323,6 +1327,7 @@ async function renderDay(){
   </section>`;
   const B=$("#dayBody");
   B.querySelectorAll("[data-copen]").forEach(b=>b.onclick=()=>openCourse(day.cours.find(c=>c.id===b.dataset.copen)));
+  B.querySelectorAll("[data-cpart]").forEach(b=>b.onclick=()=>{const c=day.cours.find(x=>x.id===b.dataset.cpart),pt=c&&c.parts&&c.parts[+b.dataset.pi];if(pt)openCourse(pt);});
   B.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>confirmBtn(b,"Sûr ?",()=>{const i=day.cours.findIndex(c=>c.id===b.dataset.cdel);if(i<0)return;const [c]=day.cours.splice(i,1);FDB.del(c.id).catch(()=>{});removeCourseRemote(c);progChanged();renderDay();renderHome();}));
   B.querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{day.fiches=day.fiches.filter(x=>x!==b.dataset.fdel);progChanged();renderDay();renderHome();});
   B.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>openFiche(b.dataset.fs,"schema"));

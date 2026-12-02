@@ -584,6 +584,10 @@
    "items": [
     {
      "type": "Cours",
+     "titre": "Diagnostic électricité : module en 7 cours"
+    },
+    {
+     "type": "Cours",
      "titre": "Le multimètre et la VAT"
     },
     {
@@ -601,7 +605,49 @@
    ],
    "days": [
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "diagelec7",
+       "titre": "Module Diagnostic électricité (7 cours, corrigés dans les notes)",
+       "parts": [
+        {
+         "id": "diagelec1",
+         "titre": "Réglementation et normes",
+         "link": "https://claude.ai/artifact/N8e8Mer9RXc4T3zndEJSbs"
+        },
+        {
+         "id": "diagelec2",
+         "titre": "Principes de l’électricité",
+         "link": "https://claude.ai/artifact/MLv1K3zuiY7qxvg1zCN8Y8"
+        },
+        {
+         "id": "diagelec3",
+         "titre": "La terre",
+         "link": "https://claude.ai/artifact/5B8keAodw6PtRN5BpayP2e"
+        },
+        {
+         "id": "diagelec4",
+         "titre": "Les protections",
+         "link": "https://claude.ai/artifact/2RjkxPqS8deUzYdY9tx81F"
+        },
+        {
+         "id": "diagelec5",
+         "titre": "Effets du courant et salle de bain",
+         "link": "https://claude.ai/artifact/LyByvPHG3RtExUCXJW61rV"
+        },
+        {
+         "id": "diagelec6",
+         "titre": "Grille de contrôle B1 à B3",
+         "link": "https://claude.ai/artifact/JWnnARVo5MWvBnKAudBFuD"
+        },
+        {
+         "id": "diagelec7",
+         "titre": "Grille de contrôle B4 à B11",
+         "link": "https://claude.ai/artifact/99VDRQEp8LcJ5G9ZkS3aq6"
+        }
+       ]
+      }
+     ],
      "fiches": []
     },
     {
@@ -701,7 +747,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-01T09:54:14.962Z",
+ "updatedAt": "2026-12-02T22:03:52.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
