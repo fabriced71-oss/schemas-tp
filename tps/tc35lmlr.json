@@ -2,7 +2,7 @@
  "id": "tc35lmlr",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:33:39.294Z",
+ "updatedAt": "2026-12-02T08:38:02.353Z",
  "els": [
   {
    "id": "2qa1av3g",
@@ -41,6 +41,33 @@
    "size": 16,
    "bold": false,
    "text": "2A"
+  },
+  {
+   "id": "4rin4ene",
+   "k": "text",
+   "x": 565,
+   "y": 250,
+   "size": 16,
+   "bold": false,
+   "text": "1/marche Forcer\nAuto/automatique \n0/arrêt ou vacance "
+  },
+  {
+   "id": "g5zfbn6v",
+   "k": "text",
+   "x": 220,
+   "y": 580,
+   "size": 16,
+   "bold": false,
+   "text": "1,5"
+  },
+  {
+   "id": "e3w31t5t",
+   "k": "text",
+   "x": 140,
+   "y": 685,
+   "size": 16,
+   "bold": false,
+   "text": "2,5"
   }
  ],
  "tab": [],
