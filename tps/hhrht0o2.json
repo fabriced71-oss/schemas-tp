@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:06:48.402Z",
+ "updatedAt": "2026-12-02T08:08:12.823Z",
  "els": [
   {
    "id": "pkmxjeuv",
@@ -66,6 +66,146 @@
      930
     ]
    ]
+  },
+  {
+   "id": "0ap04sz8",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     490
+    ],
+    [
+     190,
+     570
+    ]
+   ]
+  },
+  {
+   "id": "qw38fepz",
+   "k": "wire",
+   "color": "orange",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     705
+    ],
+    [
+     190,
+     795
+    ]
+   ]
+  },
+  {
+   "id": "8l5fx8cl",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     190,
+     205
+    ],
+    [
+     615,
+     205
+    ],
+    [
+     615,
+     245
+    ]
+   ]
+  },
+  {
+   "id": "7mbldicg",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     120,
+     210
+    ],
+    [
+     545,
+     210
+    ],
+    [
+     545,
+     245
+    ]
+   ]
+  },
+  {
+   "id": "edak5ow5",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     545,
+     455
+    ],
+    [
+     545,
+     530
+    ]
+   ]
+  },
+  {
+   "id": "1ses8pp1",
+   "k": "wire",
+   "color": "neutre",
+   "style": "line",
+   "pts": [
+    [
+     545,
+     670
+    ],
+    [
+     545,
+     940
+    ],
+    [
+     615,
+     940
+    ]
+   ]
+  },
+  {
+   "id": "loe5vc3s",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     615,
+     455
+    ],
+    [
+     615,
+     535
+    ]
+   ]
+  },
+  {
+   "id": "13dp4lzf",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     615,
+     675
+    ],
+    [
+     615,
+     825
+    ]
+   ]
   }
  ],
  "tab": [],
@@ -76,13 +216,13 @@
   "date": "",
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
-  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Bobine contacteur</td><td>KM1</td></tr><tr><td class=\"n\">2</td><td>Lampe</td><td>L1, L2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge) et neutre (bleu), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Bobine contacteur</td><td>KM1</td></tr><tr><td class=\"n\">2</td><td>Lampe</td><td>L1, L2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge), neutre (bleu) et orange, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : alimentation et commande du point lumineux L1 et L2.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (6 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
   "edited": false,
   "gen": {
-   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Bobine contacteur</td><td>KM1</td></tr><tr><td class=\"n\">2</td><td>Lampe</td><td>L1, L2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge) et neutre (bleu), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Bobine contacteur</td><td>KM1</td></tr><tr><td class=\"n\">2</td><td>Lampe</td><td>L1, L2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge), neutre (bleu) et orange, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
    "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : alimentation et commande du point lumineux L1 et L2.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (6 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   }
