@@ -2,7 +2,7 @@
  "id": "tc35lmlr",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:38:02.353Z",
+ "updatedAt": "2026-12-02T08:40:25.579Z",
  "els": [
   {
    "id": "2qa1av3g",
@@ -68,6 +68,15 @@
    "size": 16,
    "bold": false,
    "text": "2,5"
+  },
+  {
+   "id": "28qskh2k",
+   "k": "text",
+   "x": 515,
+   "y": 505,
+   "size": 16,
+   "bold": false,
+   "text": ""
   }
  ],
  "tab": [],
