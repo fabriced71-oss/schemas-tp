@@ -2,28 +2,8 @@
  "id": "t10nk0fb",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T13:45:34.909Z",
+ "updatedAt": "2026-12-02T13:46:57.104Z",
  "els": [
-  {
-   "id": "y5s4j413",
-   "k": "wire",
-   "color": "m20",
-   "style": "line",
-   "pts": [
-    [
-     265,
-     485
-    ],
-    [
-     715,
-     485
-    ],
-    [
-     715,
-     160
-    ]
-   ]
-  },
   {
    "id": "2blithhy",
    "k": "comp",
