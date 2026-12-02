@@ -2,7 +2,7 @@
  "id": "tc35lmlr",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T08:40:25.579Z",
+ "updatedAt": "2026-12-02T08:42:23.028Z",
  "els": [
   {
    "id": "2qa1av3g",
@@ -76,7 +76,7 @@
    "y": 505,
    "size": 16,
    "bold": false,
-   "text": ""
+   "text": "Mode Heure creuse le contacteur\npasse en mode 1 , chauffe eau\nMode Heure pleine le contacteur \nse coupe l'eau ne chauffe plus\nle chauffe eau garde la chaleur \nheure creuse tarif réduit \nheure pleine tarif plein "
   }
  ],
  "tab": [],
