@@ -1,0 +1,36 @@
+{
+ "id": "tc35lmlr",
+ "titre": "Nouveau TP",
+ "semaine": 4,
+ "updatedAt": "2026-12-02T08:31:42.307Z",
+ "els": [
+  {
+   "id": "2qa1av3g",
+   "k": "comp",
+   "type": "PL_ce_td",
+   "cx": 391.5,
+   "cy": 602,
+   "w": 763,
+   "rot": 0,
+   "label": "",
+   "showLabel": false
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {
+  "els": "port"
+ },
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null
+}
