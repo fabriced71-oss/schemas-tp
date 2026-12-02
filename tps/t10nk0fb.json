@@ -2,7 +2,7 @@
  "id": "t10nk0fb",
  "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T13:47:46.252Z",
+ "updatedAt": "2026-12-02T14:31:17.891Z",
  "els": [
   {
    "id": "2blithhy",
@@ -74,44 +74,11 @@
    "id": "gxsrxvzc",
    "k": "comp",
    "type": "VV1",
-   "cx": 380,
-   "cy": 370,
+   "cx": 385,
+   "cy": 425,
    "w": 90,
    "rot": 0,
    "label": "VV1",
-   "showLabel": true
-  },
-  {
-   "id": "9is36vom",
-   "k": "comp",
-   "type": "O_prise",
-   "cx": 580,
-   "cy": 440,
-   "w": 100,
-   "rot": 0,
-   "label": "PC1",
-   "showLabel": true
-  },
-  {
-   "id": "w0qbkc9f",
-   "k": "comp",
-   "type": "O_vv",
-   "cx": 680,
-   "cy": 290,
-   "w": 100,
-   "rot": 0,
-   "label": "VV2",
-   "showLabel": true
-  },
-  {
-   "id": "y0tvnfqb",
-   "k": "comp",
-   "type": "P_dcl",
-   "cx": 725,
-   "cy": 120,
-   "w": 90,
-   "rot": 0,
-   "label": "L2",
    "showLabel": true
   },
   {
@@ -148,17 +115,6 @@
    "showLabel": true
   },
   {
-   "id": "brvcktl2",
-   "k": "comp",
-   "type": "O_vv",
-   "cx": 750,
-   "cy": 290,
-   "w": 100,
-   "rot": 0,
-   "label": "VV3",
-   "showLabel": true
-  },
-  {
    "id": "hpqt9hqh",
    "k": "comp",
    "type": "KM",
@@ -178,6 +134,28 @@
    "w": 14.657342657342657,
    "rot": 0,
    "label": "KM2",
+   "showLabel": true
+  },
+  {
+   "id": "qkd2dvmy",
+   "k": "comp",
+   "type": "VVv",
+   "cx": 555,
+   "cy": 425,
+   "w": 90,
+   "rot": 0,
+   "label": "VV2",
+   "showLabel": true
+  },
+  {
+   "id": "akdvfwog",
+   "k": "comp",
+   "type": "SAv",
+   "cx": 725,
+   "cy": 430,
+   "w": 90,
+   "rot": 0,
+   "label": "S1",
    "showLabel": true
   }
  ],
