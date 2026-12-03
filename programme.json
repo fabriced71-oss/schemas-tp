@@ -351,16 +351,7 @@
      ]
     },
     {
-     "cours": [
-      {
-       "id": "pv9li0mv",
-       "titre": "regimes_de_neutre_1.pptx",
-       "fname": "regimes_de_neutre_1.pptx",
-       "ftype": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-       "size": 543612,
-       "gpath": "cours/S4/pv9li0mv-regimes_de_neutre_1.pptx"
-      }
-     ],
+     "cours": [],
      "fiches": []
     },
     {
@@ -747,7 +738,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-02T22:03:52.000Z",
+ "updatedAt": "2026-12-03T07:11:23.387Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
