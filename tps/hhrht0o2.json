@@ -2,59 +2,48 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau evaluation ",
  "semaine": 4,
- "updatedAt": "2026-12-03T14:14:13.150Z",
+ "updatedAt": "2026-12-03T14:22:26.127Z",
  "els": [
   {
-   "id": "884i8vc0",
-   "k": "comp",
-   "type": "ce_dev",
-   "cx": 780,
-   "cy": 225,
-   "w": 80,
-   "rot": 0,
-   "label": "CE1",
-   "showLabel": true
-  },
-  {
-   "id": "8qmiszbi",
+   "id": "bmq6jd9g",
    "k": "comp",
    "type": "I2",
-   "cx": 125,
-   "cy": 205,
-   "w": 80,
+   "cx": 145,
+   "cy": 195,
+   "w": 107,
    "rot": 0,
    "label": "I1",
    "showLabel": true
   },
   {
-   "id": "k0ar0o1o",
+   "id": "fvcyf9ea",
    "k": "comp",
    "type": "D2",
-   "cx": 185,
-   "cy": 205,
-   "w": 40,
+   "cx": 205,
+   "cy": 195,
+   "w": 53,
    "rot": 0,
    "label": "D1",
    "showLabel": true
   },
   {
-   "id": "rkf3erv7",
+   "id": "q11xfgyx",
    "k": "comp",
    "type": "D2",
-   "cx": 220,
-   "cy": 205,
-   "w": 40,
+   "cx": 260,
+   "cy": 195,
+   "w": 53,
    "rot": 0,
    "label": "D2",
    "showLabel": true
   },
   {
-   "id": "eignckhh",
+   "id": "h7jgj0df",
    "k": "comp",
    "type": "KM",
-   "cx": 260,
-   "cy": 200,
-   "w": 45,
+   "cx": 310,
+   "cy": 195,
+   "w": 53,
    "rot": 0,
    "label": "KM1",
    "showLabel": true
@@ -68,124 +57,25 @@
   "date": "",
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
-  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau</td><td>CE1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (6 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
   "edited": false,
   "gen": {
-   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau</td><td>CE1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
    "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (6 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {}
  },
- "uni": [
-  {
-   "id": "dmg13opv",
-   "k": "wire",
-   "color": "noir",
-   "style": "line",
-   "pts": [
-    [
-     25,
-     105
-    ],
-    [
-     1075,
-     105
-    ]
-   ]
-  },
-  {
-   "id": "ouguqssi",
-   "k": "wire",
-   "color": "noir",
-   "style": "line",
-   "pts": [
-    [
-     55,
-     715
-    ],
-    [
-     1060,
-     715
-    ]
-   ]
-  },
-  {
-   "id": "97vt9k94",
-   "k": "comp",
-   "type": "U_diff",
-   "cx": 265,
-   "cy": 170,
-   "w": 73,
-   "rot": 0,
-   "label": "I1",
-   "showLabel": true
-  },
-  {
-   "id": "c80t0tzs",
-   "k": "comp",
-   "type": "U_disj",
-   "cx": 400,
-   "cy": 355,
-   "w": 52,
-   "rot": 0,
-   "label": "D1",
-   "showLabel": true
-  },
-  {
-   "id": "wm2zdce4",
-   "k": "comp",
-   "type": "U_km",
-   "cx": 275,
-   "cy": 535,
-   "w": 65,
-   "rot": 0,
-   "label": "KM1",
-   "showLabel": true
-  },
-  {
-   "id": "oo12yknr",
-   "k": "comp",
-   "type": "U_km2",
-   "cx": 610,
-   "cy": 535,
-   "w": 47,
-   "rot": 0,
-   "label": "KM2",
-   "showLabel": true
-  },
-  {
-   "id": "4zq88yx2",
-   "k": "comp",
-   "type": "U_disj",
-   "cx": 715,
-   "cy": 335,
-   "w": 52,
-   "rot": 0,
-   "label": "D2",
-   "showLabel": true
-  },
-  {
-   "id": "y3ef4tuk",
-   "k": "comp",
-   "type": "U_ce",
-   "cx": 940,
-   "cy": 530,
-   "w": 52,
-   "rot": 0,
-   "label": "CE1",
-   "showLabel": true
-  }
- ],
+ "uni": [],
  "multi": [
   {
    "id": "3hijeu52",
    "k": "comp",
    "type": "M_diff2",
-   "cx": 120,
+   "cx": 135,
    "cy": 150,
    "w": 83,
    "rot": 0,
@@ -196,8 +86,8 @@
    "id": "x035uwye",
    "k": "comp",
    "type": "M_disj2",
-   "cx": 435,
-   "cy": 295,
+   "cx": 155,
+   "cy": 325,
    "w": 68,
    "rot": 0,
    "label": "D1",
@@ -207,8 +97,8 @@
    "id": "lbzfl6jm",
    "k": "comp",
    "type": "M_disj2",
-   "cx": 655,
-   "cy": 295,
+   "cx": 305,
+   "cy": 330,
    "w": 68,
    "rot": 0,
    "label": "D2",
@@ -218,8 +108,8 @@
    "id": "mg9k76vr",
    "k": "comp",
    "type": "M_bobine",
-   "cx": 240,
-   "cy": 550,
+   "cx": 535,
+   "cy": 535,
    "w": 35,
    "rot": 0,
    "label": "KA1",
@@ -229,8 +119,8 @@
    "id": "2nt3qgj7",
    "k": "comp",
    "type": "M_km2",
-   "cx": 540,
-   "cy": 540,
+   "cx": 640,
+   "cy": 535,
    "w": 62,
    "rot": 0,
    "label": "KM1",
@@ -240,8 +130,8 @@
    "id": "fv1y3u20",
    "k": "comp",
    "type": "M_ce",
-   "cx": 890,
-   "cy": 475,
+   "cx": 880,
+   "cy": 370,
    "w": 65,
    "rot": 0,
    "label": "CE1",
