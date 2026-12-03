@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau evaluation ",
  "semaine": 4,
- "updatedAt": "2026-12-03T12:59:53.285Z",
+ "updatedAt": "2026-12-03T13:52:07.504Z",
  "els": [],
  "tab": [],
  "fond": true,
@@ -12,20 +12,87 @@
   "date": "",
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
-  "materiel": "<p>Placez des organes sur la feuille <b>Schéma</b>, puis cliquez sur « Mettre à jour depuis le schéma ».</p>",
-  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    \n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (0 organe à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur bipolaire</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (4 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
   "edited": false,
   "gen": {
-   "materiel": "<p>Placez des organes sur la feuille <b>Schéma</b>, puis cliquez sur « Mettre à jour depuis le schéma ».</p>",
-   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    \n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (0 organe à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur bipolaire</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (4 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {}
  },
  "uni": [],
- "multi": [],
+ "multi": [
+  {
+   "id": "3hijeu52",
+   "k": "comp",
+   "type": "M_diff2",
+   "cx": 135,
+   "cy": 150,
+   "w": 83,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "x035uwye",
+   "k": "comp",
+   "type": "M_disj2",
+   "cx": 155,
+   "cy": 325,
+   "w": 68,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "lbzfl6jm",
+   "k": "comp",
+   "type": "M_disj2",
+   "cx": 310,
+   "cy": 320,
+   "w": 68,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "mg9k76vr",
+   "k": "comp",
+   "type": "M_bobine",
+   "cx": 535,
+   "cy": 535,
+   "w": 35,
+   "rot": 0,
+   "label": "KA1",
+   "showLabel": true
+  },
+  {
+   "id": "ni9tr2pm",
+   "k": "comp",
+   "type": "M_ct_km",
+   "cx": 650,
+   "cy": 535,
+   "w": 42,
+   "rot": 0,
+   "label": "KM1",
+   "showLabel": true
+  },
+  {
+   "id": "z8s3vjca",
+   "k": "comp",
+   "type": "M_ct_km",
+   "cx": 745,
+   "cy": 535,
+   "w": 42,
+   "rot": 0,
+   "label": "KM2",
+   "showLabel": true
+  }
+ ],
  "cart": true,
  "formateur": "DUPIN",
  "consigne": "",
