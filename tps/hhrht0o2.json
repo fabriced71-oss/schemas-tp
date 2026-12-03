@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau evaluation ",
  "semaine": 4,
- "updatedAt": "2026-12-03T13:52:07.504Z",
+ "updatedAt": "2026-12-03T13:58:25.903Z",
  "els": [],
  "tab": [],
  "fond": true,
@@ -71,25 +71,14 @@
    "showLabel": true
   },
   {
-   "id": "ni9tr2pm",
+   "id": "2nt3qgj7",
    "k": "comp",
-   "type": "M_ct_km",
-   "cx": 650,
+   "type": "M_km2",
+   "cx": 640,
    "cy": 535,
-   "w": 42,
+   "w": 62,
    "rot": 0,
    "label": "KM1",
-   "showLabel": true
-  },
-  {
-   "id": "z8s3vjca",
-   "k": "comp",
-   "type": "M_ct_km",
-   "cx": 745,
-   "cy": 535,
-   "w": 42,
-   "rot": 0,
-   "label": "KM2",
    "showLabel": true
   }
  ],
