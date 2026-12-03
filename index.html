@@ -167,6 +167,8 @@ body.home-mode .top,body.home-mode .tools,body.home-mode .main,body.home-mode #t
 .c-Cours{background:#dbe7f6;color:#1d4f91}.c-TP{background:#fdecc8;color:#8a5a00}.c-Éval{background:#f9dcda;color:#a12b22}
 button.chip{cursor:pointer}
 .wk-items .it{flex:1;min-width:0}
+.wk-items .ilnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#9AA5B1;text-underline-offset:3px}
+.wk-items .ilnk:hover{color:var(--accent);text-decoration-color:currentColor}
 .x{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:0 2px;cursor:pointer}
 .x:hover{color:var(--danger)}
 .wk-add{display:flex;gap:6px;flex-wrap:wrap}
@@ -1253,7 +1255,7 @@ async function renderHome(){
     return `<article class="wk-card${cur===n?" now":""}" data-w="${wi}">
       <div class="wk-top"><span class="wk-n">S${n}</span><span class="wk-d">${dd?fmtD(dd[0])+" – "+fmtD(dd[1]):""}</span>${cur===n?`<span class="wk-now">Cette semaine</span>`:""}</div>
       <h3 class="wk-theme" data-f="theme"${ed}>${esc(w.theme)}</h3>
-      <ul class="wk-items">${w.items.map((it,i)=>`<li>${progEdit?`<button class="chip c-${it.type}" data-cyc="${i}" title="Changer le type">${it.type}</button>`:`<span class="chip c-${it.type}">${it.type}</span>`}<span class="it" data-i="${i}"${ed}>${esc(it.titre)}</span>${progEdit?`<button class="x" data-del="${i}" aria-label="Supprimer">×</button>`:""}</li>`).join("")}</ul>
+      <ul class="wk-items">${w.items.map((it,i)=>`<li>${progEdit?`<button class="chip c-${it.type}" data-cyc="${i}" title="Changer le type">${it.type}</button>`:`<span class="chip c-${it.type}">${it.type}</span>`}${(()=>{const lc=!progEdit&&((it.cours&&findCourse(it.cours))||w.days.flatMap(d=>d.cours).find(c=>c.titre===it.titre));return lc?`<button class="it ilnk" data-i="${i}" data-icours="${esc(lc.id)}" title="Ouvrir ce cours">${esc(it.titre)}</button>`:`<span class="it" data-i="${i}"${ed}>${esc(it.titre)}</span>`;})()}${progEdit?`<button class="x" data-del="${i}" aria-label="Supprimer">×</button>`:""}</li>`).join("")}</ul>
       ${progEdit?`<div class="wk-add"><button data-add="Cours">+ Cours</button><button data-add="TP">+ TP</button><button data-add="Éval">+ Éval</button></div>`:""}
       <div class="days">${DAYS.map((dn,k)=>{const dy=w.days[k],nc=dy.cours.length,nf=dy.fiches.length,dt=dayDate(n,k),td=dt&&dt.toDateString()===new Date().toDateString();
         return `<button class="day${nc+nf?" has":""}${td?" today":""}" data-day="${k}" title="${DAYS_L[k]}${dt?" "+fmtD(dt):""} : ${nc} cours, ${nf} fiche${nf>1?"s":""} atelier"><span class="dn">${dn}</span><span class="dd">${dt?dt.getDate():"&nbsp;"}</span><span class="dc">${nc?`<i class="ic">${IC_DOC}${nc}</i>`:""}${nf?`<i class="ic">${IC_TOOL}${nf}</i>`:""}${!nc&&!nf?`<i class="ic e">+</i>`:""}</span></button>`;}).join("")}</div>
@@ -1268,6 +1270,7 @@ async function renderHome(){
     card.querySelectorAll("[data-add]").forEach(b=>b.onclick=async()=>{const t=b.dataset.add;w.items.push({type:t,titre:{Cours:"Nouveau cours",TP:"Nouveau TP","Éval":"Nouvelle évaluation"}[t]});progChanged();await renderHome();
       const el=[...$("#weeks").querySelectorAll(`.wk-card[data-w="${card.dataset.w}"] .it`)].pop();if(el){el.focus();document.getSelection().selectAllChildren(el);}});
     card.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>openDay(+card.dataset.w,+b.dataset.day));
+    card.querySelectorAll("[data-icours]").forEach(b=>b.onclick=()=>openItemCourse(b.dataset.icours));
     card.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{try{await saveNow();const d=await store.get(b.dataset.open);if(d){load(d);saveNow();}setView("atelier");}catch(e){toast("Ouverture impossible : "+e.message);}});
     card.querySelector("[data-new]").onclick=async()=>{const n=+card.dataset.w+1;await saveNow();
       const it=w.items.find(i=>i.type==="TP");load({...blankDoc(),semaine:n,titre:it?it.titre:`TP semaine ${n}`});await saveNow();setView("atelier");toast("Nouveau schéma créé pour la semaine "+n);};
@@ -1307,6 +1310,11 @@ function uploadCourse(c,file,n){
 }
 function removeCourseRemote(c){if(c.gpath&&ghCanWrite())ghQueue(()=>ghDel(c.gpath,"Suppression cours")).catch(()=>{});}
 let dayCur=null;
+function findCourse(id){for(const w of prog.weeks)for(const d of w.days)for(const c of d.cours)if(c.id===id)return c;return null;}
+function openModule(c){dayCur=null;$("#dayT").textContent=c.titre;
+  $("#dayBody").innerHTML=`<p class="hint" style="margin:0">${c.parts.length} cours · cliquez sur un cours pour l’ouvrir.</p><ul class="dlist"><li class="grp"><div class="parts" style="margin:0">${c.parts.map((pt,i)=>`<button class="btn" data-mpi="${i}"><b>${i+1}</b> ${esc(pt.titre)}</button>`).join("")}</div></li></ul>`;
+  $("#dayM").hidden=false;$("#dayBody").querySelectorAll("[data-mpi]").forEach(b=>b.onclick=()=>openCourse(c.parts[+b.dataset.mpi]));}
+function openItemCourse(id){const c=findCourse(id);if(!c){toast("Cours introuvable");return;}if(c.parts)openModule(c);else openCourse(c);}
 function openDay(wi,k){dayCur={wi,k};$("#dayM").hidden=false;renderDay();}
 function fileTag(c){if(c.link)return IC_LINK;const e=(c.fname||"").split(".").pop().toUpperCase();return e&&e.length<=4?e:IC_DOC;}
 async function renderDay(){
