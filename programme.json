@@ -323,7 +323,8 @@
     },
     {
      "type": "Cours",
-     "titre": "Nouveau cours"
+     "titre": "Module Diagnostic électricité (7 cours, corrigés dans les notes)",
+     "cours": "diagelec7"
     }
    ],
    "days": [
@@ -742,7 +743,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-03T07:12:48.331Z",
+ "updatedAt": "2026-12-03T07:13:36.311Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
