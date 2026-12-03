@@ -2,15 +2,15 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau evaluation ",
  "semaine": 4,
- "updatedAt": "2026-12-03T14:30:59.353Z",
+ "updatedAt": "2026-12-03T14:42:44.063Z",
  "els": [
   {
    "id": "bmq6jd9g",
    "k": "comp",
    "type": "I2",
-   "cx": 89.5,
-   "cy": 259.78749999999997,
-   "w": 80,
+   "cx": 64.5,
+   "cy": 419.78749999999997,
+   "w": 97,
    "rot": 0,
    "label": "I1",
    "showLabel": true
@@ -19,9 +19,9 @@
    "id": "w482p2xy",
    "k": "comp",
    "type": "D2",
-   "cx": 149.5,
-   "cy": 259.78749999999997,
-   "w": 40,
+   "cx": 137,
+   "cy": 418.69999999999993,
+   "w": 48,
    "rot": 0,
    "label": "D1",
    "showLabel": true
@@ -30,9 +30,9 @@
    "id": "xtio189m",
    "k": "comp",
    "type": "D2",
-   "cx": 189.5,
-   "cy": 259.78749999999997,
-   "w": 40,
+   "cx": 185,
+   "cy": 419.78749999999997,
+   "w": 48,
    "rot": 0,
    "label": "D2",
    "showLabel": true
@@ -41,9 +41,9 @@
    "id": "z0vjf5ms",
    "k": "comp",
    "type": "KM",
-   "cx": 229.5,
-   "cy": 259.78749999999997,
-   "w": 40,
+   "cx": 233,
+   "cy": 419.78749999999997,
+   "w": 48,
    "rot": 0,
    "label": "KM1",
    "showLabel": true
@@ -52,8 +52,8 @@
    "id": "84qjr9hj",
    "k": "comp",
    "type": "ce_dev",
-   "cx": 795,
-   "cy": 230,
+   "cx": 421,
+   "cy": 204.9872586872587,
    "w": 178,
    "rot": 0,
    "label": "CE1",
@@ -63,12 +63,71 @@
    "id": "fga02vy4",
    "k": "comp",
    "type": "boite",
-   "cx": 500,
-   "cy": 300,
-   "w": 203,
+   "cx": 585,
+   "cy": 502.92435344827584,
+   "w": 246,
    "rot": 0,
    "label": "B1",
    "showLabel": false
+  },
+  {
+   "id": "8foj0cur",
+   "k": "comp",
+   "type": "conn4",
+   "cx": 523,
+   "cy": 450,
+   "w": 55,
+   "rot": 0,
+   "label": "X1",
+   "showLabel": false,
+   "ccol": "phase"
+  },
+  {
+   "id": "xjmofce0",
+   "k": "comp",
+   "type": "conn4",
+   "cx": 647,
+   "cy": 450,
+   "w": 55,
+   "rot": 0,
+   "label": "X2",
+   "showLabel": false,
+   "ccol": "neutre"
+  },
+  {
+   "id": "8fwztcbs",
+   "k": "comp",
+   "type": "conn2",
+   "cx": 644,
+   "cy": 575,
+   "w": 30,
+   "rot": 0,
+   "label": "X3",
+   "showLabel": false,
+   "ccol": "terre"
+  },
+  {
+   "id": "au1smvtu",
+   "k": "comp",
+   "type": "linky",
+   "cx": 931,
+   "cy": 270.80798162694714,
+   "w": 256,
+   "rot": 0,
+   "label": "CPT1",
+   "showLabel": true
+  },
+  {
+   "id": "fnll6a2f",
+   "k": "comp",
+   "type": "conn3",
+   "cx": 540,
+   "cy": 570,
+   "w": 47,
+   "rot": 0,
+   "label": "X4",
+   "showLabel": false,
+   "ccol": "orange"
   }
  ],
  "tab": [],
@@ -79,19 +138,52 @@
   "date": "",
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
-  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 2 entrées</td><td>X3</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 3 entrées</td><td>X4</td></tr><tr><td class=\"n\">2</td><td>Connecteur automatique 4 entrées</td><td>X1, X2</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (7 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (12 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
   "edited": false,
   "gen": {
-   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 2 entrées</td><td>X3</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 3 entrées</td><td>X4</td></tr><tr><td class=\"n\">2</td><td>Connecteur automatique 4 entrées</td><td>X1, X2</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
    "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (7 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (12 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {}
  },
- "uni": [],
+ "uni": [
+  {
+   "id": "gft5ylc5",
+   "k": "wire",
+   "color": "noir",
+   "style": "line",
+   "pts": [
+    [
+     40,
+     120
+    ],
+    [
+     1065,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "nvb4e0yd",
+   "k": "wire",
+   "color": "noir",
+   "style": "line",
+   "pts": [
+    [
+     40,
+     730
+    ],
+    [
+     1085,
+     730
+    ]
+   ]
+  }
+ ],
  "multi": [
   {
    "id": "3hijeu52",
