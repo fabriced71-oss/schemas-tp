@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau evaluation ",
  "semaine": 4,
- "updatedAt": "2026-12-03T12:45:40.985Z",
+ "updatedAt": "2026-12-03T12:59:14.266Z",
  "els": [],
  "tab": [],
  "fond": true,
@@ -30,7 +30,7 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {
-  "els": "port"
+  "els": "land"
  },
  "binomes": [
   [
