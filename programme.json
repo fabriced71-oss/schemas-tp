@@ -743,7 +743,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-03T07:13:36.311Z",
+ "updatedAt": "2026-12-04T12:33:20.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -795,6 +795,14 @@
  ],
  "apps": [
   {
+   "id": "app_qcm_elec",
+   "titre": "QCM Électricité – contrôle anti-fraude",
+   "type": "QCM",
+   "desc": "49 questions, 7 thèmes : NF C 15-100, C 16-600, C 14-100, C 18-510, KNX, IRVE, photovoltaïque. Prénom et nom obligatoires, blocage anti-fraude, suivi en direct par le formateur.",
+   "url": "https://qcm-elec-antifraude.netlify.app/",
+   "vis": true
+  },
+  {
    "id": "app_salon",
    "titre": "TP à distance – Salon de coiffure",
    "type": "TP à distance",
@@ -815,6 +823,7 @@
  ],
  "appsInstalled": [
   "app_salon",
-  "app_hub"
+  "app_hub",
+  "app_qcm_elec"
  ]
 }
