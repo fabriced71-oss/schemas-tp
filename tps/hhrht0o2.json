@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau avec horloge ",
  "semaine": 4,
- "updatedAt": "2026-12-04T08:23:46.015Z",
+ "updatedAt": "2026-12-04T08:38:14.085Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -306,15 +306,13 @@
  },
  "binomes": [
   [
-   "oddzc9v7",
    "k07b6fxi"
   ],
   [
    "nqqsciba"
   ],
   [
-   "3peivxaw",
-   "fu4p2hsi"
+   "3peivxaw"
   ],
   [
    "368ocbqw"
@@ -323,8 +321,7 @@
    "lyz74ymn"
   ],
   [
-   "bdbw7d8a",
-   "hzzonox3"
+   "bdbw7d8a"
   ],
   [
    "fkbv2aoa"
@@ -361,6 +358,15 @@
   ],
   [
    "s5bas3jo"
+  ],
+  [
+   "oddzc9v7"
+  ],
+  [
+   "fu4p2hsi"
+  ],
+  [
+   "hzzonox3"
   ]
  ],
  "binomesAt": "2026-12-04T08:18:48.531Z",
@@ -371,65 +377,91 @@
  "defis": [
   [
    [
-    "nqqsciba",
-    "hzzonox3"
+    "lyz74ymn"
    ],
    [
-    "s5bas3jo",
-    "9c14r03q"
+    "nqqsciba"
    ]
   ],
   [
    [
-    "fkbv2aoa",
     "y3oh8f93"
    ],
    [
-    "568xt5xk",
+    "hzzonox3"
+   ]
+  ],
+  [
+   [
+    "oddzc9v7"
+   ],
+   [
+    "568xt5xk"
+   ]
+  ],
+  [
+   [
+    "t2ffd34e"
+   ],
+   [
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "368ocbqw"
+   ],
+   [
+    "wp1yz0j8"
+   ]
+  ],
+  [
+   [
+    "k07b6fxi"
+   ],
+   [
+    "s3dk4zyb"
+   ]
+  ],
+  [
+   [
+    "fkbv2aoa"
+   ],
+   [
+    "bdbw7d8a"
+   ]
+  ],
+  [
+   [
+    "uxin4zqx"
+   ],
+   [
+    "s5bas3jo"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi"
+   ],
+   [
     "qoguj9ly"
    ]
   ],
   [
    [
-    "4wksj1km",
-    "oddzc9v7"
-   ],
-   [
-    "t2ffd34e",
-    "368ocbqw"
-   ]
-  ],
-  [
-   [
-    "3peivxaw",
-    "uxin4zqx"
-   ],
-   [
-    "bdbw7d8a",
-    "k07b6fxi"
-   ]
-  ],
-  [
-   [
-    "lyz74ymn",
-    "wp1yz0j8"
-   ],
-   [
-    "s3dk4zyb",
     "02lba9t5"
+   ],
+   [
+    "9c14r03q"
    ]
   ],
   [
    [
-    "fu4p2hsi",
-    "0059pcjo"
-   ],
-   [
-    "hlkx9j5w"
+    "3peivxaw"
    ]
   ]
  ],
- "defisAt": "2026-12-01T07:32:45.107Z",
+ "defisAt": "2026-12-04T08:37:54.082Z",
  "challenge": {
   "cfg": {
    "p": 6,
