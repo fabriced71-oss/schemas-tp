@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-06T18:59:03.054Z",
+ "updatedAt": "2026-12-06T19:03:52.688Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -186,7 +186,8 @@
  "consigne": "",
  "orient": {
   "els": "land",
-  "sx_gmqoxjjj": "land"
+  "sx_gmqoxjjj": "land",
+  "sx_770hs1ur": "land"
  },
  "binomes": [
   [
@@ -318,14 +319,14 @@
  "sx": {
   "list": [
    {
-    "id": "gmqoxjjj",
-    "titre": "Schéma de câblage 2"
+    "id": "770hs1ur",
+    "titre": "Schéma de câblage 3"
    }
   ],
   "data": {
-   "gmqoxjjj": [
+   "770hs1ur": [
     {
-     "id": "54dsop6x",
+     "id": "can8oso2",
      "k": "comp",
      "type": "I2",
      "cx": 64.5,
@@ -336,7 +337,7 @@
      "showLabel": true
     },
     {
-     "id": "mop5g1t4",
+     "id": "h3g4nge7",
      "k": "comp",
      "type": "D2",
      "cx": 137,
@@ -347,32 +348,21 @@
      "showLabel": true
     },
     {
-     "id": "mtqdthvv",
-     "k": "comp",
-     "type": "D2",
-     "cx": 185,
-     "cy": 269.675240872211,
-     "w": 48,
-     "rot": 0,
-     "label": "D2",
-     "showLabel": true
-    },
-    {
-     "id": "rjdkx81o",
+     "id": "t0frp8ye",
      "k": "comp",
      "type": "boite",
-     "cx": 678,
-     "cy": 291.7213615618662,
+     "cx": 513.5,
+     "cy": 290.6338615618662,
      "w": 246,
      "rot": 0,
      "label": "B1",
      "showLabel": false
     },
     {
-     "id": "s7tdqk52",
+     "id": "jjln2t01",
      "k": "comp",
      "type": "conn4",
-     "cx": 621,
+     "cx": 451,
      "cy": 228.76662018255587,
      "w": 55,
      "rot": 0,
@@ -381,10 +371,10 @@
      "ccol": "phase"
     },
     {
-     "id": "0fzkxbo9",
+     "id": "k8igqpxt",
      "k": "comp",
      "type": "conn4",
-     "cx": 745,
+     "cx": 575,
      "cy": 228.76662018255587,
      "w": 55,
      "rot": 0,
@@ -393,10 +383,10 @@
      "ccol": "neutre"
     },
     {
-     "id": "t2ipuibq",
+     "id": "vkaojczx",
      "k": "comp",
      "type": "conn2",
-     "cx": 742,
+     "cx": 572,
      "cy": 353.76662018255587,
      "w": 30,
      "rot": 0,
@@ -405,10 +395,10 @@
      "ccol": "terre"
     },
     {
-     "id": "j3y974k6",
+     "id": "sy65ci0r",
      "k": "comp",
      "type": "conn3",
-     "cx": 638,
+     "cx": 468,
      "cy": 348.76662018255587,
      "w": 47,
      "rot": 0,
@@ -417,7 +407,7 @@
      "ccol": "orange"
     },
     {
-     "id": "be63ijtm",
+     "id": "y5joip64",
      "k": "comp",
      "type": "rad",
      "cx": 916.5,
@@ -428,36 +418,14 @@
      "showLabel": true
     },
     {
-     "id": "rzg2r5so",
+     "id": "j8gqta79",
      "k": "comp",
-     "type": "THmeca",
-     "cx": 375,
-     "cy": 549.2323529411765,
-     "w": 157,
+     "type": "sortie",
+     "cx": 667.5,
+     "cy": 601.4411764705883,
+     "w": 94,
      "rot": 0,
-     "label": "TH1",
-     "showLabel": true
-    },
-    {
-     "id": "3vq6tly6",
-     "k": "comp",
-     "type": "MYSTmod",
-     "cx": 233.5,
-     "cy": 269.675240872211,
-     "w": 49,
-     "rot": 0,
-     "label": "?1",
-     "showLabel": true
-    },
-    {
-     "id": "5q12rurf",
-     "k": "comp",
-     "type": "MYSTmod",
-     "cx": 281.5,
-     "cy": 269.82287018255585,
-     "w": 49,
-     "rot": 0,
-     "label": "?2",
+     "label": "SC1",
      "showLabel": true
     }
    ]
