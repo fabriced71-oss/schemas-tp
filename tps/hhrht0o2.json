@@ -2,14 +2,14 @@
  "id": "hhrht0o2",
  "titre": "TP schéma chauffe eau avec horloge ",
  "semaine": 4,
- "updatedAt": "2026-12-04T10:54:20.507Z",
+ "updatedAt": "2026-12-06T17:43:45.723Z",
  "els": [
   {
    "id": "bmq6jd9g",
    "k": "comp",
    "type": "I2",
    "cx": 64.5,
-   "cy": 419.78749999999997,
+   "cy": 269.675240872211,
    "w": 97,
    "rot": 0,
    "label": "I1",
@@ -20,7 +20,7 @@
    "k": "comp",
    "type": "D2",
    "cx": 137,
-   "cy": 418.69999999999993,
+   "cy": 268.587740872211,
    "w": 48,
    "rot": 0,
    "label": "D1",
@@ -31,7 +31,7 @@
    "k": "comp",
    "type": "D2",
    "cx": 185,
-   "cy": 419.78749999999997,
+   "cy": 269.675240872211,
    "w": 48,
    "rot": 0,
    "label": "D2",
@@ -42,29 +42,18 @@
    "k": "comp",
    "type": "KM",
    "cx": 233,
-   "cy": 419.78749999999997,
+   "cy": 269.675240872211,
    "w": 48,
    "rot": 0,
    "label": "KM1",
    "showLabel": true
   },
   {
-   "id": "84qjr9hj",
-   "k": "comp",
-   "type": "ce_dev",
-   "cx": 546,
-   "cy": 204.9872586872587,
-   "w": 178,
-   "rot": 0,
-   "label": "CE1",
-   "showLabel": true
-  },
-  {
    "id": "fga02vy4",
    "k": "comp",
    "type": "boite",
-   "cx": 758,
-   "cy": 522.9547413793103,
+   "cx": 593,
+   "cy": 336.43623225152135,
    "w": 246,
    "rot": 0,
    "label": "B1",
@@ -74,8 +63,8 @@
    "id": "8foj0cur",
    "k": "comp",
    "type": "conn4",
-   "cx": 701,
-   "cy": 460,
+   "cx": 536,
+   "cy": 273.481490872211,
    "w": 55,
    "rot": 0,
    "label": "X1",
@@ -86,8 +75,8 @@
    "id": "xjmofce0",
    "k": "comp",
    "type": "conn4",
-   "cx": 825,
-   "cy": 460,
+   "cx": 660,
+   "cy": 273.481490872211,
    "w": 55,
    "rot": 0,
    "label": "X2",
@@ -98,8 +87,8 @@
    "id": "8fwztcbs",
    "k": "comp",
    "type": "conn2",
-   "cx": 822,
-   "cy": 585,
+   "cx": 657,
+   "cy": 398.481490872211,
    "w": 30,
    "rot": 0,
    "label": "X3",
@@ -110,8 +99,8 @@
    "id": "fnll6a2f",
    "k": "comp",
    "type": "conn3",
-   "cx": 718,
-   "cy": 580,
+   "cx": 553,
+   "cy": 393.481490872211,
    "w": 47,
    "rot": 0,
    "label": "X4",
@@ -123,7 +112,7 @@
    "k": "comp",
    "type": "horlogeM",
    "cx": 307,
-   "cy": 424.1375,
+   "cy": 274.02524087221104,
    "w": 100,
    "rot": 0,
    "label": "HP1",
@@ -133,11 +122,22 @@
    "id": "6aahw3yp",
    "k": "comp",
    "type": "MYST",
-   "cx": 420,
-   "cy": 645,
+   "cx": 405,
+   "cy": 555,
    "w": 90,
    "rot": 0,
    "label": "?1",
+   "showLabel": true
+  },
+  {
+   "id": "8k0yh0hk",
+   "k": "comp",
+   "type": "rad",
+   "cx": 916.5,
+   "cy": 576.4411764705883,
+   "w": 351,
+   "rot": 0,
+   "label": "R1",
    "showLabel": true
   }
  ],
@@ -151,13 +151,13 @@
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
   "materiel": "<table class=\"t\"><tbody><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\"><br></td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\"><br></td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\"><br></td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\"><br></td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\"><br></td><td>Horloge mécanique à picots (1 contact) ou électronique&nbsp;</td><td>HP1</td></tr><tr><td class=\"n\"><br></td><td>Appareil mystère ? (à identifier)</td><td>?1</td></tr><tr><td class=\"n\"><br></td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\"><br></td><td>Connecteur automatique 2 entrées</td><td>X3</td></tr><tr><td class=\"n\"><br></td><td>Connecteur automatique 3 entrées</td><td>X4</td></tr><tr><td class=\"n\"><br></td><td>Connecteur automatique 4 entrées</td><td>X1, X2</td></tr><tr><td class=\"n\"><br></td><td>Horloge (moteur L-N)</td><td>HP1</td></tr><tr><td class=\"n\"><br></td><td><br></td><td><br></td></tr><tr><td class=\"n\"><br></td><td>Symbole mystère ? (à identifier)</td><td>?1</td></tr></tbody></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1 avec une horloge placer a coter du contacteurs dans le tableau divisionnaire.</li><li>L'horloge devra avoir comme réglage HC de 22h/6h et &nbsp;HP 6h/22h</li><li>Le client demande une condition particulière , il veut pouvoir être capable de mettre sont chauffe eau en mode vacances facilement exemple depuis une commande type interrupteur ou poussoir dans sont entrée , a vous de trouver et mettre a place la solution la plus facile pour lui ( vous n'avez droit qu'à un produit du stock )</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2. D2 circuit commande , &nbsp;D1 Circuit puissance&nbsp;</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (15 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
   "evaluation": "<table class=\"t\"><tbody><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Réalisation et qualité du schéma&nbsp;</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Qualité du câblage appareillage modulaire &nbsp;(dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Réalisation et qualité des schémas unifilaire , multifilaire&nbsp;</td><td class=\"n\">/ 6</td><td></td></tr>\n      <tr><td>Qualité réalisation boite de dérivation&nbsp;</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 2</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></tbody></table>",
   "edited": true,
   "gen": {
    "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Horloge mécanique à picots (1 contact)</td><td>HP1</td></tr><tr><td class=\"n\">1</td><td>Appareil mystère ? (à identifier)</td><td>?1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 2 entrées</td><td>X3</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 3 entrées</td><td>X4</td></tr><tr><td class=\"n\">2</td><td>Connecteur automatique 4 entrées</td><td>X1, X2</td></tr><tr><td class=\"n\">1</td><td>Horloge (moteur L-N)</td><td>HP1</td></tr><tr><td class=\"n\">1</td><td>Bobine</td><td>KA1</td></tr><tr><td class=\"n\">1</td><td>Symbole mystère ? (à identifier)</td><td>?1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
    "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (15 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {
    "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : commande du contacteur KM1 par l’horloge programmable HP1 (programmation des plages horaires).Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage."
@@ -306,162 +306,139 @@
  },
  "binomes": [
   [
-   "k07b6fxi"
-  ],
-  [
-   "nqqsciba"
-  ],
-  [
-   "3peivxaw"
-  ],
-  [
-   "368ocbqw"
-  ],
-  [
-   "lyz74ymn"
-  ],
-  [
-   "bdbw7d8a"
-  ],
-  [
-   "fkbv2aoa"
-  ],
-  [
-   "uxin4zqx"
-  ],
-  [
-   "t2ffd34e"
-  ],
-  [
-   "wp1yz0j8"
+   "568xt5xk"
   ],
   [
    "02lba9t5"
   ],
   [
-   "4wksj1km"
+   "fu4p2hsi"
   ],
   [
-   "s3dk4zyb"
+   "3peivxaw"
   ],
   [
-   "qoguj9ly"
-  ],
-  [
-   "y3oh8f93"
-  ],
-  [
-   "568xt5xk"
-  ],
-  [
-   "9c14r03q"
+   "hzzonox3"
   ],
   [
    "s5bas3jo"
   ],
   [
+   "y3oh8f93"
+  ],
+  [
+   "hlkx9j5w"
+  ],
+  [
+   "wp1yz0j8"
+  ],
+  [
    "oddzc9v7"
   ],
   [
-   "fu4p2hsi"
+   "lyz74ymn"
   ],
   [
-   "hzzonox3"
+   "k07b6fxi"
+  ],
+  [
+   "bdbw7d8a"
+  ],
+  [
+   "4wksj1km"
+  ],
+  [
+   "nqqsciba"
+  ],
+  [
+   "s3dk4zyb"
+  ],
+  [
+   "t2ffd34e"
+  ],
+  [
+   "368ocbqw"
+  ],
+  [
+   "uxin4zqx"
+  ],
+  [
+   "qoguj9ly"
+  ],
+  [
+   "0059pcjo"
+  ],
+  [
+   "9c14r03q"
+  ],
+  [
+   "fkbv2aoa"
   ]
  ],
- "binomesAt": "2026-12-04T08:18:48.531Z",
- "absents": [
-  "0059pcjo",
-  "hlkx9j5w"
- ],
+ "binomesAt": "2026-12-01T07:32:43.567Z",
+ "absents": [],
  "defis": [
   [
    [
-    "lyz74ymn"
-   ],
-   [
-    "nqqsciba"
-   ]
-  ],
-  [
-   [
-    "y3oh8f93"
-   ],
-   [
+    "nqqsciba",
     "hzzonox3"
-   ]
-  ],
-  [
-   [
-    "oddzc9v7"
    ],
    [
-    "568xt5xk"
-   ]
-  ],
-  [
-   [
-    "t2ffd34e"
-   ],
-   [
-    "4wksj1km"
-   ]
-  ],
-  [
-   [
-    "368ocbqw"
-   ],
-   [
-    "wp1yz0j8"
-   ]
-  ],
-  [
-   [
-    "k07b6fxi"
-   ],
-   [
-    "s3dk4zyb"
-   ]
-  ],
-  [
-   [
-    "fkbv2aoa"
-   ],
-   [
-    "bdbw7d8a"
-   ]
-  ],
-  [
-   [
-    "uxin4zqx"
-   ],
-   [
-    "s5bas3jo"
-   ]
-  ],
-  [
-   [
-    "fu4p2hsi"
-   ],
-   [
-    "qoguj9ly"
-   ]
-  ],
-  [
-   [
-    "02lba9t5"
-   ],
-   [
+    "s5bas3jo",
     "9c14r03q"
    ]
   ],
   [
    [
-    "3peivxaw"
+    "fkbv2aoa",
+    "y3oh8f93"
+   ],
+   [
+    "568xt5xk",
+    "qoguj9ly"
+   ]
+  ],
+  [
+   [
+    "4wksj1km",
+    "oddzc9v7"
+   ],
+   [
+    "t2ffd34e",
+    "368ocbqw"
+   ]
+  ],
+  [
+   [
+    "3peivxaw",
+    "uxin4zqx"
+   ],
+   [
+    "bdbw7d8a",
+    "k07b6fxi"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "wp1yz0j8"
+   ],
+   [
+    "s3dk4zyb",
+    "02lba9t5"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi",
+    "0059pcjo"
+   ],
+   [
+    "hlkx9j5w"
    ]
   ]
  ],
- "defisAt": "2026-12-04T08:37:54.082Z",
+ "defisAt": "2026-12-01T07:32:45.107Z",
  "challenge": {
   "cfg": {
    "p": 6,
@@ -469,7 +446,11 @@
    "t": 14,
    "dur": 20
   },
-  "res": {},
+  "res": {
+   "3peivxaw|uxin4zqx": {
+    "p": 1
+   }
+  },
   "start": {}
  }
 }
