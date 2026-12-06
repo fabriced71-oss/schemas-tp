@@ -506,6 +506,7 @@ button.chip{cursor:pointer}
 .lval{display:flex;flex-direction:column;gap:6px}.lva{display:flex;align-items:center;gap:10px;border:2px solid #b3261e;background:rgba(179,38,30,.06);border-radius:10px;padding:8px 10px}.lva.vu{border-color:#ccc;background:transparent;opacity:.7}
 .lva .ic{font-size:22px}.lva div{flex:1}.lva small{display:block;color:#666}.lva em{font-size:12px;color:#888}
 .lvt{width:100%;border-collapse:collapse;font-size:14px}.lvt td,.lvt th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}.lvt th{font-size:12px;color:#666}
+.lvcode{display:inline-block;margin-top:4px;font-size:14px}.lvcode b{font-size:20px;letter-spacing:2px;color:#b3261e}
 .lvs{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#dbe8f7;color:#1d4e89;white-space:nowrap}.lvs.lk{background:#f8d9d5;color:#b3261e}.lvs.ai{background:#ffe9c2;color:#8a5200}.lvs.ok{background:#d6efe0;color:#1f8a4c}
 </style>
 
@@ -4804,6 +4805,9 @@ function apView(a){const o=$("#apBig");o.innerHTML=`<div class="apview"><header>
   o.querySelector("iframe").srcdoc=apHtml(a);$("#apBigX").onclick=()=>{o.hidden=true;o.innerHTML="";};}
 /* ---------- suivi en direct des élèves (sorties d’appli, demandes d’aide, demandes de code) ---------- */
 const LV_TOPICS=[{t:"eidf-applis-5c8e21a7f04d",app:"Applis EIDF"},{t:"qcm-elec-3b32f7c42998c37e",app:"QCM anti-fraude"}];
+const DEB_SECRET="eidf-deb-7c41b9";
+function h53(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function debCode(sid,lk){return String(1000+h53("deb|"+DEB_SECRET+"|"+sid+"|"+lk)%9000)}
 const LV_K="atelierSuiviEleves";
 const LV={on:false,ev:{},seen:{},since:0,timer:null,init:false,err:"",upd:0,known:null};
 try{const o=JSON.parse(localStorage.getItem(LV_K)||"{}");LV.on=!!o.on;LV.since=o.since||0;LV.seen=o.seen||{};}catch(e){}
@@ -4828,9 +4832,9 @@ function lvStudents(){const st={};
     if(d.e==="fin"){s.etat="terminé";s.note=d.total_auto!=null?String(d.total_auto).replace(".",",")+" pts":d.score!=null?d.score+" / "+d.total:"envoyé";}
   });return Object.values(st).sort((a,b)=>a.t0-b.t0);}
 function lvAlerts(L){const A=[];L.forEach(s=>{const n=(s.prenom+" "+s.nom).trim()||"Élève";
-  if(s.dem)A.push({id:"d"+s.sid+s.dem.t,ic:"🙋",t:n+" demande le code de déblocage",b:s.app+" · bloqué à la question "+(s.dem.q||"?"),at:s.dem.t});
+  if(s.dem)A.push({id:"d"+s.sid+s.dem.t,ic:"🙋",t:n+" demande le code de déblocage",b:s.app+" · bloqué à la question "+(s.dem.q||"?"),code:s.dem.lk?debCode(s.sid,s.dem.lk):"",at:s.dem.t});
   if(s.aide)A.push({id:"a"+s.sid+s.aide.t,ic:"✋",t:n+" a besoin d’aide",b:s.app+(s.aide.p?" · page "+s.aide.p:""),at:s.aide.t});
-  s.fr.forEach(f=>A.push({id:"f"+s.sid+f.t,ic:"🔒",t:n+" a quitté l’appli",b:s.app+" · "+(f.r||"sortie")+(f.q?" · question "+f.q:""),at:f.t}));});
+  s.fr.forEach(f=>A.push({id:"f"+s.sid+f.t,ic:"🔒",t:n+" a quitté l’appli",b:s.app+" · "+(f.r||"sortie")+(f.q?" · question "+f.q:""),code:f.lk&&s.etat==="bloqué"?debCode(s.sid,f.lk):"",at:f.t}));});
   return A.sort((a,b)=>b.at-a.at);}
 function lvSet(on){LV.on=on;lvSave();clearInterval(LV.timer);LV.timer=null;if(on){lvPoll();LV.timer=setInterval(lvPoll,5000);}else lvDraw();}
 function lvDraw(){
@@ -4838,7 +4842,7 @@ function lvDraw(){
   if(LV.on&&LV.init&&fresh.length){lvBip();fresh.forEach(a=>lvNotif(a.ic+" "+a.t,a.b));}
   if(LV.upd){LV.known=new Set(A.map(a=>a.id));LV.init=true;}
   const bar=$("#lvBar");if(bar){const lp=$("#lvP"),show=LV.on&&neu.length>0&&(!lp||lp.hidden);bar.hidden=!show;
-    bar.innerHTML=show?`<b>${neu[0].ic} ${esc(neu[0].t)}</b><span>${esc(neu[0].b)} · ${lvH(neu[0].at)}${neu.length>1?` · + ${neu.length-1} autre(s) alerte(s)`:""}</span><button class="btn" id="lvBarOpen">Voir</button><button class="btn" id="lvBarOk">✓ Vu</button>`:"";
+    bar.innerHTML=show?`<b>${neu[0].ic} ${esc(neu[0].t)}${neu[0].code?` – code ${neu[0].code}`:""}</b><span>${esc(neu[0].b)} · ${lvH(neu[0].at)}${neu.length>1?` · + ${neu.length-1} autre(s) alerte(s)`:""}</span><button class="btn" id="lvBarOpen">Voir</button><button class="btn" id="lvBarOk">✓ Vu</button>`:"";
     if(show){$("#lvBarOpen").onclick=lvOpen;$("#lvBarOk").onclick=()=>{neu.forEach(a=>LV.seen[a.id]=1);lvSave();lvDraw();};}}
   const ob=$("#lvOpen");if(ob)ob.textContent=(LV.on&&neu.length?"🔴 ":"🔔 ")+"Suivi des élèves"+(LV.on&&neu.length?" ("+neu.length+")":"");
   const P=$("#lvP");if(!P||P.hidden)return;const C=P.querySelector(".lv-card");
@@ -4848,7 +4852,7 @@ function lvDraw(){
    <div class="aprow"><button class="btn ${LV.on?"":"primary"}" id="lvOn">${LV.on?"⏸ Arrêter le suivi":"▶ Démarrer le suivi"}</button><button class="btn" id="lvSnd">🔔 Activer le son et les notifications</button><button class="btn" id="lvNew" title="Masque les élèves déjà affichés">🧹 Nouvelle séance</button>${neu.length?`<button class="btn" id="lvAll">✓ Tout marquer comme vu</button>`:""}</div>
    <div class="hint" id="lvSndOk"></div>
    <p class="hint">📱 Suivi aussi sur téléphone ou dans un autre onglet : <a href="https://eidf-applis.netlify.app/suivi.html" target="_blank" rel="noopener"><b>ouvrir la page de suivi en ligne</b></a></p>
-   <h3>Alertes</h3>${A.length?`<div class="lval">${A.map(a=>`<div class="lva${LV.seen[a.id]?" vu":""}"><span class="ic">${a.ic}</span><div><b>${esc(a.t)}</b><small>${esc(a.b)} · ${lvH(a.at)}</small></div>${LV.seen[a.id]?"<em>vu</em>":`<button class="btn" data-lvok="${esc(a.id)}">✓ Vu</button>`}</div>`).join("")}</div>`:`<p class="hint">Aucune alerte pour l’instant.</p>`}
+   <h3>Alertes</h3>${A.length?`<div class="lval">${A.map(a=>`<div class="lva${LV.seen[a.id]?" vu":""}"><span class="ic">${a.ic}</span><div><b>${esc(a.t)}</b><small>${esc(a.b)} · ${lvH(a.at)}</small>${a.code?`<span class="lvcode">🔑 Code de déblocage : <b>${a.code}</b></span>`:""}</div>${LV.seen[a.id]?"<em>vu</em>":`<button class="btn" data-lvok="${esc(a.id)}">✓ Vu</button>`}</div>`).join("")}</div>`:`<p class="hint">Aucune alerte pour l’instant.</p>`}
    <h3>Élèves connectés (${L.length})</h3>${L.length?`<div style="overflow-x:auto"><table class="lvt"><tr><th>Élève</th><th>Classe</th><th>Appli</th><th>Connexion</th><th>État</th><th>Sorties</th><th>Résultat</th></tr>${L.map(s=>`<tr><td><b>${esc((s.prenom+" "+s.nom).trim()||"?")}</b></td><td>${esc(s.classe||"–")}</td><td>${esc(s.app)}</td><td>${lvH(s.t0)}</td><td><span class="lvs ${s.dem||s.etat==="bloqué"?"lk":s.aide?"ai":s.etat==="terminé"?"ok":""}">${s.dem?"🙋 demande le code":s.aide?"✋ aide demandée":esc(s.etat)}</span></td><td>${s.fr.length?`<b style="color:#b3261e">${s.fr.length}</b> <small>${s.fr.map(f=>lvH(f.t)).join(", ")}</small>`:"0"}</td><td>${s.note?esc(s.note):"–"}</td></tr>`).join("")}</table></div>`:`<p class="hint">Aucun élève connecté depuis le début de la séance.</p>`}
    <p class="hint">Les alertes arrivent des applis élèves en ligne (QCM anti-fraude, TP à distance des applis EIDF) toutes les 5 secondes. Gardez l’Atelier ouvert : un bandeau rouge et un bip vous préviennent même si cette fenêtre est fermée. Pour être prévenu sur votre téléphone même écran éteint : appli gratuite <b>ntfy</b>, touche <b>+</b>, abonnez-vous aux sujets <b>${LV_TOPICS.map(T=>T.t+"-alerte").join("</b> et <b>")}</b>.</p>
   </div>`;
