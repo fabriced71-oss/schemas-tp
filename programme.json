@@ -743,7 +743,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-06T17:35:27.798Z",
+ "updatedAt": "2026-12-06T20:13:59.321Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -801,11 +801,20 @@
    "desc": "49 questions, 7 thèmes : NF C 15-100, C 16-600, C 14-100, C 18-510, KNX, IRVE, photovoltaïque. Prénom et nom obligatoires, blocage anti-fraude, suivi en direct par le formateur.",
    "url": "https://qcm-elec-antifraude.netlify.app/",
    "vis": true
+  },
+  {
+   "id": "app_qcmaf",
+   "titre": "QCM Électricité – contrôle anti-fraude",
+   "type": "QCM",
+   "desc": "49 questions (NF C 15-100, 16-600, 14-100, 18-510, KNX, IRVE, photovoltaïque). Identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur.",
+   "url": "https://qcm-elec-antifraude.netlify.app/",
+   "vis": true
   }
  ],
  "appsInstalled": [
   "app_salon",
   "app_hub",
-  "app_qcm_elec"
+  "app_qcm_elec",
+  "app_qcmaf"
  ]
 }
