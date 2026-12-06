@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-06T18:19:42.578Z",
+ "updatedAt": "2026-12-06T18:24:51.330Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -168,7 +168,10 @@
   },
   "blank": [
    "Schéma de principe à réaliser par l’apprenant"
-  ]
+  ],
+  "hide": {
+   "evaluation": true
+  }
  },
  "uni": [
   {
