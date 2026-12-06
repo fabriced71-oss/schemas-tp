@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-06T18:19:22.697Z",
+ "updatedAt": "2026-12-06T18:19:42.578Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -144,7 +144,7 @@
  "tab": [],
  "fond": true,
  "tp": {
-  "formation": "CAP / Bac Pro MELEC",
+  "formation": "EEB180<br>",
   "duree": "3 h",
   "date": "",
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
