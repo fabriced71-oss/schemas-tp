@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-06T18:58:42.163Z",
+ "updatedAt": "2026-12-06T18:59:03.054Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -127,7 +127,9 @@
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {
-   "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage."
+   "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage.",
+   "materiel": "QtéDésignationRepères sur le schéma1Inter. différentiel 40A 30mAI11DisjoncteurD11Sortie de câbleSC11Boîte d’encastrementB11Radiateur / convecteur (L · N · fil pilote)R11Connecteur automatique 2 entréesX31Connecteur automatique 3 entréesX42Connecteur automatique 4 entréesX1, X2 Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.",
+   "contraintes": "Sécurité : travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire. Respecter le schéma et les repères (9 organes à câbler). Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange. Sections et protections selon la NF C 15-100 : Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte. Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur."
   },
   "pages": {
    "uni": false,
