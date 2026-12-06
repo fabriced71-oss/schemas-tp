@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-06T18:35:40.382Z",
+ "updatedAt": "2026-12-06T18:57:41.127Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -24,17 +24,6 @@
    "w": 48,
    "rot": 0,
    "label": "D1",
-   "showLabel": true
-  },
-  {
-   "id": "xtio189m",
-   "k": "comp",
-   "type": "D2",
-   "cx": 185,
-   "cy": 269.675240872211,
-   "w": 48,
-   "rot": 0,
-   "label": "D2",
    "showLabel": true
   },
   {
@@ -105,39 +94,6 @@
    "w": 351,
    "rot": 0,
    "label": "R1",
-   "showLabel": true
-  },
-  {
-   "id": "5v1k3nc7",
-   "k": "comp",
-   "type": "THmeca",
-   "cx": 375,
-   "cy": 549.2323529411765,
-   "w": 157,
-   "rot": 0,
-   "label": "TH1",
-   "showLabel": true
-  },
-  {
-   "id": "9s3hg28t",
-   "k": "comp",
-   "type": "MYSTmod",
-   "cx": 233.5,
-   "cy": 269.675240872211,
-   "w": 49,
-   "rot": 0,
-   "label": "?1",
-   "showLabel": true
-  },
-  {
-   "id": "1w7txf8o",
-   "k": "comp",
-   "type": "MYSTmod",
-   "cx": 281.5,
-   "cy": 269.82287018255585,
-   "w": 49,
-   "rot": 0,
-   "label": "?2",
    "showLabel": true
   }
  ],
@@ -216,7 +172,8 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {
-  "els": "land"
+  "els": "land",
+  "sx_gmqoxjjj": "land"
  },
  "binomes": [
   [
@@ -344,5 +301,153 @@
   },
   "start": {}
  },
- "animCfg": null
+ "animCfg": null,
+ "sx": {
+  "list": [
+   {
+    "id": "gmqoxjjj",
+    "titre": "Schéma de câblage 2"
+   }
+  ],
+  "data": {
+   "gmqoxjjj": [
+    {
+     "id": "54dsop6x",
+     "k": "comp",
+     "type": "I2",
+     "cx": 64.5,
+     "cy": 269.675240872211,
+     "w": 97,
+     "rot": 0,
+     "label": "I1",
+     "showLabel": true
+    },
+    {
+     "id": "mop5g1t4",
+     "k": "comp",
+     "type": "D2",
+     "cx": 137,
+     "cy": 268.587740872211,
+     "w": 48,
+     "rot": 0,
+     "label": "D1",
+     "showLabel": true
+    },
+    {
+     "id": "mtqdthvv",
+     "k": "comp",
+     "type": "D2",
+     "cx": 185,
+     "cy": 269.675240872211,
+     "w": 48,
+     "rot": 0,
+     "label": "D2",
+     "showLabel": true
+    },
+    {
+     "id": "rjdkx81o",
+     "k": "comp",
+     "type": "boite",
+     "cx": 678,
+     "cy": 291.7213615618662,
+     "w": 246,
+     "rot": 0,
+     "label": "B1",
+     "showLabel": false
+    },
+    {
+     "id": "s7tdqk52",
+     "k": "comp",
+     "type": "conn4",
+     "cx": 621,
+     "cy": 228.76662018255587,
+     "w": 55,
+     "rot": 0,
+     "label": "X1",
+     "showLabel": false,
+     "ccol": "phase"
+    },
+    {
+     "id": "0fzkxbo9",
+     "k": "comp",
+     "type": "conn4",
+     "cx": 745,
+     "cy": 228.76662018255587,
+     "w": 55,
+     "rot": 0,
+     "label": "X2",
+     "showLabel": false,
+     "ccol": "neutre"
+    },
+    {
+     "id": "t2ipuibq",
+     "k": "comp",
+     "type": "conn2",
+     "cx": 742,
+     "cy": 353.76662018255587,
+     "w": 30,
+     "rot": 0,
+     "label": "X3",
+     "showLabel": false,
+     "ccol": "terre"
+    },
+    {
+     "id": "j3y974k6",
+     "k": "comp",
+     "type": "conn3",
+     "cx": 638,
+     "cy": 348.76662018255587,
+     "w": 47,
+     "rot": 0,
+     "label": "X4",
+     "showLabel": false,
+     "ccol": "orange"
+    },
+    {
+     "id": "be63ijtm",
+     "k": "comp",
+     "type": "rad",
+     "cx": 916.5,
+     "cy": 576.4411764705883,
+     "w": 351,
+     "rot": 0,
+     "label": "R1",
+     "showLabel": true
+    },
+    {
+     "id": "rzg2r5so",
+     "k": "comp",
+     "type": "THmeca",
+     "cx": 375,
+     "cy": 549.2323529411765,
+     "w": 157,
+     "rot": 0,
+     "label": "TH1",
+     "showLabel": true
+    },
+    {
+     "id": "3vq6tly6",
+     "k": "comp",
+     "type": "MYSTmod",
+     "cx": 233.5,
+     "cy": 269.675240872211,
+     "w": 49,
+     "rot": 0,
+     "label": "?1",
+     "showLabel": true
+    },
+    {
+     "id": "5q12rurf",
+     "k": "comp",
+     "type": "MYSTmod",
+     "cx": 281.5,
+     "cy": 269.82287018255585,
+     "w": 49,
+     "rot": 0,
+     "label": "?2",
+     "showLabel": true
+    }
+   ]
+  }
+ }
 }
