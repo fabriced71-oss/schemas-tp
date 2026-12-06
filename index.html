@@ -4829,6 +4829,7 @@ function lvStudents(){const st={};
     if(d.e==="demande"){s.dem=d;s.etat="bloqué";}
     if(d.e==="deblocage"){s.dem=null;s.etat="en cours";}
     if(d.e==="aide")s.aide=d;
+    if(d.e==="reinit"){s.etat="remis à zéro";s.dem=null;s.reinit=true;}
     if(d.e==="fin"){s.etat="terminé";s.note=d.total_auto!=null?String(d.total_auto).replace(".",",")+" pts":d.score!=null?d.score+" / "+d.total:"envoyé";}
   });return Object.values(st).sort((a,b)=>a.t0-b.t0);}
 function lvAlerts(L){const A=[];L.forEach(s=>{const n=(s.prenom+" "+s.nom).trim()||"Élève";
@@ -4853,7 +4854,7 @@ function lvDraw(){
    <div class="hint" id="lvSndOk"></div>
    <p class="hint">📱 Suivi aussi sur téléphone ou dans un autre onglet : <a href="https://eidf-applis.netlify.app/suivi.html" target="_blank" rel="noopener"><b>ouvrir la page de suivi en ligne</b></a></p>
    <h3>Alertes</h3>${A.length?`<div class="lval">${A.map(a=>`<div class="lva${LV.seen[a.id]?" vu":""}"><span class="ic">${a.ic}</span><div><b>${esc(a.t)}</b><small>${esc(a.b)} · ${lvH(a.at)}</small>${a.code?`<span class="lvcode">🔑 Code de déblocage : <b>${a.code}</b></span>`:""}</div>${LV.seen[a.id]?"<em>vu</em>":`<button class="btn" data-lvok="${esc(a.id)}">✓ Vu</button>`}</div>`).join("")}</div>`:`<p class="hint">Aucune alerte pour l’instant.</p>`}
-   <h3>Élèves connectés (${L.length})</h3>${L.length?`<div style="overflow-x:auto"><table class="lvt"><tr><th>Élève</th><th>Classe</th><th>Appli</th><th>Connexion</th><th>État</th><th>Sorties</th><th>Résultat</th></tr>${L.map(s=>`<tr><td><b>${esc((s.prenom+" "+s.nom).trim()||"?")}</b></td><td>${esc(s.classe||"–")}</td><td>${esc(s.app)}</td><td>${lvH(s.t0)}</td><td><span class="lvs ${s.dem||s.etat==="bloqué"?"lk":s.aide?"ai":s.etat==="terminé"?"ok":""}">${s.dem?"🙋 demande le code":s.aide?"✋ aide demandée":esc(s.etat)}</span></td><td>${s.fr.length?`<b style="color:#b3261e">${s.fr.length}</b> <small>${s.fr.map(f=>lvH(f.t)).join(", ")}</small>`:"0"}</td><td>${s.note?esc(s.note):"–"}</td></tr>`).join("")}</table></div>`:`<p class="hint">Aucun élève connecté depuis le début de la séance.</p>`}
+   <h3>Élèves connectés (${L.length})</h3>${L.length?`<div style="overflow-x:auto"><table class="lvt"><tr><th>Élève</th><th>Classe</th><th>Appli</th><th>Connexion</th><th>État</th><th>Sorties</th><th>Résultat</th></tr>${L.map(s=>`<tr><td><b>${esc((s.prenom+" "+s.nom).trim()||"?")}</b>${s.app==="QCM anti-fraude"&&!s.reinit?`<br><button class="btn" data-lvrst="${esc(s.sid)}" data-nm="${esc((s.prenom+" "+s.nom).trim())}" title="Remettre le QCM de cet élève à zéro : son téléphone revient à l’écran de connexion">↺ Reset</button>`:""}</td><td>${esc(s.classe||"–")}</td><td>${esc(s.app)}</td><td>${lvH(s.t0)}</td><td><span class="lvs ${s.dem||s.etat==="bloqué"?"lk":s.aide?"ai":s.etat==="terminé"?"ok":""}">${s.dem?"🙋 demande le code":s.aide?"✋ aide demandée":esc(s.etat)}</span></td><td>${s.fr.length?`<b style="color:#b3261e">${s.fr.length}</b> <small>${s.fr.map(f=>lvH(f.t)).join(", ")}</small>`:"0"}</td><td>${s.note?esc(s.note):"–"}</td></tr>`).join("")}</table></div>`:`<p class="hint">Aucun élève connecté depuis le début de la séance.</p>`}
    <p class="hint">Les alertes arrivent des applis élèves en ligne (QCM anti-fraude, TP à distance des applis EIDF) toutes les 5 secondes. Gardez l’Atelier ouvert : un bandeau rouge et un bip vous préviennent même si cette fenêtre est fermée. Pour être prévenu sur votre téléphone même écran éteint : appli gratuite <b>ntfy</b>, touche <b>+</b>, abonnez-vous aux sujets <b>${LV_TOPICS.map(T=>T.t+"-alerte").join("</b> et <b>")}</b>.</p>
   </div>`;
   $("#lvX").onclick=()=>{P.hidden=true;lvDraw();};
@@ -4861,7 +4862,10 @@ function lvDraw(){
   $("#lvSnd").onclick=async()=>{lvAudio();lvBip();let m="Son activé.";try{if(window.Notification){const p=await Notification.requestPermission();m+=p==="granted"?" Notifications activées.":" Notifications refusées par le navigateur (le bandeau rouge et le bip restent actifs).";}else m+=" Notifications non disponibles ici : utilisez l’appli ntfy.";}catch(e){}const z=$("#lvSndOk");if(z)z.textContent=m;};
   $("#lvNew").onclick=ev=>confirmBtn(ev.currentTarget,"Repartir de zéro ?",()=>{LV.since=Date.now();LV.seen={};lvSave();lvDraw();});
   if($("#lvAll"))$("#lvAll").onclick=()=>{neu.forEach(a=>LV.seen[a.id]=1);lvSave();lvDraw();};
-  C.querySelectorAll("[data-lvok]").forEach(b=>b.onclick=()=>{LV.seen[b.dataset.lvok]=1;lvSave();lvDraw();});}
+  C.querySelectorAll("[data-lvok]").forEach(b=>b.onclick=()=>{LV.seen[b.dataset.lvok]=1;lvSave();lvDraw();});
+  C.querySelectorAll("[data-lvrst]").forEach(b=>b.onclick=ev=>confirmBtn(ev.currentTarget,"Confirmer le reset ?",async()=>{const sid=b.dataset.lvrst,t=Date.now();b.disabled=true;b.textContent="Envoi…";
+    let ok=false;try{ok=(await fetch("https://ntfy.sh/qcm-elec-3b32f7c42998c37e",{method:"POST",body:JSON.stringify({v:1,e:"cmd_reset",to:sid,t,k:debCode(sid,"reset"+t)})})).ok}catch(e){}
+    b.textContent=ok?"✅ Envoyé":"Échec – réessayer";b.disabled=ok;}));}
 function lvOpen(){const P=$("#lvP");P.hidden=false;lvAudio();P.onclick=e=>{if(e.target===P){P.hidden=true;lvDraw();}};lvDraw();}
 $("#lvOpen").onclick=lvOpen;
 if(LV.on)lvSet(true);else lvDraw();
