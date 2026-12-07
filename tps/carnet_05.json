@@ -2,7 +2,7 @@
  "id": "carnet_05",
  "titre": "Carnet 05 – Le télérupteur unipolaire",
  "semaine": 0,
- "updatedAt": "2026-11-27T12:18:14.331Z",
+ "updatedAt": "2026-11-27T12:23:37.369Z",
  "els": [
   {
    "id": "cx0065",
@@ -362,5 +362,10 @@
   ]
  ],
  "binomesAt": "2026-11-27T11:59:04.362Z",
- "absents": []
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
 }
