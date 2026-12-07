@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-07T07:36:30.763Z",
+ "updatedAt": "2026-12-07T07:43:01.356Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -105,6 +105,28 @@
    "w": 94,
    "rot": 0,
    "label": "SC1",
+   "showLabel": true
+  },
+  {
+   "id": "gmiqqql7",
+   "k": "comp",
+   "type": "GEmod",
+   "cx": 280.5,
+   "cy": 248.76662018255587,
+   "w": 286,
+   "rot": 0,
+   "label": "G1",
+   "showLabel": true
+  },
+  {
+   "id": "eyzcgw46",
+   "k": "comp",
+   "type": "THprog",
+   "cx": 805,
+   "cy": 290.6338615618662,
+   "w": 233,
+   "rot": 0,
+   "label": "TH1",
    "showLabel": true
   }
  ],
