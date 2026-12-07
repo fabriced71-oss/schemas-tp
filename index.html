@@ -374,6 +374,7 @@ button.chip{cursor:pointer}
       <label class="chk" title="Permet de modifier les thèmes et les cours de chaque semaine"><input type="checkbox" id="pEdit"> Mode formateur</label>
       <label class="chk" for="pStart">Début de la formation <input type="date" id="pStart"></label>
       <button class="btn" id="pPrint">Imprimer</button>
+      <button class="btn" id="pSauv" title="Exporter ou importer une sauvegarde (TP, programme, classe)">💾 Sauvegarde</button><input type="file" id="pSauvF" accept=".json,application/json" hidden>
       <button class="btn" id="hApps" title="Applis à donner aux apprenants avec QR code (QCM, schémas, examens blancs…)">📱 Applis élèves</button>
       <button class="btn" id="hAnim" title="Animations interactives des schémas"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg> Animations</button>
       <button class="btn primary" id="goAtelier">Ouvrir l’atelier schémas →</button>
@@ -4934,6 +4935,23 @@ function apResRender(a){const o=$("#apBig"),d=apResData(a),R=apResRows(a),med=["
       <table><tr><th>Rang</th><th>Apprenant</th><th>Classe</th><th>Temps</th><th>QCM</th><th>Rapidité</th><th>Note formateur</th><th>Total</th></tr>${R2.map((r,i)=>`<tr class="${i===0&&r.tot>0?"w":""}"><td>${r.tot>0?(med[i]||i+1):"–"}</td><td>${esc(r.prenom)} ${esc(r.nom)}</td><td>${esc(r.classe)}</td><td>${Math.floor(r.duree)} min</td><td>${fmt(r.qcm)} / ${r.qmax}</td><td>${fmt(r.tp)}</td><td>${r.note===""?"…":fmt(r.note)} / ${d.bar}</td><td><b>${fmt(r.tot)}</b>${i===0&&r.tot>0?" 🏆":""}</td></tr>`).join("")}</table></body></html>`;
     const fr=document.createElement("iframe");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(fr);
     fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print();}catch(e){toast("Impression impossible ici");}setTimeout(()=>fr.remove(),2000);},300);};fr.srcdoc=html;};}
+/* ---------- sauvegarde : export / import de toutes les données (TP, programme, classe) ---------- */
+function sauvExport(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^tp-/.test(k)&&k!=="tp-gh")data[k]=localStorage.getItem(k);}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"atelier-schemas",type:"sauvegarde",v:1,date:new Date().toISOString(),data})],{type:"application/json"}));a.download="sauvegarde-atelier-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();toast("Sauvegarde exportée");}
+async function sauvImport(file){let j;try{j=JSON.parse(await file.text());}catch(e){toast("Fichier illisible");return;}
+  if(!j||j.app!=="atelier-schemas"||!j.data){toast("Ce fichier n’est pas une sauvegarde de l’Atelier");return;}
+  const D=j.data,P=k=>{try{return D[k]?JSON.parse(D[k]):null}catch(e){return null}};let nT=0,nN=0;
+  const lib=LS.get("tp-lib",{}),inLib=P("tp-lib")||{},added=[];
+  for(const [id,t] of Object.entries(inLib)){const cur=lib[id];if(!cur||(t.updatedAt||"")>(cur.updatedAt||"")){if(!cur)nN++;lib[id]=t;added.push(t);nT++;}}
+  LS.set("tp-lib",lib);
+  let progMsg="";const ip=P("tp-prog");
+  if(ip&&ip.weeks){if(!prog||!prog.updatedAt||(ip.updatedAt||"")>(prog.updatedAt||"")||confirm("Remplacer le programme actuel par celui de la sauvegarde (du "+new Date(ip.updatedAt||j.date).toLocaleDateString("fr-FR")+") ?")){prog=ip;progChanged(true);progMsg=" · programme repris";}}
+  const ic=P("tp-classe");let clMsg="";if(ic&&ic.eleves&&ic.eleves.length){const cc=LS.get("tp-classe",{nom:"",eleves:[]});if(!cc.eleves||!cc.eleves.length||confirm("Remplacer la classe actuelle ("+(cc.eleves||[]).length+" élèves) par celle de la sauvegarde ("+ic.eleves.length+" élèves) ?")){LS.set("tp-classe",ic);clMsg=" · classe reprise";}}
+  let ghMsg="";if(added.length&&typeof ghCanWrite==="function"&&ghCanWrite()){ghMsg=" · envoi sur GitHub en cours";for(const t of added){try{await store.saveGh(t);}catch(e){}}}
+  toast(nT+" TP importé(s) ("+nN+" nouveaux)"+progMsg+clMsg+ghMsg);if(view==="home")renderHome();}
+$("#pSauv").onclick=()=>{const b=$("#pSauv");if(b.dataset.open){delete b.dataset.open;$("#pSauvF").click();return;}
+  if(confirm("Exporter une sauvegarde (OK) ou importer une sauvegarde (Annuler) ?"))sauvExport();else $("#pSauvF").click();};
+$("#pSauvF").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)sauvImport(f);};
 $("#hApps").onclick=openApps;$("#bApps").onclick=openApps;
 $("#anFull").onclick=()=>{const el=$("#anM .an-card");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});};
 
