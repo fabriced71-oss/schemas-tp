@@ -2,7 +2,7 @@
  "id": "tnhebxiv",
  "titre": "TP Telerupteur ",
  "semaine": 5,
- "updatedAt": "2026-12-07T20:51:33.258Z",
+ "updatedAt": "2026-12-07T20:53:17.530Z",
  "els": [
   {
    "id": "kvweu2og",
@@ -206,11 +206,119 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "s5bas3jo",
+   "0059pcjo"
+  ],
+  [
+   "k07b6fxi",
+   "02lba9t5"
+  ],
+  [
+   "lyz74ymn",
+   "uxin4zqx"
+  ],
+  [
+   "qoguj9ly",
+   "hlkx9j5w"
+  ],
+  [
+   "nqqsciba",
+   "s3dk4zyb"
+  ],
+  [
+   "fu4p2hsi",
+   "368ocbqw"
+  ],
+  [
+   "9c14r03q",
+   "fkbv2aoa"
+  ],
+  [
+   "3peivxaw",
+   "bdbw7d8a"
+  ],
+  [
+   "wp1yz0j8",
+   "568xt5xk"
+  ],
+  [
+   "oddzc9v7",
+   "y3oh8f93"
+  ],
+  [
+   "4wksj1km",
+   "t2ffd34e"
+  ],
+  [
+   "hzzonox3"
+  ]
+ ],
+ "binomesAt": "2026-12-07T20:52:57.529Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
+ "defis": [
+  [
+   [
+    "fu4p2hsi",
+    "368ocbqw"
+   ],
+   [
+    "4wksj1km",
+    "t2ffd34e"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "uxin4zqx"
+   ],
+   [
+    "nqqsciba",
+    "s3dk4zyb"
+   ]
+  ],
+  [
+   [
+    "oddzc9v7",
+    "y3oh8f93"
+   ],
+   [
+    "wp1yz0j8",
+    "568xt5xk"
+   ]
+  ],
+  [
+   [
+    "qoguj9ly",
+    "hlkx9j5w"
+   ],
+   [
+    "k07b6fxi",
+    "02lba9t5"
+   ]
+  ],
+  [
+   [
+    "s5bas3jo",
+    "0059pcjo"
+   ],
+   [
+    "3peivxaw",
+    "bdbw7d8a"
+   ]
+  ],
+  [
+   [
+    "hzzonox3"
+   ],
+   [
+    "9c14r03q",
+    "fkbv2aoa"
+   ]
+  ]
+ ],
+ "defisAt": "2026-12-07T20:52:57.529Z",
  "challenge": null,
  "animCfg": null,
  "sx": null
