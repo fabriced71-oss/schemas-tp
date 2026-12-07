@@ -2,7 +2,7 @@
  "id": "no6olz9k",
  "titre": "TP Semaine 3 Télérupteur, VV et permutateur ",
  "semaine": 3,
- "updatedAt": "2026-11-27T07:17:01.890Z",
+ "updatedAt": "2026-11-27T08:16:30.249Z",
  "els": [
   {
    "id": "ux2x5jjs",
@@ -686,5 +686,13 @@
  "cart": true,
  "formateur": "DUPIN",
  "consigne": "",
- "orient": {}
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
 }
