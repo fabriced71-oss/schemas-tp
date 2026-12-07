@@ -1,0 +1,277 @@
+{
+ "id": "carnet_19",
+ "titre": "Carnet 19 – Les volets roulants",
+ "semaine": 0,
+ "updatedAt": "2026-11-27T10:12:18.657Z",
+ "els": [
+  {
+   "id": "cx0317",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0318",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q",
+   "showLabel": true
+  },
+  {
+   "id": "cx0319",
+   "k": "comp",
+   "type": "boite",
+   "cx": 560,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0320",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     194,
+     330
+    ],
+    [
+     525,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "cx0321",
+   "k": "text",
+   "x": 202,
+   "y": 290,
+   "size": 10,
+   "bold": false,
+   "text": "Gaine ICTA – 4G1,5"
+  },
+  {
+   "id": "cx0322",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     548,
+     298
+    ],
+    [
+     548,
+     268
+    ],
+    [
+     700,
+     268
+    ],
+    [
+     700,
+     205.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0323",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     572,
+     298
+    ],
+    [
+     572,
+     250
+    ],
+    [
+     880,
+     250
+    ],
+    [
+     880,
+     205.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0324",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 700,
+   "cy": 165,
+   "w": 55,
+   "rot": 0,
+   "label": "M1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0325",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 880,
+   "cy": 165,
+   "w": 55,
+   "rot": 0,
+   "label": "M2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0326",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     548,
+     362
+    ],
+    [
+     548,
+     392
+    ],
+    [
+     700,
+     392
+    ],
+    [
+     700,
+     497.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0327",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     572,
+     362
+    ],
+    [
+     572,
+     410
+    ],
+    [
+     880,
+     410
+    ],
+    [
+     880,
+     497.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0328",
+   "k": "comp",
+   "type": "VR",
+   "cx": 700,
+   "cy": 520,
+   "w": 55,
+   "rot": 0,
+   "label": "S1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0329",
+   "k": "comp",
+   "type": "VR",
+   "cx": 880,
+   "cy": 520,
+   "w": 55,
+   "rot": 0,
+   "label": "S2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0330",
+   "k": "text",
+   "x": 40,
+   "y": 560,
+   "size": 13,
+   "bold": true,
+   "text": "Ce que dit la norme NF C 15-100 :"
+  },
+  {
+   "id": "cx0331",
+   "k": "text",
+   "x": 40,
+   "y": 582,
+   "size": 12,
+   "bold": false,
+   "text": "• Section des conducteurs : 1,5 mm²"
+  },
+  {
+   "id": "cx0332",
+   "k": "text",
+   "x": 40,
+   "y": 602,
+   "size": 12,
+   "bold": false,
+   "text": "• Interrupteur différentiel 30 mA type AC"
+  },
+  {
+   "id": "cx0333",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 12,
+   "bold": false,
+   "text": "• Protection : disjoncteur 16 A"
+  },
+  {
+   "id": "cx0334",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 12,
+   "bold": false,
+   "text": "• Un inter. montée / descente par volet"
+  },
+  {
+   "id": "cx0335",
+   "k": "text",
+   "x": 40,
+   "y": 700,
+   "size": 10,
+   "bold": false,
+   "text": "Conducteurs : phase rouge (ou marron/noir) · neutre bleu · PE vert/jaune · retours violet/orange."
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
