@@ -160,5 +160,11 @@
   "titre": "Carnet 12 – Circuit spécialisé – lave-linge",
   "semaine": 0,
   "updatedAt": "2026-11-27T10:12:15.778Z"
+ },
+ {
+  "id": "carnet_13",
+  "titre": "Carnet 13 – Circuit spécialisé – lave-vaisselle",
+  "semaine": 0,
+  "updatedAt": "2026-11-27T10:12:16.136Z"
  }
 ]
