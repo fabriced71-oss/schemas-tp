@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-07T14:48:53.611Z",
+ "updatedAt": "2026-12-07T20:32:45.847Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -825,12 +825,21 @@
    "desc": "49 questions (NF C 15-100, 16-600, 14-100, 18-510, KNX, IRVE, photovoltaïque). Identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur.",
    "url": "https://qcm-elec-antifraude.netlify.app/",
    "vis": true
+  },
+  {
+   "id": "app_qcmchauf",
+   "titre": "QCM Chauffage – contrôle anti-fraude",
+   "type": "QCM",
+   "desc": "25 questions (gestionnaire d’énergie, types de chauffage, régulation, fil pilote 4 / 6 ordres, dimensionnement). Identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur.",
+   "url": "https://qcm-chauffage-antifraude.netlify.app/",
+   "vis": true
   }
  ],
  "appsInstalled": [
   "app_salon",
   "app_hub",
   "app_qcm_elec",
-  "app_qcmaf"
+  "app_qcmaf",
+  "app_qcmchauf"
  ]
 }
