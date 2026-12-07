@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage ",
  "semaine": 5,
- "updatedAt": "2026-12-07T08:10:23.302Z",
+ "updatedAt": "2026-12-07T08:11:16.416Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -202,53 +202,51 @@
  },
  "binomes": [
   [
-   "9c14r03q",
-   "02lba9t5"
+   "4wksj1km",
+   "hzzonox3"
   ],
   [
-   "uxin4zqx",
-   "s3dk4zyb"
+   "568xt5xk",
+   "lyz74ymn"
   ],
   [
-   "fkbv2aoa",
-   "y3oh8f93"
-  ],
-  [
-   "lyz74ymn",
-   "bdbw7d8a"
-  ],
-  [
-   "qoguj9ly",
-   "4wksj1km"
-  ],
-  [
-   "hzzonox3",
+   "wp1yz0j8",
    "fu4p2hsi"
   ],
   [
    "nqqsciba",
-   "0059pcjo"
+   "9c14r03q"
   ],
   [
-   "3peivxaw",
-   "568xt5xk"
+   "uxin4zqx",
+   "s5bas3jo"
   ],
   [
    "t2ffd34e",
-   "wp1yz0j8"
+   "368ocbqw"
   ],
   [
-   "oddzc9v7",
+   "3peivxaw",
+   "s3dk4zyb"
+  ],
+  [
+   "02lba9t5",
    "k07b6fxi"
   ],
   [
-   "s5bas3jo",
-   "368ocbqw"
+   "qoguj9ly",
+   "oddzc9v7"
+  ],
+  [
+   "bdbw7d8a",
+   "y3oh8f93"
   ]
  ],
- "binomesAt": "2026-12-06T18:01:30.222Z",
+ "binomesAt": "2026-12-07T08:10:56.412Z",
  "absents": [
-  "hlkx9j5w"
+  "hlkx9j5w",
+  "fkbv2aoa",
+  "0059pcjo"
  ],
  "defis": [
   [
