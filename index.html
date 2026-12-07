@@ -374,7 +374,7 @@ button.chip{cursor:pointer}
       <label class="chk" title="Permet de modifier les thèmes et les cours de chaque semaine"><input type="checkbox" id="pEdit"> Mode formateur</label>
       <label class="chk" for="pStart">Début de la formation <input type="date" id="pStart"></label>
       <button class="btn" id="pPrint">Imprimer</button>
-      <button class="btn" id="pSauv" title="Exporter ou importer une sauvegarde (TP, programme, classe)">💾 Sauvegarde</button><input type="file" id="pSauvF" accept=".json,application/json" hidden>
+      <button class="btn" id="pSauv" title="Exporter une sauvegarde (TP, programme, classe)">💾 Exporter</button><button class="btn" id="pSauvI" title="Importer une sauvegarde (fichier sauvegarde-atelier-….json)">📂 Importer</button><input type="file" id="pSauvF" accept=".json,application/json" hidden>
       <button class="btn" id="hApps" title="Applis à donner aux apprenants avec QR code (QCM, schémas, examens blancs…)">📱 Applis élèves</button>
       <button class="btn" id="hAnim" title="Animations interactives des schémas"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M10 8.5v7l6-3.5z" fill="currentColor"></path></svg> Animations</button>
       <button class="btn primary" id="goAtelier">Ouvrir l’atelier schémas →</button>
@@ -4949,8 +4949,7 @@ async function sauvImport(file){let j;try{j=JSON.parse(await file.text());}catch
   const ic=P("tp-classe");let clMsg="";if(ic&&ic.eleves&&ic.eleves.length){const cc=LS.get("tp-classe",{nom:"",eleves:[]});if(!cc.eleves||!cc.eleves.length||confirm("Remplacer la classe actuelle ("+(cc.eleves||[]).length+" élèves) par celle de la sauvegarde ("+ic.eleves.length+" élèves) ?")){LS.set("tp-classe",ic);clMsg=" · classe reprise";}}
   let ghMsg="";if(added.length&&typeof ghCanWrite==="function"&&ghCanWrite()){ghMsg=" · envoi sur GitHub en cours";for(const t of added){try{await store.saveGh(t);}catch(e){}}}
   toast(nT+" TP importé(s) ("+nN+" nouveaux)"+progMsg+clMsg+ghMsg);if(view==="home")renderHome();}
-$("#pSauv").onclick=()=>{const b=$("#pSauv");if(b.dataset.open){delete b.dataset.open;$("#pSauvF").click();return;}
-  if(confirm("Exporter une sauvegarde (OK) ou importer une sauvegarde (Annuler) ?"))sauvExport();else $("#pSauvF").click();};
+$("#pSauv").onclick=()=>sauvExport();$("#pSauvI").onclick=()=>$("#pSauvF").click();
 $("#pSauvF").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)sauvImport(f);};
 $("#hApps").onclick=openApps;$("#bApps").onclick=openApps;
 $("#anFull").onclick=()=>{const el=$("#anM .an-card");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});};
