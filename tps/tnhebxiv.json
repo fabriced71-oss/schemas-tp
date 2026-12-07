@@ -2,7 +2,7 @@
  "id": "tnhebxiv",
  "titre": "TP chauffage avec sécurité ",
  "semaine": 5,
- "updatedAt": "2026-12-07T20:44:02.530Z",
+ "updatedAt": "2026-12-07T20:46:21.417Z",
  "els": [
   {
    "id": "kvweu2og",
@@ -63,11 +63,88 @@
    "id": "62fvq1aq",
    "k": "comp",
    "type": "SAv",
-   "cx": 460,
-   "cy": 580,
+   "cx": 450,
+   "cy": 621.5775862068965,
    "w": 90,
    "rot": 0,
    "label": "S1",
+   "showLabel": true
+  },
+  {
+   "id": "13gcrh3m",
+   "k": "comp",
+   "type": "boite",
+   "cx": 540,
+   "cy": 445,
+   "w": 184,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
+  },
+  {
+   "id": "s16nt2tm",
+   "k": "comp",
+   "type": "TLe",
+   "cx": 550,
+   "cy": 435,
+   "w": 80,
+   "rot": 0,
+   "label": "TL1",
+   "showLabel": true
+  },
+  {
+   "id": "bqsbblts",
+   "k": "comp",
+   "type": "BP",
+   "cx": 615,
+   "cy": 620,
+   "w": 90,
+   "rot": 0,
+   "label": "BP1",
+   "showLabel": true
+  },
+  {
+   "id": "thdszwll",
+   "k": "comp",
+   "type": "prise",
+   "cx": 785,
+   "cy": 620,
+   "w": 90,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "x1n4iwfb",
+   "k": "comp",
+   "type": "hublot",
+   "cx": 820,
+   "cy": 185,
+   "w": 219,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "f0hdra37",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 490,
+   "cy": 185,
+   "w": 110,
+   "rot": 0,
+   "label": "L2",
+   "showLabel": true
+  },
+  {
+   "id": "kskwy6rn",
+   "k": "comp",
+   "type": "TLe",
+   "cx": 820,
+   "cy": 223.85529411764708,
+   "w": 52,
+   "rot": 0,
+   "label": "TL2",
    "showLabel": true
   }
  ],
