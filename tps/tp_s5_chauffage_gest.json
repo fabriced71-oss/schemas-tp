@@ -2,7 +2,7 @@
  "id": "tp_s5_chauffage_gest",
  "titre": "TP Chauffage – Gestionnaire d’énergie et thermostat d’ambiance",
  "semaine": 5,
- "updatedAt": "2026-12-07T07:34:46.777Z",
+ "updatedAt": "2026-12-07T08:24:52.175Z",
  "els": [
   {
    "id": "gh001",
@@ -113,8 +113,8 @@
   {
    "id": "gh011",
    "k": "text",
-   "x": 520,
-   "y": 215,
+   "x": 465,
+   "y": 240,
    "size": 10,
    "bold": false,
    "text": "Boîtier d’ambiance (séjour) – liaison BUS A bornes 9-10"
@@ -199,7 +199,8 @@
   "plans": [
    "gest_bornes"
   ],
-  "pages": {}
+  "pages": {},
+  "gen": {}
  },
  "uni": [],
  "multi": [],
