@@ -388,12 +388,19 @@
     {
      "type": "TP",
      "titre": "Circuit prises de courant 16 A"
+    },
+    {
+     "type": "TP",
+     "titre": "TP Chauffage – Gestionnaire d’énergie et thermostat d’ambiance",
+     "tp": "tp_s5_chauffage_gest"
     }
    ],
    "days": [
     {
      "cours": [],
-     "fiches": []
+     "fiches": [
+      "tp_s5_chauffage_gest"
+     ]
     },
     {
      "cours": [],
@@ -743,7 +750,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-06T20:13:59.321Z",
+ "updatedAt": "2026-12-07T07:34:46.778Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -763,7 +770,8 @@
   "tp_s4_espace2",
   "tp_s4_espace2",
   "tp_s4_espace3",
-  "tp_s4_espace3"
+  "tp_s4_espace3",
+  "tp_s5_chauffage_gest"
  ],
  "carnetInstalled": [
   "carnet_01",
