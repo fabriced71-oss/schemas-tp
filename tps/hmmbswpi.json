@@ -2,7 +2,7 @@
  "id": "hmmbswpi",
  "titre": "Lundi S4 – contacteur jour nuit pour ECS",
  "semaine": 4,
- "updatedAt": "2026-11-30T07:08:34.776Z",
+ "updatedAt": "2026-11-30T07:08:45.135Z",
  "els": [
   {
    "id": "e8lshcy8",
@@ -228,5 +228,10 @@
  "orient": {},
  "binomes": null,
  "binomesAt": null,
- "absents": []
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
 }
