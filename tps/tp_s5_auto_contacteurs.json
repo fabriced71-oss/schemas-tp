@@ -1,18 +1,9 @@
 {
  "id": "tp_s5_auto_contacteurs",
- "titre": "TP – Automatisation par contacteurs : éclairage extérieur et volet roulant",
+ "titre": "TP – Automatisation  : éclairage extérieur et volet roulant",
  "semaine": 5,
- "updatedAt": "2026-12-07T21:40:56.218Z",
+ "updatedAt": "2026-12-07T21:41:42.033Z",
  "els": [
-  {
-   "id": "km001",
-   "k": "text",
-   "x": 40,
-   "y": 60,
-   "size": 15,
-   "bold": true,
-   "text": "TP – Automatisation par contacteurs : schémas de commande et de puissance à réaliser"
-  },
   {
    "id": "xkqmdka8",
    "k": "comp",
