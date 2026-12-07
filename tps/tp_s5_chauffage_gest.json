@@ -1,0 +1,218 @@
+{
+ "id": "tp_s5_chauffage_gest",
+ "titre": "TP Chauffage – Gestionnaire d’énergie et thermostat d’ambiance",
+ "semaine": 5,
+ "updatedAt": "2026-12-07T07:34:46.777Z",
+ "els": [
+  {
+   "id": "gh001",
+   "k": "text",
+   "x": 40,
+   "y": 60,
+   "size": 15,
+   "bold": true,
+   "text": "TP Chauffage – Gestionnaire d’énergie + thermostat d’ambiance (fil pilote, 2 zones)"
+  },
+  {
+   "id": "gh002",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID1",
+   "showLabel": true
+  },
+  {
+   "id": "gh003",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q1",
+   "showLabel": true
+  },
+  {
+   "id": "gh004",
+   "k": "comp",
+   "type": "D2",
+   "cx": 203,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q2",
+   "showLabel": true
+  },
+  {
+   "id": "gh005",
+   "k": "comp",
+   "type": "D2",
+   "cx": 237,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q3",
+   "showLabel": true
+  },
+  {
+   "id": "gh006",
+   "k": "comp",
+   "type": "GEmod",
+   "cx": 360,
+   "cy": 330,
+   "w": 120,
+   "rot": 0,
+   "label": "G1",
+   "showLabel": true
+  },
+  {
+   "id": "gh007",
+   "k": "comp",
+   "type": "THprog",
+   "cx": 600,
+   "cy": 150,
+   "w": 80,
+   "rot": 0,
+   "label": "TH1",
+   "showLabel": true
+  },
+  {
+   "id": "gh008",
+   "k": "comp",
+   "type": "rad",
+   "cx": 860,
+   "cy": 250,
+   "w": 150,
+   "rot": 0,
+   "label": "R1",
+   "showLabel": true
+  },
+  {
+   "id": "gh009",
+   "k": "comp",
+   "type": "rad",
+   "cx": 860,
+   "cy": 470,
+   "w": 150,
+   "rot": 0,
+   "label": "R2",
+   "showLabel": true
+  },
+  {
+   "id": "gh010",
+   "k": "text",
+   "x": 120,
+   "y": 410,
+   "size": 10,
+   "bold": false,
+   "text": "Q1 : 2 A (gestionnaire)  ·  Q2 : 16 A – 1,5 mm² (zone 1)  ·  Q3 : 16 A – 1,5 mm² (zone 2)"
+  },
+  {
+   "id": "gh011",
+   "k": "text",
+   "x": 520,
+   "y": 215,
+   "size": 10,
+   "bold": false,
+   "text": "Boîtier d’ambiance (séjour) – liaison BUS A bornes 9-10"
+  },
+  {
+   "id": "gh012",
+   "k": "text",
+   "x": 780,
+   "y": 170,
+   "size": 12,
+   "bold": true,
+   "text": "Zone 1 – Séjour"
+  },
+  {
+   "id": "gh013",
+   "k": "text",
+   "x": 780,
+   "y": 390,
+   "size": 12,
+   "bold": true,
+   "text": "Zone 2 – Chambre"
+  },
+  {
+   "id": "gh014",
+   "k": "text",
+   "x": 40,
+   "y": 600,
+   "size": 13,
+   "bold": true,
+   "text": "À réaliser :"
+  },
+  {
+   "id": "gh015",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 11,
+   "bold": false,
+   "text": "• BUS A (9-10) → boîtier d’ambiance : câble isolé 1,5 mm², couleur différente de l’alimentation, 30 m max (non polarisé)"
+  },
+  {
+   "id": "gh016",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 11,
+   "bold": false,
+   "text": "• Téléinfo (11-12) → bornes I1-I2 du compteur : paire torsadée 6/10e, 100 m max"
+  },
+  {
+   "id": "gh017",
+   "k": "text",
+   "x": 40,
+   "y": 662,
+   "size": 11,
+   "bold": false,
+   "text": "• Fil pilote : sortie S1 → R1 (zone 1), sortie S2 → R2 (zone 2)"
+  },
+  {
+   "id": "gh018",
+   "k": "text",
+   "x": 40,
+   "y": 682,
+   "size": 11,
+   "bold": false,
+   "text": "• Ne pas confondre BUS (7-8, polarisé, options) et BUS A (9-10) – ces liaisons ne sont pas isolées du secteur"
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": {
+  "formation": "EEB180",
+  "duree": "Demi-journée (3 h 30)",
+  "date": "",
+  "edited": true,
+  "objectif": "<ul><li>Identifier les bornes d’un gestionnaire d’énergie modulaire (BUS, BUS A, téléinformation, sorties fil pilote).</li><li>Raccorder le gestionnaire, le thermostat d’ambiance programmable et deux zones de radiateurs à fil pilote.</li><li>Paramétrer la programmation et le délestage, puis vérifier le fonctionnement de chaque zone.</li></ul>",
+  "situation": "<p>Un client fait moderniser le chauffage électrique de son appartement. Les radiateurs à fil pilote sont répartis en <b>deux zones</b> : zone 1 (séjour) et zone 2 (chambre). Un <b>gestionnaire d’énergie modulaire</b> (3 modules) est installé dans le tableau ; il est commandé par un <b>boîtier d’ambiance programmable</b> placé dans le séjour et reçoit la <b>téléinformation du compteur</b> pour assurer le délestage. La photo en annexe montre le bornier du gestionnaire.</p>",
+  "travail": "<ol><li>À l’aide de la photo en annexe, <b>repérer et nommer</b> les bornes du gestionnaire : 7-8 (BUS), 9-10 (BUS A), 11-12 (téléinformation), et les voyants (BUS, Délestage, Marche/Arrêt, Défaut câblage, Défaut alimentation).</li><li>Fixer le gestionnaire G1 dans le tableau et l’alimenter (L / N) à travers le disjoncteur <b>Q1 2 A</b>.</li><li>Raccorder le boîtier d’ambiance TH1 sur les bornes <b>BUS A (9-10)</b> : câble isolé 1,5 mm², d’une couleur différente de l’alimentation, 30 m maximum.</li><li>Raccorder la <b>téléinformation</b> (11-12) aux bornes I1-I2 du compteur avec une paire torsadée 6/10e.</li><li>Alimenter les radiateurs R1 et R2 par leurs circuits spécialisés <b>Q2</b> et <b>Q3</b> (16 A – 1,5 mm²), puis raccorder les fils pilotes : <b>S1 → R1</b> (zone 1), <b>S2 → R2</b> (zone 2).</li><li>Compléter le schéma de câblage en annexe (repères, couleurs, sections).</li><li>En présence du formateur : mise sous tension, réglage en <b>6 ordres</b>, programmation hebdomadaire de chaque zone et vérification des voyants (BUS allumé, Normal).</li><li>Essais : faire passer chaque zone en Confort, Éco, Hors-gel et Arrêt, et vérifier la réaction de chaque radiateur.</li></ol><p><b>Questions</b></p><ol><li>Quel signal le fil pilote envoie-t-il pour chacun des ordres Confort, Éco, Hors-gel et Arrêt ?</li><li>À quoi sert la téléinformation du compteur pour le gestionnaire ?</li><li>Pourquoi ne faut-il pas confondre les liaisons BUS et BUS A ?</li></ol>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Mise sous tension et essais uniquement en présence du formateur. Port des EPI obligatoire.</p><ul><li>Les liaisons BUS et BUS A <b>ne sont pas isolées du secteur</b> : elles se câblent comme des conducteurs 230 V.</li><li>Ne pas confondre <b>BUS</b> (7-8, polarisé, réservé aux options) et <b>BUS A</b> (9-10, boîtier d’ambiance).</li><li>Fil pilote : conducteur noir (ou gris), jamais raccordé au neutre ni à la terre.</li><li>Respect de la NF C 15-100 : sections, protections, repérage des conducteurs.</li></ul>",
+  "materiel": "<table class=\"t\"><tr><th>Repère</th><th>Désignation</th><th>Qté</th><th>Observations</th></tr><tr><td>G1</td><td>Gestionnaire d’énergie modulaire (3 modules)</td><td>1</td><td></td></tr><tr><td>TH1</td><td>Boîtier d’ambiance programmable (thermostat)</td><td>1</td><td>Séjour</td></tr><tr><td>ID1</td><td>Interrupteur différentiel 40 A 30 mA</td><td>1</td><td></td></tr><tr><td>Q1</td><td>Disjoncteur 2 A</td><td>1</td><td>Alimentation gestionnaire</td></tr><tr><td>Q2-Q3</td><td>Disjoncteur 16 A</td><td>2</td><td>Circuits radiateurs</td></tr><tr><td>R1-R2</td><td>Radiateur à fil pilote</td><td>2</td><td>Zone 1 / zone 2</td></tr><tr><td>—</td><td>Câble 1,5 mm² (BUS A)</td><td>selon besoin</td><td>Couleur différente de l’alimentation</td></tr><tr><td>—</td><td>Paire torsadée 6/10e (téléinfo)</td><td>selon besoin</td><td></td></tr></table>",
+  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr><tr><td>Repérage des bornes et des voyants du gestionnaire</td><td class=\"n\">/ 3</td><td></td></tr><tr><td>Raccordement BUS A et téléinformation</td><td class=\"n\">/ 4</td><td></td></tr><tr><td>Raccordement des fils pilotes et des circuits radiateurs</td><td class=\"n\">/ 4</td><td></td></tr><tr><td>Respect des normes (sections, protections, couleurs)</td><td class=\"n\">/ 3</td><td></td></tr><tr><td>Paramétrage, essais et fonctionnement</td><td class=\"n\">/ 4</td><td></td></tr><tr><td>Réponses aux questions</td><td class=\"n\">/ 2</td><td></td></tr><tr><td><b>Total</b></td><td class=\"n\"><b>/ 20</b></td><td></td></tr></table>",
+  "plans": [
+   "gest_bornes"
+  ],
+  "pages": {}
+ },
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
