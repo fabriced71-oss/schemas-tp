@@ -445,6 +445,7 @@ button.chip{cursor:pointer}
   <label class="chk" id="fondWrap" hidden=""><input type="checkbox" id="fond" checked=""> Châssis de fond</label>
   <span class="spacer"></span>
   <span class="status" id="status"></span>
+  <span id="sxBar" hidden style="display:inline-flex;gap:6px;align-items:center"></span>
   <button class="btn" id="bPrint">Imprimer</button>
   <button class="btn" id="bPdfOpen" title="Ouvrir la feuille en PDF"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><text x="12.5" y="17.5" font-size="6.5" font-weight="700" text-anchor="middle" fill="currentColor" font-family="Arial">PDF</text></svg> Ouvrir en PDF</button>
   <button class="btn" id="bPdfSave" title="Enregistrer la feuille en PDF dans le dossier de votre choix"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM7 3v6h9V3M7 21v-7h10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg> Enregistrer en PDF</button>
@@ -455,6 +456,8 @@ button.chip{cursor:pointer}
 <div class="main">
   <aside class="pal" id="pal"></aside>
   <div id="sxBan" hidden=""></div>
+<style>#sxBar[hidden]{display:none!important}#sxBar select{font:inherit;padding:4px 6px;border-radius:7px;border:1px solid #9aa5b1;max-width:220px}@media print{#sxBar,#sxBan{display:none!important}}</style>
+
   <div class="stage" id="stage">
     <div class="pagewrap"><svg id="page" xmlns="http://www.w3.org/2000/svg"></svg></div>
     <div class="zoom">
@@ -3612,10 +3615,10 @@ function sxPack(d){if(!d||!d.sx||!d.sx.list||!d.sx.list.length)return null;retur
 function sxAdd(fromK){doc.sx=doc.sx||{list:[]};doc.sx.list=doc.sx.list||[];const id=uid(),n=doc.sx.list.length+2,arr=clone(doc[fromK]||[]);arr.forEach(e=>e.id=uid());
   const srcT=fromK==="els"?"Schéma de câblage":((doc.sx.list.find(x=>"sx_"+x.id===fromK)||{}).titre||"Schéma de câblage");
   doc.sx.list.push({id,titre:srcT.replace(/\s+\d+$/,"")+" "+n});doc["sx_"+id]=arr;doc.orient=doc.orient||{};if(doc.orient[fromK])doc.orient["sx_"+id]=doc.orient[fromK];return id;}
-function sxBan(){const B=document.getElementById("sxBan");if(!B)return;if(sheet!=="schema"||!doc){B.hidden=true;return;}const L=(doc.sx&&doc.sx.list)||[];
-  B.innerHTML=`<span class="sxl">Pages de schéma :</span><button class="sxp" data-sxgo="main" aria-pressed="${K==="els"}">1. Schéma principal</button>`+L.map((x,i)=>`<button class="sxp" data-sxgo="${x.id}" aria-pressed="${K==="sx_"+x.id}">${i+2}. ${esc(x.titre)}</button>`).join("")+
-    `<button class="btn" id="sxDupCur" title="Ajoute une page identique à celle affichée, modifiable séparément (elle s’imprime aussi en annexe de l’énoncé)">⧉ Dupliquer cette page</button>${K!=="els"?`<button class="btn" id="sxRmCur" title="Retirer cette page">✕ Retirer</button>`:""}`;B.hidden=false;
-  B.querySelectorAll("[data-sxgo]").forEach(b=>b.onclick=()=>sxEdit(b.dataset.sxgo));
+function sxBan(){const B=document.getElementById("sxBar");const old=document.getElementById("sxBan");if(old)old.hidden=true;if(!B)return;if(sheet!=="schema"||!doc){B.hidden=true;return;}const L=(doc.sx&&doc.sx.list)||[];
+  B.innerHTML=(L.length?`<select id="sxSel" title="Choisir la page de schéma à modifier" aria-label="Page de schéma"><option value="main"${K==="els"?" selected":""}>1. Schéma principal</option>`+L.map((x,i)=>`<option value="${x.id}"${K==="sx_"+x.id?" selected":""}>${i+2}. ${esc(x.titre)}</option>`).join("")+`</select>`:"")+
+    `<button class="btn" id="sxDupCur" title="Dupliquer cette page de schéma : ajoute une page identique, modifiable séparément (elle s’imprime aussi en annexe de l’énoncé)">⧉ Dupliquer</button>${K!=="els"?`<button class="btn" id="sxRmCur" title="Retirer cette page de schéma">✕</button>`:""}`;B.hidden=false;
+  if($("#sxSel"))$("#sxSel").onchange=e=>sxEdit(e.target.value);
   $("#sxDupCur").onclick=()=>{const id=sxAdd(K);scheduleSave();sxEdit(id);toast("Page dupliquée : vous modifiez maintenant la copie");};
   if($("#sxRmCur"))$("#sxRmCur").onclick=ev=>confirmBtn(ev.currentTarget,"Retirer ?",()=>{const id=K.slice(3);doc.sx.list=doc.sx.list.filter(x=>x.id!==id);delete doc["sx_"+id];scheduleSave();sxEdit("main");toast("Page retirée");});}
 function sxEdit(id){setSheet("schema");if(id==="main"){sxBan();return;}K="sx_"+id;if(!doc[K])doc[K]=[];[W,H]=sheetWH(K);$("#orient").value=W<H?"port":"land";sel.clear();undo=[];redo=[];sxBan();fit();render();renderProps();}
