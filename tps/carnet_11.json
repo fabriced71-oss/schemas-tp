@@ -1,0 +1,172 @@
+{
+ "id": "carnet_11",
+ "titre": "Carnet 11 – Prise de courant 32 A spécialisée",
+ "semaine": 0,
+ "updatedAt": "2026-11-27T10:12:15.419Z",
+ "els": [
+  {
+   "id": "cx0211",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0212",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q3",
+   "showLabel": true
+  },
+  {
+   "id": "cx0213",
+   "k": "comp",
+   "type": "boite",
+   "cx": 560,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0214",
+   "k": "wire",
+   "color": "g25",
+   "style": "line",
+   "pts": [
+    [
+     194,
+     330
+    ],
+    [
+     525,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "cx0215",
+   "k": "text",
+   "x": 202,
+   "y": 290,
+   "size": 10,
+   "bold": false,
+   "text": "Gaine ICTA – 3G6"
+  },
+  {
+   "id": "cx0216",
+   "k": "wire",
+   "color": "g25",
+   "style": "line",
+   "pts": [
+    [
+     548,
+     298
+    ],
+    [
+     548,
+     268
+    ],
+    [
+     800,
+     268
+    ],
+    [
+     800,
+     210
+    ]
+   ]
+  },
+  {
+   "id": "cx0217",
+   "k": "comp",
+   "type": "prise",
+   "cx": 800,
+   "cy": 165,
+   "w": 70,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0218",
+   "k": "text",
+   "x": 40,
+   "y": 560,
+   "size": 13,
+   "bold": true,
+   "text": "Ce que dit la norme NF C 15-100 :"
+  },
+  {
+   "id": "cx0219",
+   "k": "text",
+   "x": 40,
+   "y": 582,
+   "size": 12,
+   "bold": false,
+   "text": "• Section des conducteurs : 6 mm²"
+  },
+  {
+   "id": "cx0220",
+   "k": "text",
+   "x": 40,
+   "y": 602,
+   "size": 12,
+   "bold": false,
+   "text": "• Interrupteur différentiel 30 mA type A (plaque de cuisson)"
+  },
+  {
+   "id": "cx0221",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 12,
+   "bold": false,
+   "text": "• Protection : disjoncteur 32 A"
+  },
+  {
+   "id": "cx0222",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 12,
+   "bold": false,
+   "text": "• Circuit dédié à une seule prise (ou sortie de câble)"
+  },
+  {
+   "id": "cx0223",
+   "k": "text",
+   "x": 40,
+   "y": 700,
+   "size": 10,
+   "bold": false,
+   "text": "Conducteurs : phase rouge (ou marron/noir) · neutre bleu · PE vert/jaune · retours violet/orange."
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
