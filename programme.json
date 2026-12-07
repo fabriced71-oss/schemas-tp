@@ -383,6 +383,11 @@
    "items": [
     {
      "type": "Cours",
+     "titre": "Les sources de chauffage électrique",
+     "cours": "c_chauffage_s5"
+    },
+    {
+     "type": "Cours",
      "titre": "NF C 15-100 : circuits prises et nombre de socles"
     },
     {
@@ -411,7 +416,13 @@
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_chauffage_s5",
+       "slides": "chauffage",
+       "titre": "Les sources de chauffage électrique – cours (diapositives)"
+      }
+     ],
      "fiches": []
     },
     {
@@ -754,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-07T12:02:54.835Z",
+ "updatedAt": "2026-12-07T14:48:53.611Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -767,7 +778,8 @@
   "c_qcm_s2_corrige",
   "c_horloge_s3",
   "c_anim_hp_s3",
-  "c_courant_s2"
+  "c_courant_s2",
+  "c_chauffage_s5"
  ],
  "tpInstalled": [
   "tp_s4_espace1",
@@ -806,14 +818,6 @@
   "carnet_26"
  ],
  "apps": [
-  {
-   "id": "app_qcm_elec",
-   "titre": "QCM Électricité – contrôle anti-fraude",
-   "type": "QCM",
-   "desc": "49 questions, 7 thèmes : NF C 15-100, C 16-600, C 14-100, C 18-510, KNX, IRVE, photovoltaïque. Prénom et nom obligatoires, blocage anti-fraude, suivi en direct par le formateur.",
-   "url": "https://qcm-elec-antifraude.netlify.app/",
-   "vis": true
-  },
   {
    "id": "app_qcmaf",
    "titre": "QCM Électricité – contrôle anti-fraude",
