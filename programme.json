@@ -425,7 +425,7 @@
    ]
   },
   {
-   "theme": "Le tableau de répartition, Schémas unifilaire et multifilaire",
+   "theme": "Habilitation BS et BR",
    "items": [
     {
      "type": "Cours",
@@ -508,7 +508,7 @@
    ]
   },
   {
-   "theme": "Volets roulants et automatismes",
+   "theme": "Le tableau de répartition, Schémas unifilaire et multifilaire roulants et automatismes",
    "items": [
     {
      "type": "Cours",
@@ -754,7 +754,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-07T09:58:01.632Z",
+ "updatedAt": "2026-12-07T12:02:54.835Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
