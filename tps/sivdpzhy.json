@@ -2,7 +2,7 @@
  "id": "sivdpzhy",
  "titre": "Lundi S4 – Volet roulant avec voyant de signalisation ",
  "semaine": 4,
- "updatedAt": "2026-11-30T13:31:27.703Z",
+ "updatedAt": "2026-11-30T18:02:20.417Z",
  "els": [
   {
    "id": "o8kjuz89",
@@ -364,5 +364,7 @@
   },
   "res": {},
   "start": {}
- }
+ },
+ "animCfg": null,
+ "sx": null
 }
