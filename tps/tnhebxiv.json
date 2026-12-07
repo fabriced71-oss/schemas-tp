@@ -2,17 +2,72 @@
  "id": "tnhebxiv",
  "titre": "TP chauffage avec sécurité ",
  "semaine": 5,
- "updatedAt": "2026-12-07T20:42:58.369Z",
+ "updatedAt": "2026-12-07T20:44:02.530Z",
  "els": [
   {
    "id": "kvweu2og",
    "k": "comp",
    "type": "chassis",
    "cx": 140,
-   "cy": 520,
+   "cy": 519.8181818181818,
    "w": 260,
    "rot": 0,
    "label": "CH1",
+   "showLabel": true
+  },
+  {
+   "id": "otnq5y1i",
+   "k": "comp",
+   "type": "I2",
+   "cx": 39.23076923076923,
+   "cy": 390.7272727272727,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "x6aq4c73",
+   "k": "comp",
+   "type": "I2",
+   "cx": 39.23076923076923,
+   "cy": 519.8181818181818,
+   "w": 36.64335664335665,
+   "rot": 0,
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "manghgsh",
+   "k": "comp",
+   "type": "D2",
+   "cx": 66.71328671328672,
+   "cy": 390.54545454545445,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "lmvkm68n",
+   "k": "comp",
+   "type": "D2",
+   "cx": 66.71328671328672,
+   "cy": 519.6363636363635,
+   "w": 18.321678321678323,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "62fvq1aq",
+   "k": "comp",
+   "type": "SAv",
+   "cx": 460,
+   "cy": 580,
+   "w": 90,
+   "rot": 0,
+   "label": "S1",
    "showLabel": true
   }
  ],
