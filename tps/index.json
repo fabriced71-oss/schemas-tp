@@ -232,5 +232,11 @@
   "titre": "Carnet 24 – Chauffage 5750 W",
   "semaine": 0,
   "updatedAt": "2026-11-27T10:12:20.674Z"
+ },
+ {
+  "id": "carnet_25",
+  "titre": "Carnet 25 – Chauffage 7200 W",
+  "semaine": 0,
+  "updatedAt": "2026-11-27T10:12:21.021Z"
  }
 ]
