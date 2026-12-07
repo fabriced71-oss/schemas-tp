@@ -1,0 +1,207 @@
+{
+ "id": "carnet_23",
+ "titre": "Carnet 23 – Chauffage 4500 W",
+ "semaine": 0,
+ "updatedAt": "2026-11-27T10:12:20.318Z",
+ "els": [
+  {
+   "id": "cx0381",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0382",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q",
+   "showLabel": true
+  },
+  {
+   "id": "cx0383",
+   "k": "comp",
+   "type": "boite",
+   "cx": 560,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0384",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     194,
+     330
+    ],
+    [
+     525,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "cx0385",
+   "k": "text",
+   "x": 202,
+   "y": 290,
+   "size": 10,
+   "bold": false,
+   "text": "Gaine ICTA – 3G2,5"
+  },
+  {
+   "id": "cx0386",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     548,
+     298
+    ],
+    [
+     548,
+     268
+    ],
+    [
+     700,
+     268
+    ],
+    [
+     700,
+     205.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0387",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     572,
+     298
+    ],
+    [
+     572,
+     250
+    ],
+    [
+     880,
+     250
+    ],
+    [
+     880,
+     205.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0388",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 700,
+   "cy": 165,
+   "w": 55,
+   "rot": 0,
+   "label": "R1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0389",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 880,
+   "cy": 165,
+   "w": 55,
+   "rot": 0,
+   "label": "R2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0390",
+   "k": "text",
+   "x": 40,
+   "y": 560,
+   "size": 13,
+   "bold": true,
+   "text": "Ce que dit la norme NF C 15-100 :"
+  },
+  {
+   "id": "cx0391",
+   "k": "text",
+   "x": 40,
+   "y": 582,
+   "size": 12,
+   "bold": false,
+   "text": "• Section des conducteurs : 2,5 mm²"
+  },
+  {
+   "id": "cx0392",
+   "k": "text",
+   "x": 40,
+   "y": 602,
+   "size": 12,
+   "bold": false,
+   "text": "• Interrupteur différentiel 30 mA type AC"
+  },
+  {
+   "id": "cx0393",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 12,
+   "bold": false,
+   "text": "• Protection : disjoncteur 20 A"
+  },
+  {
+   "id": "cx0394",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 12,
+   "bold": false,
+   "text": "• Puissance maximale du circuit : 4500 W"
+  },
+  {
+   "id": "cx0395",
+   "k": "text",
+   "x": 40,
+   "y": 700,
+   "size": 10,
+   "bold": false,
+   "text": "Conducteurs : phase rouge (ou marron/noir) · neutre bleu · PE vert/jaune · retours violet/orange."
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
