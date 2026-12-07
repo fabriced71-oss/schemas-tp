@@ -1,0 +1,557 @@
+{
+ "id": "carnet_10",
+ "titre": "Carnet 10 – 12 prises de courant",
+ "semaine": 0,
+ "updatedAt": "2026-11-27T10:12:15.014Z",
+ "els": [
+  {
+   "id": "cx0176",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0177",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0178",
+   "k": "comp",
+   "type": "boite",
+   "cx": 560,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0179",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     194,
+     330
+    ],
+    [
+     525,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "cx0180",
+   "k": "text",
+   "x": 202,
+   "y": 290,
+   "size": 10,
+   "bold": false,
+   "text": "Gaine ICTA – 3G2,5"
+  },
+  {
+   "id": "cx0181",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     560,
+     298
+    ],
+    [
+     560,
+     260
+    ],
+    [
+     630,
+     260
+    ],
+    [
+     630,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0182",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     640,
+     203.4
+    ],
+    [
+     640,
+     246
+    ],
+    [
+     700,
+     246
+    ],
+    [
+     700,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0183",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     710,
+     203.4
+    ],
+    [
+     710,
+     246
+    ],
+    [
+     770,
+     246
+    ],
+    [
+     770,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0184",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     780,
+     203.4
+    ],
+    [
+     780,
+     246
+    ],
+    [
+     840,
+     246
+    ],
+    [
+     840,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0185",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     850,
+     203.4
+    ],
+    [
+     850,
+     246
+    ],
+    [
+     910,
+     246
+    ],
+    [
+     910,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0186",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     920,
+     203.4
+    ],
+    [
+     920,
+     246
+    ],
+    [
+     980,
+     246
+    ],
+    [
+     980,
+     203.4
+    ]
+   ]
+  },
+  {
+   "id": "cx0187",
+   "k": "comp",
+   "type": "prise",
+   "cx": 630,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0188",
+   "k": "comp",
+   "type": "prise",
+   "cx": 700,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0189",
+   "k": "comp",
+   "type": "prise",
+   "cx": 770,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC3",
+   "showLabel": true
+  },
+  {
+   "id": "cx0190",
+   "k": "comp",
+   "type": "prise",
+   "cx": 840,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC4",
+   "showLabel": true
+  },
+  {
+   "id": "cx0191",
+   "k": "comp",
+   "type": "prise",
+   "cx": 910,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC5",
+   "showLabel": true
+  },
+  {
+   "id": "cx0192",
+   "k": "comp",
+   "type": "prise",
+   "cx": 980,
+   "cy": 165,
+   "w": 48,
+   "rot": 0,
+   "label": "PC6",
+   "showLabel": true
+  },
+  {
+   "id": "cx0193",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     560,
+     362
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     630,
+     400
+    ],
+    [
+     630,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0194",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     640,
+     499.6
+    ],
+    [
+     640,
+     414
+    ],
+    [
+     700,
+     414
+    ],
+    [
+     700,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0195",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     710,
+     499.6
+    ],
+    [
+     710,
+     414
+    ],
+    [
+     770,
+     414
+    ],
+    [
+     770,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0196",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     780,
+     499.6
+    ],
+    [
+     780,
+     414
+    ],
+    [
+     840,
+     414
+    ],
+    [
+     840,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0197",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     850,
+     499.6
+    ],
+    [
+     850,
+     414
+    ],
+    [
+     910,
+     414
+    ],
+    [
+     910,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0198",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     920,
+     499.6
+    ],
+    [
+     920,
+     414
+    ],
+    [
+     980,
+     414
+    ],
+    [
+     980,
+     499.6
+    ]
+   ]
+  },
+  {
+   "id": "cx0199",
+   "k": "comp",
+   "type": "prise",
+   "cx": 630,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC7",
+   "showLabel": true
+  },
+  {
+   "id": "cx0200",
+   "k": "comp",
+   "type": "prise",
+   "cx": 700,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC8",
+   "showLabel": true
+  },
+  {
+   "id": "cx0201",
+   "k": "comp",
+   "type": "prise",
+   "cx": 770,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC9",
+   "showLabel": true
+  },
+  {
+   "id": "cx0202",
+   "k": "comp",
+   "type": "prise",
+   "cx": 840,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC10",
+   "showLabel": true
+  },
+  {
+   "id": "cx0203",
+   "k": "comp",
+   "type": "prise",
+   "cx": 910,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC11",
+   "showLabel": true
+  },
+  {
+   "id": "cx0204",
+   "k": "comp",
+   "type": "prise",
+   "cx": 980,
+   "cy": 520,
+   "w": 48,
+   "rot": 0,
+   "label": "PC12",
+   "showLabel": true
+  },
+  {
+   "id": "cx0205",
+   "k": "text",
+   "x": 40,
+   "y": 560,
+   "size": 13,
+   "bold": true,
+   "text": "Ce que dit la norme NF C 15-100 :"
+  },
+  {
+   "id": "cx0206",
+   "k": "text",
+   "x": 40,
+   "y": 582,
+   "size": 12,
+   "bold": false,
+   "text": "• Section des conducteurs : 2,5 mm²"
+  },
+  {
+   "id": "cx0207",
+   "k": "text",
+   "x": 40,
+   "y": 602,
+   "size": 12,
+   "bold": false,
+   "text": "• Interrupteur différentiel 30 mA type AC"
+  },
+  {
+   "id": "cx0208",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 12,
+   "bold": false,
+   "text": "• Protection : disjoncteur 20 A"
+  },
+  {
+   "id": "cx0209",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 12,
+   "bold": false,
+   "text": "• 12 socles de prise maximum"
+  },
+  {
+   "id": "cx0210",
+   "k": "text",
+   "x": 40,
+   "y": 700,
+   "size": 10,
+   "bold": false,
+   "text": "Conducteurs : phase rouge (ou marron/noir) · neutre bleu · PE vert/jaune · retours violet/orange."
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
