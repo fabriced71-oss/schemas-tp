@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage avec tybox delta dore ",
  "semaine": 5,
- "updatedAt": "2026-12-07T07:15:07.876Z",
+ "updatedAt": "2026-12-07T07:16:51.513Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -161,7 +161,7 @@
   "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
   "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
   "materiel": "<table class=\"t\"><tbody><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\"><br></td><td>Inter. différentiel 40A 30mA</td><td><br></td></tr><tr><td class=\"n\"><br></td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\"><br></td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\"><br></td><td>Module mystère ? (à identifier)</td><td><br></td></tr><tr><td class=\"n\"><br></td><td>Thermostat d’ambiance mécanique (chauffage)</td><td>TH1</td></tr><tr><td class=\"n\"><br></td><td>Radiateur / convecteur (L · N · fil pilote)</td><td>R1</td></tr><tr><td class=\"n\"><br></td><td>Connecteur automatique&nbsp;</td><td>X</td></tr><tr><td class=\"n\"><br></td><td></td><td></td></tr><tr><td class=\"n\"><br></td><td></td><td></td></tr><tr><td class=\"n\"><br></td><td><br></td><td></td></tr><tr><td class=\"n\"><br></td><td></td><td></td></tr><tr><td class=\"n\"><br></td><td></td><td>CE1</td></tr><tr><td class=\"n\"><br></td><td></td><td><br></td></tr></tbody></table>\n    <p><br></p>",
-  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol><li>Réaliser les schémas avant d'aller en atelier.</li>\n    <li>Réaliser le câblage : chauffage directement depuis D1 avec fil pilote.</li><li>le client souhaite mettre un thermostat général au centre du salon pour gérer l'ensemble de ses chauffages, attention car le total des chauffages fait 4400 watts &nbsp;</li><li>Prévoir le matériels supplémentaire pour pouvoir réaliser le câblage du chauffage avec le thermostat sans que celui si ne se détériore (4400 watts )</li><li>Ensu</li><li><span style=\"font-size: 10.5pt;\">Respecter la normes C15-100 y compris les couleurs </span>normalisé<span style=\"font-size: 10.5pt;\">.</span><br></li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li></ol>",
+  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol><li>Réaliser les schémas avant d'aller en atelier.</li>\n    <li><br></li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge , neutre en bleu, conducteur de protection en vert/jaune, retours en Blanc et fil pilote en noir.</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li></ul>",
   "evaluation": "<table class=\"t\"><tbody><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Réalisation et qualité du schéma&nbsp;</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Qualité du câblage appareillage modulaire &nbsp;(dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Réalisation et qualité des schémas unifilaire , multifilaire&nbsp;</td><td class=\"n\">/ 6</td><td></td></tr>\n      <tr><td>Qualité réalisation boite de dérivation&nbsp;</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 2</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></tbody></table>",
   "edited": true,
@@ -171,9 +171,9 @@
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (16 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
   },
   "keep": {
-   "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage.",
-   "materiel": "QtéDésignationRepères sur le schéma1Inter. différentiel 40A 30mAI11DisjoncteurD11Sortie de câbleSC11Boîte d’encastrementB11Radiateur / convecteur (L · N · fil pilote)R11Connecteur automatique 2 entréesX31Connecteur automatique 3 entréesX42Connecteur automatique 4 entréesX1, X2 Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.",
-   "contraintes": "Sécurité : travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire. Respecter le schéma et les repères (9 organes à câbler). Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange. Sections et protections selon la NF C 15-100 : Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte. Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur."
+   "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : commande du contacteur KM1.Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage.",
+   "materiel": "QtéDésignationRepères sur le schéma1Inter. différentiel 40A 30mAI12DisjoncteurD1, D21Contacteur 25AKM11Sortie de câbleSC11Boîte d’encastrementB11Gestionnaire d’énergie modulaire (fil pilote)G11Thermostat d’ambiance programmable (pour gestionnaire)TH11Radiateur / convecteur (L · N · fil pilote)R11Connecteur automatique 2 entréesX31Connecteur automatique 3 entréesX42Connecteur automatique 4 entréesX1, X2 Conducteurs H07V-U / H07V-R : noir, embouts de câblage, goulotte, colliers, étiquettes de repérage.",
+   "contraintes": "Sécurité : travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire. Respecter le schéma et les repères (13 organes à câbler). Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange. Sections et protections selon la NF C 15-100 : Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte. Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur."
   },
   "pages": {
    "uni": false,
@@ -361,163 +361,5 @@
   "start": {}
  },
  "animCfg": null,
- "sx": {
-  "list": [
-   {
-    "id": "770hs1ur",
-    "titre": "Schéma de câblage 3"
-   }
-  ],
-  "data": {
-   "770hs1ur": [
-    {
-     "id": "can8oso2",
-     "k": "comp",
-     "type": "I2",
-     "cx": 64.5,
-     "cy": 269.675240872211,
-     "w": 97,
-     "rot": 0,
-     "label": "I1",
-     "showLabel": true
-    },
-    {
-     "id": "h3g4nge7",
-     "k": "comp",
-     "type": "D2",
-     "cx": 137,
-     "cy": 268.587740872211,
-     "w": 48,
-     "rot": 0,
-     "label": "D1",
-     "showLabel": true
-    },
-    {
-     "id": "t0frp8ye",
-     "k": "comp",
-     "type": "boite",
-     "cx": 618.5,
-     "cy": 269.675240872211,
-     "w": 246,
-     "rot": 0,
-     "label": "B1",
-     "showLabel": false
-    },
-    {
-     "id": "jjln2t01",
-     "k": "comp",
-     "type": "conn4",
-     "cx": 556,
-     "cy": 207.8079994929007,
-     "w": 55,
-     "rot": 0,
-     "label": "X1",
-     "showLabel": false,
-     "ccol": "phase"
-    },
-    {
-     "id": "k8igqpxt",
-     "k": "comp",
-     "type": "conn4",
-     "cx": 680,
-     "cy": 207.8079994929007,
-     "w": 55,
-     "rot": 0,
-     "label": "X2",
-     "showLabel": false,
-     "ccol": "neutre"
-    },
-    {
-     "id": "vkaojczx",
-     "k": "comp",
-     "type": "conn2",
-     "cx": 677,
-     "cy": 332.8079994929007,
-     "w": 30,
-     "rot": 0,
-     "label": "X3",
-     "showLabel": false,
-     "ccol": "terre"
-    },
-    {
-     "id": "sy65ci0r",
-     "k": "comp",
-     "type": "conn3",
-     "cx": 573,
-     "cy": 327.8079994929007,
-     "w": 47,
-     "rot": 0,
-     "label": "X4",
-     "showLabel": false,
-     "ccol": "orange"
-    },
-    {
-     "id": "y5joip64",
-     "k": "comp",
-     "type": "rad",
-     "cx": 916.5,
-     "cy": 576.4411764705883,
-     "w": 351,
-     "rot": 0,
-     "label": "R1",
-     "showLabel": true
-    },
-    {
-     "id": "j8gqta79",
-     "k": "comp",
-     "type": "sortie",
-     "cx": 667.5,
-     "cy": 601.4411764705883,
-     "w": 94,
-     "rot": 0,
-     "label": "SC1",
-     "showLabel": true
-    },
-    {
-     "id": "dgxaqin2",
-     "k": "comp",
-     "type": "MYSTmod",
-     "cx": 232,
-     "cy": 268.587740872211,
-     "w": 48,
-     "rot": 0,
-     "label": "?1",
-     "showLabel": true
-    },
-    {
-     "id": "zeq27dbv",
-     "k": "comp",
-     "type": "D2",
-     "cx": 184,
-     "cy": 268.587740872211,
-     "w": 48,
-     "rot": 0,
-     "label": "D2",
-     "showLabel": true
-    },
-    {
-     "id": "37yhxmuw",
-     "k": "comp",
-     "type": "MYSTmod",
-     "cx": 279.5,
-     "cy": 269.675240872211,
-     "w": 48,
-     "rot": 0,
-     "label": "?2",
-     "showLabel": true
-    },
-    {
-     "id": "n4dtjep6",
-     "k": "comp",
-     "type": "THmeca",
-     "cx": 405,
-     "cy": 500,
-     "w": 110,
-     "rot": 0,
-     "label": "TH1",
-     "showLabel": true
-    }
-   ]
-  }
- }
+ "sx": null
 }
