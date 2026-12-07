@@ -1,0 +1,36 @@
+{
+ "id": "tnhebxiv",
+ "titre": "TP chauffage avec sécurité ",
+ "semaine": 5,
+ "updatedAt": "2026-12-07T20:42:58.369Z",
+ "els": [
+  {
+   "id": "kvweu2og",
+   "k": "comp",
+   "type": "chassis",
+   "cx": 140,
+   "cy": 520,
+   "w": 260,
+   "rot": 0,
+   "label": "CH1",
+   "showLabel": true
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
