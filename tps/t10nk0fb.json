@@ -1,8 +1,8 @@
 {
  "id": "t10nk0fb",
- "titre": "TP Détecteur avec CT et BP et VV témoin ",
+ "titre": "Nouveau TP",
  "semaine": 4,
- "updatedAt": "2026-12-02T15:01:53.194Z",
+ "updatedAt": "2026-12-03T12:43:43.901Z",
  "els": [
   {
    "id": "2blithhy",
@@ -54,7 +54,7 @@
    "type": "boite",
    "cx": 515,
    "cy": 285,
-   "w": 153,
+   "w": 100,
    "rot": 0,
    "label": "B1",
    "showLabel": false
@@ -63,11 +63,55 @@
    "id": "bvsmjk4y",
    "k": "comp",
    "type": "lampe",
-   "cx": 405,
-   "cy": 140,
+   "cx": 390,
+   "cy": 125,
    "w": 110,
    "rot": 0,
    "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "gxsrxvzc",
+   "k": "comp",
+   "type": "VV1",
+   "cx": 380,
+   "cy": 370,
+   "w": 90,
+   "rot": 0,
+   "label": "VV1",
+   "showLabel": true
+  },
+  {
+   "id": "9is36vom",
+   "k": "comp",
+   "type": "O_prise",
+   "cx": 580,
+   "cy": 440,
+   "w": 100,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "w0qbkc9f",
+   "k": "comp",
+   "type": "O_vv",
+   "cx": 680,
+   "cy": 290,
+   "w": 100,
+   "rot": 0,
+   "label": "VV2",
+   "showLabel": true
+  },
+  {
+   "id": "y0tvnfqb",
+   "k": "comp",
+   "type": "P_dcl",
+   "cx": 725,
+   "cy": 120,
+   "w": 90,
+   "rot": 0,
+   "label": "L2",
    "showLabel": true
   },
   {
@@ -104,6 +148,17 @@
    "showLabel": true
   },
   {
+   "id": "brvcktl2",
+   "k": "comp",
+   "type": "O_vv",
+   "cx": 750,
+   "cy": 290,
+   "w": 100,
+   "rot": 0,
+   "label": "VV3",
+   "showLabel": true
+  },
+  {
    "id": "hpqt9hqh",
    "k": "comp",
    "type": "KM",
@@ -124,96 +179,11 @@
    "rot": 0,
    "label": "KM2",
    "showLabel": true
-  },
-  {
-   "id": "qkd2dvmy",
-   "k": "comp",
-   "type": "VVv",
-   "cx": 370,
-   "cy": 445,
-   "w": 90,
-   "rot": 0,
-   "label": "VV2",
-   "showLabel": true
-  },
-  {
-   "id": "qz1r7bqg",
-   "k": "comp",
-   "type": "DT",
-   "cx": 755,
-   "cy": 440,
-   "w": 95,
-   "rot": 0,
-   "label": "DT1",
-   "showLabel": true
-  },
-  {
-   "id": "uksa05yb",
-   "k": "comp",
-   "type": "DTs",
-   "cx": 925,
-   "cy": 140,
-   "w": 110,
-   "rot": 0,
-   "label": "DT2",
-   "showLabel": true
-  },
-  {
-   "id": "p1dtnn85",
-   "k": "comp",
-   "type": "hublot",
-   "cx": 680,
-   "cy": 150,
-   "w": 142,
-   "rot": 0,
-   "label": "L2",
-   "showLabel": true
-  },
-  {
-   "id": "zgorupi9",
-   "k": "comp",
-   "type": "SAv",
-   "cx": 525,
-   "cy": 450,
-   "w": 90,
-   "rot": 0,
-   "label": "S1",
-   "showLabel": true
-  },
-  {
-   "id": "u6ojc3y2",
-   "k": "comp",
-   "type": "TLe",
-   "cx": 670,
-   "cy": 120,
-   "w": 27,
-   "rot": 0,
-   "label": "TL1",
-   "showLabel": true
   }
  ],
  "tab": [],
  "fond": true,
- "tp": {
-  "formation": "CAP / Bac Pro MELEC",
-  "duree": "4 h",
-  "date": "",
-  "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
-  "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
-  "materiel": "<table class=\"t\"><tbody><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1,D2</td></tr><tr><td class=\"n\">2</td><td>Contacteur 25A</td><td>KM1, KM2</td></tr><tr><td class=\"n\">1</td><td>Châssis 3 rangées</td><td>CH1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Détecteur de mouvement</td><td>DT1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur de branchement 500 mA</td><td>DB1</td></tr><tr><td class=\"n\">1</td><td>Panneau de contrôle (GTL)</td><td>GTL1</td></tr><tr><td class=\"n\">1</td><td>Hublot étanche</td><td>L2</td></tr><tr><td class=\"n\">1</td><td>Télérupteur encastrable</td><td>TL1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient à voyant (1 · L · 2)</td><td>VV2</td></tr><tr><td class=\"n\">1</td><td>BP &nbsp;&nbsp;</td><td>S1</td></tr><tr><td class=\"n\">1</td><td>Détecteur de mouvement saillie (extérieur)</td><td>DT2</td></tr></tbody></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
-  "travail": "<p>À partir du schéma fourni en annexe, vous devez réaliser en deux phases le TP.</p><ol>\n    <li>Phase 1 VV témoin avec BP &nbsp;avec TL sur Hublot&nbsp;</li>\n    <li>Réaliser le câblage : commande de L1 depuis VV1 sur disjoncteur D1 un voyant témoin &nbsp;sera a installer dans VV1</li><li>Réaliser le câblage L2 en Bouton poussoir S1 depuis Télérupteur positionner dans le hublot , sera installer dans le bouton S1</li><li>Phase 2 la puissance ne permet plus de passer pas des circuits Classic obligation de mettre des contacteurs pour réaliser l'allumage de deux rampes d'éclairage donc :</li><li>Réaliser le câblage : commande du contacteur KM1 depuis DT1 et KM2 depuis DT2&nbsp;</li><li>Réaliser le câblage : de la Puissance de la Rampes d'éclairage L1 sur KM1 et L2 sur KM2&nbsp;</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (17 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tbody><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>&nbsp; &nbsp; &nbsp; mm²</td><td>Disjoncteur 16 A</td><td>&nbsp; points lumineux maxi</td></tr></tbody></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
-  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
-  "edited": true,
-  "gen": {
-   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel 40A 30mA</td><td>I1</td></tr><tr><td class=\"n\">2</td><td>Disjoncteur</td><td>D1, D2</td></tr><tr><td class=\"n\">2</td><td>Contacteur 25A</td><td>KM1, KM2</td></tr><tr><td class=\"n\">1</td><td>Châssis 3 rangées</td><td>CH1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Détecteur de mouvement</td><td>DT1</td></tr><tr><td class=\"n\">1</td><td>Compteur Linky</td><td>CPT1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur de branchement 500 mA</td><td>DB1</td></tr><tr><td class=\"n\">1</td><td>Panneau de contrôle (GTL)</td><td>GTL1</td></tr><tr><td class=\"n\">1</td><td>Hublot étanche</td><td>L2</td></tr><tr><td class=\"n\">1</td><td>Télérupteur encastrable</td><td>TL1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient à voyant (1 · L · 2)</td><td>VV2</td></tr><tr><td class=\"n\">1</td><td>Interrupteur à voyant témoin (L · 1)</td><td>S1</td></tr><tr><td class=\"n\">1</td><td>Détecteur de mouvement saillie (extérieur)</td><td>DT2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
-   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 et L2 en simple allumage depuis VV2.</li><li>Réaliser le câblage : commande du contacteur KM1 et KM2.</li><li>Réaliser le câblage : commande d’éclairage par détecteur de mouvement DT1 et DT2 (bornes L, N et sortie 1 vers le point lumineux).</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1 et D2.</li><li>Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères).</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
-   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (17 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
-  },
-  "blank": [
-   "Schéma de principe à réaliser par l’apprenant"
-  ]
- },
+ "tp": null,
  "uni": [],
  "multi": [],
  "cart": true,
@@ -225,5 +195,7 @@
  "absents": [],
  "defis": null,
  "defisAt": null,
- "challenge": null
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
 }
