@@ -220,5 +220,11 @@
   "titre": "Carnet 22 – Chauffage 3500 W",
   "semaine": 0,
   "updatedAt": "2026-11-27T10:12:19.952Z"
+ },
+ {
+  "id": "carnet_23",
+  "titre": "Carnet 23 – Chauffage 4500 W",
+  "semaine": 0,
+  "updatedAt": "2026-11-27T10:12:20.318Z"
  }
 ]
