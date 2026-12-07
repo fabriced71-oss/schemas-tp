@@ -1,0 +1,52 @@
+{
+ "id": "tp_s5_auto_contacteurs",
+ "titre": "TP – Automatisation par contacteurs : éclairage extérieur et volet roulant",
+ "semaine": 5,
+ "updatedAt": "2026-12-07T21:36:33.083Z",
+ "els": [
+  {
+   "id": "km001",
+   "k": "text",
+   "x": 40,
+   "y": 60,
+   "size": 15,
+   "bold": true,
+   "text": "TP – Automatisation par contacteurs : schémas de commande et de puissance à réaliser"
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": {
+  "formation": "EEB180",
+  "duree": "",
+  "date": "",
+  "edited": true,
+  "objectif": "<p><b>Compétences techniques</b></p><ul><li>Concevoir les schémas (commande et puissance).</li><li>Câbler un circuit de puissance et un circuit de commande séparés.</li><li>Raccorder et régler une cellule crépusculaire ou une horloge astronomique.</li><li>Mettre en œuvre des contacteurs de puissance pour une application d’automatisme simple.</li><li>Respecter les règles de l’art et les normes de sécurité (NF C 15-100).</li></ul><p><b>Savoirs associés</b></p><ul><li>Principe de fonctionnement du contacteur et de ses contacts séparés.</li><li>Distinction entre circuit de commande (ce qui commande l’allumage ou l’extinction) et circuit de puissance (ce que l’on allume ou enclenche).</li><li>Conception, lecture et interprétation de schémas électriques développés.</li></ul>",
+  "situation": "<p><b>Contexte client :</b> un client particulier possède une installation électrique résidentielle standard comprenant plusieurs circuits (prises de courant, éclairage, chauffage, volet roulant). Il souhaite améliorer son confort en automatisant certaines fonctions liées à la luminosité extérieure.</p><p><b>Demande :</b> le client refuse l’installation d’un système domotique complexe ou connecté. Il exige une solution électromécanique fiable et simple (« automatisme câblé »).</p><p><b>Cahier des charges fonctionnel</b> – l’installation doit respecter la logique suivante grâce à l’ajout d’un disjoncteur 2 A, de deux contacteurs et d’une cellule crépusculaire ou d’une horloge :</p><ul><li><b>À la tombée de la nuit</b> (seuil de luminosité ou horaire de l’horloge atteint) : le volet roulant se ferme et l’éclairage extérieur s’allume.</li><li><b>Au lever du jour</b> : le volet roulant s’ouvre et l’éclairage extérieur s’éteint.</li><li>Possibilité de simuler la montée et la descente du volet avec deux lampes.</li></ul><p><b>Rappels théoriques</b></p><p><b>Le contacteur</b> est un appareil de connexion à commande électrique capable d’établir, de supporter et d’interrompre des courants dans les conditions normales du circuit.</p><ul><li><b>La bobine (A1-A2)</b> : c’est l’organe de commande. Alimentée en 230 V, elle crée un champ magnétique qui attire l’armature mobile.</li><li><b>Les pôles de puissance (1-2, 3-4…)</b> : contacts robustes prévus pour supporter l’arc électrique ; ils permettent d’alimenter plusieurs charges grâce à la séparation physique des contacts.</li></ul><p><b>La cellule crépusculaire</b> est un capteur de luminosité associé à un relais : elle compare la luminosité ambiante à un seuil réglé par l’utilisateur. <b>L’horloge</b> fait basculer un contact en fonction des horaires programmés.</p><ul><li>Luminosité &lt; seuil (nuit) ou horaire atteint → le contact bascule (en général, fermeture du contact NO).</li><li>Luminosité &gt; seuil (jour) ou horaire atteint → le contact revient au repos (en général, fermeture du contact NF).</li></ul>",
+  "travail": "<p><b>Schémas électriques à créer</b> (page schéma) : schéma de commande et schéma de puissance.</p><ol><li><b>Consignation</b> : couper l’alimentation générale, condamner en position ouverte, vérifier l’absence de tension (VAT).</li><li><b>Implantation</b> : déposer ou isoler la commande du volet roulant pour réaliser l’automatisation. Installer le disjoncteur 2 A et les deux contacteurs (KM1, KM2) sur le rail DIN du tableau. Fixer la cellule crépusculaire ou l’horloge.</li><li><b>Câblage puissance</b> (fils 1,5 mm² – 10 / 16 A) : raccorder l’alimentation des disjoncteurs. Câbler les contacteurs aux disjoncteurs correspondants, puis la sortie des contacteurs aux charges associées.</li><li><b>Câblage commande</b> (fils 1,5 mm² – 2 A) : alimenter l’horloge ou la cellule crépusculaire (L, N). Câbler le retour du contact de la cellule vers les bornes A1 des bobines KM1 et KM2. Raccorder les bornes A2 au neutre de commande.</li><li><b>Raccordements terminaux</b> : raccorder les récepteurs aux contacts de puissance de KM1 et KM2 selon votre schéma.</li><li><b>Vérifications hors tension</b> : vérifier la continuité des masses, le serrage de toutes les connexions et la conformité par rapport au schéma.</li><li><b>Réglages et mise en service</b> (en présence du formateur) :<ul><li>Mise sous tension : enclencher les disjoncteurs un par un.</li><li>Réglage : ajuster le potentiomètre de seuil de luminosité (lux) sur une valeur moyenne, ou régler les horaires de l’horloge selon les besoins.</li><li><b>Test « Nuit »</b> : masquer la cellule avec un cache opaque ou appuyer sur la marche forcée de l’horloge. <i>Résultat attendu : KM1 « claque », le volet se ferme, la lumière s’allume.</i></li><li><b>Test « Jour »</b> : éclairer la cellule avec une lampe torche ou remettre l’horloge en automatique ou à l’arrêt. <i>Résultat attendu : KM2 « claque », le volet s’ouvre, la lumière s’éteint.</i></li></ul></li></ol><p><b>Questions de validation</b></p><ol><li>Quel est le rôle principal de la cellule crépusculaire (ou de l’horloge) dans ce montage ?</li><li>Pourquoi utilise-t-on des contacteurs plutôt que de brancher directement la cellule sur les lampes et le moteur ?</li></ol>",
+  "contraintes": "<p class=\"warn\"><b>Consignes de sécurité impératives</b></p><ul><li><b>Habilitation</b> : ce TP nécessite un niveau B1V (exécutant) ou B2V (chargé de travaux), sous surveillance.</li><li><b>EPI obligatoires</b> : gants isolants, chaussures de sécurité, visière de protection lors des essais sous tension.</li><li><b>VAT</b> : la vérification d’absence de tension est OBLIGATOIRE avant de toucher tout conducteur actif.</li><li class=\"warn\"><b>⚠ Ne jamais alimenter la montée et la descente du volet en même temps.</b></li></ul>",
+  "materiel": "<table class=\"t\"><tr><th>Désignation</th><th>Caractéristiques</th><th>Qté</th></tr><tr><td>Contacteur de puissance (KM1, KM2)</td><td>Bobine 230 V AC – 2 contacts NO</td><td>2</td></tr><tr><td>Cellule crépusculaire ou horloge</td><td>Alimentation 230 V – seuil réglable ou horloge – contact C / NO / NF</td><td>1</td></tr><tr><td>Disjoncteur protection circuit éclairage</td><td>Ph+N – courbe C – 10 A</td><td></td></tr><tr><td>Disjoncteur protection circuit volet</td><td>Ph+N – courbe C – 16 A</td><td></td></tr><tr><td>Disjoncteur protection commande</td><td>Ph+N – courbe C – 2 A</td><td>1</td></tr><tr><td>Câblage puissance</td><td>Fil rigide H07V-U 1,5 mm² (orange, bleu, vert/jaune)</td><td></td></tr><tr><td>Câblage commande</td><td>Fil rigide H07V-U 1,5 mm² (violet ou noir)</td><td></td></tr><tr><td>Accessoires</td><td>Borniers, rails DIN, repères, outillage d’électricien</td><td></td></tr></table>",
+  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th>Indicateurs de réussite</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr><tr><td rowspan=\"2\">Sécurité &amp; organisation</td><td>Respect des consignes de sécurité (EPI, VAT) et propreté du poste de travail</td><td class=\"n\">/ 5</td><td></td></tr><tr><td>Méthodologie de consignation respectée</td><td class=\"n\">/ 5</td><td></td></tr><tr><td rowspan=\"2\">Qualité de réalisation</td><td>Schéma, câblage soigné, respect des couleurs et des sections de fils</td><td class=\"n\">/ 10</td><td></td></tr><tr><td>Serrage des bornes correct, dénudage adapté, repérage présent</td><td class=\"n\">/ 10</td><td></td></tr><tr><td>Fonctionnement</td><td>Le circuit de commande fonctionne (logique jour / nuit respectée)</td><td class=\"n\">/ 10</td><td></td></tr><tr><td colspan=\"2\"><b>Note globale</b></td><td class=\"n\"><b>/ 40</b></td><td></td></tr></table>",
+  "plans": [],
+  "pages": {},
+  "keep": {
+   "materiel": "Placez des organes sur la feuille Schéma, puis cliquez sur « Mettre à jour depuis le schéma ».",
+   "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage.",
+   "contraintes": "Sécurité : travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire. Respecter le schéma et les repères (0 organe à câbler). Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange. Sections et protections selon la NF C 15-100 : Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte. Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur."
+  }
+ },
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
