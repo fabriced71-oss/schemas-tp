@@ -1,0 +1,323 @@
+{
+ "id": "carnet_08",
+ "titre": "Carnet 08 – La minuterie modulaire (montage 4 fils)",
+ "semaine": 0,
+ "updatedAt": "2026-11-27T10:12:14.232Z",
+ "els": [
+  {
+   "id": "cx0127",
+   "k": "comp",
+   "type": "I2",
+   "cx": 115,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "ID1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0128",
+   "k": "comp",
+   "type": "D2",
+   "cx": 169,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "Q1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0129",
+   "k": "comp",
+   "type": "TL",
+   "cx": 205,
+   "cy": 330,
+   "w": 34,
+   "rot": 0,
+   "label": "MN1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0130",
+   "k": "comp",
+   "type": "boite",
+   "cx": 560,
+   "cy": 330,
+   "w": 70,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0131",
+   "k": "wire",
+   "color": "g20",
+   "style": "line",
+   "pts": [
+    [
+     230,
+     330
+    ],
+    [
+     525,
+     330
+    ]
+   ]
+  },
+  {
+   "id": "cx0132",
+   "k": "text",
+   "x": 238,
+   "y": 290,
+   "size": 10,
+   "bold": false,
+   "text": "Gaine ICTA – 3G1,5"
+  },
+  {
+   "id": "cx0133",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     548,
+     298
+    ],
+    [
+     548,
+     268
+    ],
+    [
+     720,
+     268
+    ],
+    [
+     720,
+     213
+    ]
+   ]
+  },
+  {
+   "id": "cx0134",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     572,
+     298
+    ],
+    [
+     572,
+     250
+    ],
+    [
+     880,
+     250
+    ],
+    [
+     880,
+     213
+    ]
+   ]
+  },
+  {
+   "id": "cx0135",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 720,
+   "cy": 165,
+   "w": 80,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0136",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 880,
+   "cy": 165,
+   "w": 80,
+   "rot": 0,
+   "label": "L2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0137",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     560,
+     362
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     680,
+     400
+    ],
+    [
+     680,
+     497.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0138",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     690,
+     497.5
+    ],
+    [
+     690,
+     414
+    ],
+    [
+     800,
+     414
+    ],
+    [
+     800,
+     497.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0139",
+   "k": "wire",
+   "color": "g16",
+   "style": "line",
+   "pts": [
+    [
+     810,
+     497.5
+    ],
+    [
+     810,
+     414
+    ],
+    [
+     920,
+     414
+    ],
+    [
+     920,
+     497.5
+    ]
+   ]
+  },
+  {
+   "id": "cx0140",
+   "k": "comp",
+   "type": "BP",
+   "cx": 680,
+   "cy": 520,
+   "w": 55,
+   "rot": 0,
+   "label": "BP1",
+   "showLabel": true
+  },
+  {
+   "id": "cx0141",
+   "k": "comp",
+   "type": "BP",
+   "cx": 800,
+   "cy": 520,
+   "w": 55,
+   "rot": 0,
+   "label": "BP2",
+   "showLabel": true
+  },
+  {
+   "id": "cx0142",
+   "k": "comp",
+   "type": "BP",
+   "cx": 920,
+   "cy": 520,
+   "w": 55,
+   "rot": 0,
+   "label": "BP3",
+   "showLabel": true
+  },
+  {
+   "id": "cx0143",
+   "k": "text",
+   "x": 40,
+   "y": 560,
+   "size": 13,
+   "bold": true,
+   "text": "Ce que dit la norme NF C 15-100 :"
+  },
+  {
+   "id": "cx0144",
+   "k": "text",
+   "x": 40,
+   "y": 582,
+   "size": 12,
+   "bold": false,
+   "text": "• Section des conducteurs : 1,5 mm²"
+  },
+  {
+   "id": "cx0145",
+   "k": "text",
+   "x": 40,
+   "y": 602,
+   "size": 12,
+   "bold": false,
+   "text": "• Interrupteur différentiel 30 mA type AC"
+  },
+  {
+   "id": "cx0146",
+   "k": "text",
+   "x": 40,
+   "y": 622,
+   "size": 12,
+   "bold": false,
+   "text": "• Protection : disjoncteur 16 A"
+  },
+  {
+   "id": "cx0147",
+   "k": "text",
+   "x": 40,
+   "y": 642,
+   "size": 12,
+   "bold": false,
+   "text": "• Montage 4 fils : BP alimentés par la phase, retour vers la bobine"
+  },
+  {
+   "id": "cx0148",
+   "k": "text",
+   "x": 40,
+   "y": 700,
+   "size": 10,
+   "bold": false,
+   "text": "Conducteurs : phase rouge (ou marron/noir) · neutre bleu · PE vert/jaune · retours violet/orange."
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
