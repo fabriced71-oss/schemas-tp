@@ -2,7 +2,7 @@
  "id": "bxawvrka",
  "titre": "Mardi S4 – TP moulure BP et VV ",
  "semaine": 4,
- "updatedAt": "2026-11-30T18:14:02.005Z",
+ "updatedAt": "2026-11-30T20:48:18.505Z",
  "els": [
   {
    "id": "al2fed3k",
@@ -340,5 +340,7 @@
   ]
  ],
  "defisAt": "2026-11-30T18:13:42.002Z",
- "challenge": null
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
 }
