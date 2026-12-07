@@ -2,7 +2,7 @@
  "id": "tnhebxiv",
  "titre": "TP Telerupteur ",
  "semaine": 5,
- "updatedAt": "2026-12-07T20:53:17.530Z",
+ "updatedAt": "2026-12-07T20:56:41.650Z",
  "els": [
   {
    "id": "kvweu2og",
@@ -208,117 +208,146 @@
  "orient": {},
  "binomes": [
   [
-   "s5bas3jo",
-   "0059pcjo"
-  ],
-  [
-   "k07b6fxi",
-   "02lba9t5"
-  ],
-  [
-   "lyz74ymn",
-   "uxin4zqx"
-  ],
-  [
-   "qoguj9ly",
-   "hlkx9j5w"
-  ],
-  [
-   "nqqsciba",
-   "s3dk4zyb"
-  ],
-  [
-   "fu4p2hsi",
-   "368ocbqw"
-  ],
-  [
    "9c14r03q",
-   "fkbv2aoa"
-  ],
-  [
-   "3peivxaw",
-   "bdbw7d8a"
-  ],
-  [
-   "wp1yz0j8",
-   "568xt5xk"
+   "hzzonox3"
   ],
   [
    "oddzc9v7",
-   "y3oh8f93"
+   "qoguj9ly"
   ],
   [
-   "4wksj1km",
+   "3peivxaw",
+   "k07b6fxi"
+  ],
+  [
+   "s5bas3jo"
+  ],
+  [
+   "fu4p2hsi"
+  ],
+  [
+   "568xt5xk"
+  ],
+  [
+   "fkbv2aoa"
+  ],
+  [
+   "uxin4zqx"
+  ],
+  [
+   "wp1yz0j8"
+  ],
+  [
+   "bdbw7d8a"
+  ],
+  [
+   "nqqsciba"
+  ],
+  [
    "t2ffd34e"
   ],
   [
-   "hzzonox3"
+   "4wksj1km"
+  ],
+  [
+   "y3oh8f93"
+  ],
+  [
+   "368ocbqw"
+  ],
+  [
+   "lyz74ymn"
+  ],
+  [
+   "s3dk4zyb"
+  ],
+  [
+   "02lba9t5"
   ]
  ],
- "binomesAt": "2026-12-07T20:52:57.529Z",
- "absents": [],
+ "binomesAt": "2026-12-07T20:54:57.164Z",
+ "absents": [
+  "hlkx9j5w",
+  "0059pcjo"
+ ],
  "defis": [
   [
    [
-    "fu4p2hsi",
-    "368ocbqw"
+    "3peivxaw",
+    "k07b6fxi"
    ],
    [
-    "4wksj1km",
-    "t2ffd34e"
+    "9c14r03q",
+    "hzzonox3"
    ]
   ],
   [
    [
-    "lyz74ymn",
-    "uxin4zqx"
+    "568xt5xk"
    ],
    [
-    "nqqsciba",
+    "368ocbqw"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn"
+   ],
+   [
+    "wp1yz0j8"
+   ]
+  ],
+  [
+   [
+    "02lba9t5"
+   ],
+   [
+    "fkbv2aoa"
+   ]
+  ],
+  [
+   [
+    "s5bas3jo"
+   ],
+   [
     "s3dk4zyb"
    ]
   ],
   [
    [
+    "4wksj1km"
+   ],
+   [
+    "t2ffd34e"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi"
+   ],
+   [
     "oddzc9v7",
+    "qoguj9ly"
+   ]
+  ],
+  [
+   [
+    "nqqsciba"
+   ],
+   [
     "y3oh8f93"
-   ],
-   [
-    "wp1yz0j8",
-    "568xt5xk"
    ]
   ],
   [
    [
-    "qoguj9ly",
-    "hlkx9j5w"
-   ],
-   [
-    "k07b6fxi",
-    "02lba9t5"
-   ]
-  ],
-  [
-   [
-    "s5bas3jo",
-    "0059pcjo"
-   ],
-   [
-    "3peivxaw",
     "bdbw7d8a"
-   ]
-  ],
-  [
-   [
-    "hzzonox3"
    ],
    [
-    "9c14r03q",
-    "fkbv2aoa"
+    "uxin4zqx"
    ]
   ]
  ],
- "defisAt": "2026-12-07T20:52:57.529Z",
+ "defisAt": "2026-12-07T20:55:57.815Z",
  "challenge": null,
  "animCfg": null,
  "sx": null
