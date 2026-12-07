@@ -2,7 +2,7 @@
  "id": "hhrht0o2",
  "titre": "TP schéma Chauffage avec tybox delta dore ",
  "semaine": 5,
- "updatedAt": "2026-12-07T07:55:39.118Z",
+ "updatedAt": "2026-12-07T07:57:13.729Z",
  "els": [
   {
    "id": "bmq6jd9g",
@@ -138,17 +138,6 @@
    "w": 47,
    "rot": 0,
    "label": "KM1",
-   "showLabel": true
-  },
-  {
-   "id": "xbpebj17",
-   "k": "comp",
-   "type": "THmeca",
-   "cx": 930,
-   "cy": 270,
-   "w": 253,
-   "rot": 0,
-   "label": "TH2",
    "showLabel": true
   }
  ],
