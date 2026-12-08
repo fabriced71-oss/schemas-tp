@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T13:46:54.663Z",
+ "updatedAt": "2026-12-08T13:47:32.807Z",
  "els": [
   {
    "id": "19oheu01",
@@ -601,9 +601,78 @@
  ],
  "binomesAt": "2026-12-08T10:52:23.484Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
- "challenge": null,
+ "defis": [
+  [
+   [
+    "y3oh8f93",
+    "hlkx9j5w"
+   ],
+   [
+    "9c14r03q",
+    "k07b6fxi"
+   ]
+  ],
+  [
+   [
+    "fu4p2hsi",
+    "uxin4zqx"
+   ],
+   [
+    "nqqsciba",
+    "568xt5xk"
+   ]
+  ],
+  [
+   [
+    "qoguj9ly",
+    "t2ffd34e"
+   ],
+   [
+    "4wksj1km",
+    "368ocbqw"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "hzzonox3"
+   ],
+   [
+    "fkbv2aoa",
+    "bdbw7d8a"
+   ]
+  ],
+  [
+   [
+    "s5bas3jo"
+   ],
+   [
+    "oddzc9v7",
+    "s3dk4zyb"
+   ]
+  ],
+  [
+   [
+    "02lba9t5",
+    "0059pcjo"
+   ],
+   [
+    "3peivxaw",
+    "wp1yz0j8"
+   ]
+  ]
+ ],
+ "defisAt": "2026-12-08T13:47:22.527Z",
+ "challenge": {
+  "cfg": {
+   "p": 6,
+   "e": 0,
+   "t": 14,
+   "dur": 20
+  },
+  "res": {},
+  "start": {}
+ },
  "animCfg": null,
  "sx": {
   "list": [
