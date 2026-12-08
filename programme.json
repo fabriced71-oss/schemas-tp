@@ -387,18 +387,6 @@
      "cours": "c_chauffage_s5"
     },
     {
-     "type": "Cours",
-     "titre": "NF C 15-100 : circuits prises et nombre de socles"
-    },
-    {
-     "type": "Cours",
-     "titre": "Circuits spécialisés"
-    },
-    {
-     "type": "TP",
-     "titre": "Circuit prises de courant 16 A"
-    },
-    {
      "type": "TP",
      "titre": "TP Chauffage – Gestionnaire d’énergie et thermostat d’ambiance",
      "tp": "tp_s5_chauffage_gest"
@@ -771,7 +759,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-08T10:27:41.304Z",
+ "updatedAt": "2026-12-08T18:57:51.909Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
