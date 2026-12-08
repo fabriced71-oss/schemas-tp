@@ -2,7 +2,7 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:14:57.633Z",
+ "updatedAt": "2026-12-08T15:16:24.180Z",
  "els": [
   {
    "id": "wqfhi903",
@@ -71,17 +71,6 @@
    "showLabel": true
   },
   {
-   "id": "ajpqec6c",
-   "k": "comp",
-   "type": "horlogeM",
-   "cx": 240,
-   "cy": 260,
-   "w": 80,
-   "rot": 0,
-   "label": "HP1",
-   "showLabel": true
-  },
-  {
    "id": "h11znk1d",
    "k": "comp",
    "type": "boite",
@@ -101,6 +90,39 @@
    "w": 110,
    "rot": 0,
    "label": "L1",
+   "showLabel": true
+  },
+  {
+   "id": "xj6io8z1",
+   "k": "comp",
+   "type": "THmeca",
+   "cx": 395,
+   "cy": 525,
+   "w": 100,
+   "rot": 0,
+   "label": "TH1",
+   "showLabel": true
+  },
+  {
+   "id": "fs8nxxoz",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 890,
+   "cy": 595,
+   "w": 90,
+   "rot": 0,
+   "label": "SC1",
+   "showLabel": true
+  },
+  {
+   "id": "zidxb94a",
+   "k": "comp",
+   "type": "rad",
+   "cx": 955,
+   "cy": 445.7680020283976,
+   "w": 250,
+   "rot": 0,
+   "label": "R1",
    "showLabel": true
   }
  ],
