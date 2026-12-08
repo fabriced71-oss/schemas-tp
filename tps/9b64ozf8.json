@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:52:43.585Z",
+ "updatedAt": "2026-12-08T12:17:00.365Z",
  "els": [
   {
    "id": "19oheu01",
@@ -506,12 +506,42 @@
   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">3</td><td>Disjoncteur</td><td>D1, D2, D3</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Voyant</td><td>H1</td></tr><tr><td class=\"n\">1</td><td>Bornier N / Ph / T</td><td>X1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Sortie de câble</td><td>SC1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">8</td><td>Connecteur automatique 2 entrées</td><td>X3, X4, X5, X6, X7, X8, X9, X10</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 3 entrées</td><td>X2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : neutre (bleu) et phase (rouge), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 en simple allumage depuis VV1.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : signalisation par le voyant H1.</li><li>Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1, D2 et D3.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (23 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
-  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
+  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Acquis</th><th class=\"n\">Partiellement acquis</th><th class=\"n\">Non acquis</th></tr><tr><td>Respect du schéma et des repères</td><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr><tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr><tr><td>Respect des couleurs et des sections</td><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr><tr><td>Sécurité et comportement au poste</td><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr><tr><td>Vérifications, essais et fonctionnement</td><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr><tr><th colspan=\"1\">Appréciation globale</th><td class=\"ck\"></td><td class=\"ck\"></td><td class=\"ck\"></td></tr></table>",
   "edited": false,
   "gen": {
    "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">3</td><td>Disjoncteur</td><td>D1, D2, D3</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Voyant</td><td>H1</td></tr><tr><td class=\"n\">1</td><td>Bornier N / Ph / T</td><td>X1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Sortie de câble</td><td>SC1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr><tr><td class=\"n\">8</td><td>Connecteur automatique 2 entrées</td><td>X3, X4, X5, X6, X7, X8, X9, X10</td></tr><tr><td class=\"n\">1</td><td>Connecteur automatique 3 entrées</td><td>X2</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : neutre (bleu) et phase (rouge), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
    "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 en simple allumage depuis VV1.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : signalisation par le voyant H1.</li><li>Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1, D2 et D3.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
    "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (23 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+  },
+  "evalCfg": {
+   "mode": "appr",
+   "crit": [
+    {
+     "c": "Respect du schéma et des repères",
+     "i": "",
+     "b": 5
+    },
+    {
+     "c": "Qualité du câblage (dénudage, serrage, rangement)",
+     "i": "",
+     "b": 5
+    },
+    {
+     "c": "Respect des couleurs et des sections",
+     "i": "",
+     "b": 3
+    },
+    {
+     "c": "Sécurité et comportement au poste",
+     "i": "",
+     "b": 4
+    },
+    {
+     "c": "Vérifications, essais et fonctionnement",
+     "i": "",
+     "b": 3
+    }
+   ]
   }
  },
  "uni": [],
