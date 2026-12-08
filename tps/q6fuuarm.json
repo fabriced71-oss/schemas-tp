@@ -2,7 +2,7 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:12:02.171Z",
+ "updatedAt": "2026-12-08T15:14:57.633Z",
  "els": [
   {
    "id": "wqfhi903",
@@ -91,6 +91,17 @@
    "rot": 0,
    "label": "B1",
    "showLabel": false
+  },
+  {
+   "id": "cq8eqkpl",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 505,
+   "cy": 145,
+   "w": 110,
+   "rot": 0,
+   "label": "L1",
+   "showLabel": true
   }
  ],
  "tab": [],
