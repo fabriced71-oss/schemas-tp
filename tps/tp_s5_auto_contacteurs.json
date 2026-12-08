@@ -2,7 +2,7 @@
  "id": "tp_s5_auto_contacteurs",
  "titre": "TP – Automatisation  : éclairage extérieur et volet roulant",
  "semaine": 5,
- "updatedAt": "2026-12-07T21:42:19.642Z",
+ "updatedAt": "2026-12-08T07:23:08.724Z",
  "els": [
   {
    "id": "xkqmdka8",
@@ -213,8 +213,56 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "02lba9t5",
+   "qoguj9ly"
+  ],
+  [
+   "s5bas3jo",
+   "3peivxaw"
+  ],
+  [
+   "368ocbqw",
+   "oddzc9v7"
+  ],
+  [
+   "lyz74ymn",
+   "nqqsciba"
+  ],
+  [
+   "uxin4zqx",
+   "568xt5xk"
+  ],
+  [
+   "bdbw7d8a",
+   "0059pcjo"
+  ],
+  [
+   "hzzonox3",
+   "9c14r03q"
+  ],
+  [
+   "hlkx9j5w",
+   "4wksj1km"
+  ],
+  [
+   "fkbv2aoa",
+   "s3dk4zyb"
+  ],
+  [
+   "y3oh8f93",
+   "fu4p2hsi"
+  ],
+  [
+   "wp1yz0j8",
+   "t2ffd34e"
+  ],
+  [
+   "k07b6fxi"
+  ]
+ ],
+ "binomesAt": "2026-12-08T07:22:48.720Z",
  "absents": [],
  "defis": null,
  "defisAt": null,
