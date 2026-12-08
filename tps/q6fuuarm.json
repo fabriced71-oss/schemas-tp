@@ -2,25 +2,34 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:07:43.386Z",
+ "updatedAt": "2026-12-08T15:09:13.548Z",
  "els": [
   {
-   "id": "39mh6wbf",
-   "k": "comp",
-   "type": "chassis",
-   "cx": 140,
-   "cy": 381.9845261121857,
-   "w": 260,
-   "rot": 0,
-   "label": "CH1",
-   "showLabel": true
+   "id": "n1cw6yw4",
+   "k": "wire",
+   "color": "m12",
+   "style": "line",
+   "pts": [
+    [
+     180,
+     650
+    ],
+    [
+     730,
+     650
+    ],
+    [
+     730,
+     325
+    ]
+   ]
   },
   {
    "id": "wqfhi903",
    "k": "comp",
    "type": "bornier",
-   "cx": 140,
-   "cy": 150,
+   "cx": 139.87412587412587,
+   "cy": 115,
    "w": 196,
    "rot": 0,
    "label": "X1",
@@ -30,33 +39,55 @@
    "id": "307a46i4",
    "k": "comp",
    "type": "I2",
-   "cx": 80.87412587412588,
+   "cx": 80.87412587412587,
    "cy": 260.7272727272727,
-   "w": 57,
+   "w": 78,
    "rot": 0,
    "label": "I1",
    "showLabel": true
   },
   {
-   "id": "ljf8nynd",
+   "id": "ptgbdmau",
    "k": "comp",
    "type": "I2",
-   "cx": 75.87412587412588,
-   "cy": 381.8027079303675,
-   "w": 36.64335664335665,
+   "cx": 80.87412587412587,
+   "cy": 475.7272727272727,
+   "w": 78,
    "rot": 0,
    "label": "I2",
    "showLabel": true
   },
   {
-   "id": "dfsnh66w",
+   "id": "uafpzolh",
    "k": "comp",
    "type": "D2",
-   "cx": 121.67832167832168,
-   "cy": 252.71179883945837,
-   "w": 24,
+   "cx": 139.87412587412587,
+   "cy": 262.9022727272727,
+   "w": 40,
    "rot": 0,
    "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "yrv67iux",
+   "k": "comp",
+   "type": "D2",
+   "cx": 139.87412587412587,
+   "cy": 477.9022727272727,
+   "w": 40,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "ptiymew3",
+   "k": "comp",
+   "type": "KM",
+   "cx": 180,
+   "cy": 260,
+   "w": 40,
+   "rot": 0,
+   "label": "KM1",
    "showLabel": true
   }
  ],
