@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T14:46:01.405Z",
+ "updatedAt": "2026-12-08T14:51:08.689Z",
  "els": [
   {
    "id": "19oheu01",
@@ -567,53 +567,61 @@
  "orient": {},
  "binomes": [
   [
-   "4wksj1km",
-   "0059pcjo"
-  ],
-  [
-   "9c14r03q",
-   "lyz74ymn"
-  ],
-  [
-   "568xt5xk",
+   "k07b6fxi",
    "oddzc9v7"
   ],
   [
-   "bdbw7d8a",
-   "fkbv2aoa"
-  ],
-  [
-   "nqqsciba",
-   "y3oh8f93"
-  ],
-  [
-   "02lba9t5",
+   "qoguj9ly",
    "368ocbqw"
   ],
   [
-   "s5bas3jo",
-   "fu4p2hsi"
+   "4wksj1km"
   ],
   [
-   "t2ffd34e",
-   "qoguj9ly"
+   "02lba9t5"
   ],
   [
    "s3dk4zyb",
-   "uxin4zqx"
+   "t2ffd34e"
   ],
   [
-   "3peivxaw",
+   "568xt5xk",
+   "s5bas3jo"
+  ],
+  [
+   "bdbw7d8a",
+   "y3oh8f93"
+  ],
+  [
    "hzzonox3"
   ],
   [
    "wp1yz0j8",
-   "k07b6fxi"
+   "9c14r03q"
+  ],
+  [
+   "uxin4zqx"
+  ],
+  [
+   "fkbv2aoa"
+  ],
+  [
+   "fu4p2hsi"
+  ],
+  [
+   "0059pcjo"
+  ],
+  [
+   "lyz74ymn"
+  ],
+  [
+   "nqqsciba"
   ]
  ],
- "binomesAt": "2026-12-08T14:45:41.401Z",
+ "binomesAt": "2026-12-08T14:50:23.931Z",
  "absents": [
-  "hlkx9j5w"
+  "hlkx9j5w",
+  "3peivxaw"
  ],
  "defis": [
   [
