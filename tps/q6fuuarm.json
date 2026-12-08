@@ -2,8 +2,53 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:04:19.029Z",
- "els": [],
+ "updatedAt": "2026-12-08T15:05:08.499Z",
+ "els": [
+  {
+   "id": "hkkpd02v",
+   "k": "comp",
+   "type": "I2",
+   "cx": 75,
+   "cy": 175,
+   "w": 80,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "i3vw967n",
+   "k": "comp",
+   "type": "I2",
+   "cx": 75,
+   "cy": 415,
+   "w": 80,
+   "rot": 0,
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "hog5t1vq",
+   "k": "comp",
+   "type": "D2",
+   "cx": 135,
+   "cy": 175,
+   "w": 40,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "um6kdcgy",
+   "k": "comp",
+   "type": "D2",
+   "cx": 135,
+   "cy": 415,
+   "w": 40,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  }
+ ],
  "tab": [],
  "fond": true,
  "tp": null,
