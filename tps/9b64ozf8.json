@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T14:41:20.659Z",
+ "updatedAt": "2026-12-08T14:42:04.961Z",
  "els": [
   {
    "id": "19oheu01",
@@ -674,15 +674,5 @@
   "start": {}
  },
  "animCfg": null,
- "sx": {
-  "list": [
-   {
-    "id": "7hhww807",
-    "titre": "Schéma de câblage 2"
-   }
-  ],
-  "data": {
-   "7hhww807": []
-  }
- }
+ "sx": null
 }
