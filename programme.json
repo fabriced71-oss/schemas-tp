@@ -402,13 +402,19 @@
      "type": "TP",
      "titre": "TP Chauffage – Gestionnaire d’énergie et thermostat d’ambiance",
      "tp": "tp_s5_chauffage_gest"
+    },
+    {
+     "type": "TP",
+     "titre": "TP – Automatisation par contacteurs : éclairage extérieur et volet roulant",
+     "tp": "tp_s5_auto_contacteurs"
     }
    ],
    "days": [
     {
      "cours": [],
      "fiches": [
-      "tp_s5_chauffage_gest"
+      "tp_s5_chauffage_gest",
+      "tp_s5_auto_contacteurs"
      ]
     },
     {
@@ -765,7 +771,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-07T20:32:45.847Z",
+ "updatedAt": "2026-12-08T10:27:41.304Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -787,7 +793,8 @@
   "tp_s4_espace2",
   "tp_s4_espace3",
   "tp_s4_espace3",
-  "tp_s5_chauffage_gest"
+  "tp_s5_chauffage_gest",
+  "tp_s5_auto_contacteurs"
  ],
  "carnetInstalled": [
   "carnet_01",
