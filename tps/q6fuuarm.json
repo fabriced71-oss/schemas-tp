@@ -2,7 +2,7 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:11:22.229Z",
+ "updatedAt": "2026-12-08T15:12:02.171Z",
  "els": [
   {
    "id": "wqfhi903",
@@ -80,6 +80,17 @@
    "rot": 0,
    "label": "HP1",
    "showLabel": true
+  },
+  {
+   "id": "h11znk1d",
+   "k": "comp",
+   "type": "boite",
+   "cx": 580,
+   "cy": 375,
+   "w": 164,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
   }
  ],
  "tab": [],
