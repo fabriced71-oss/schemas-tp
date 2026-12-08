@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:40:05.195Z",
+ "updatedAt": "2026-12-08T10:44:46.570Z",
  "els": [
   {
    "id": "mf66301r",
@@ -206,17 +206,6 @@
    "showLabel": true
   },
   {
-   "id": "a5h4lvkc",
-   "k": "comp",
-   "type": "prise",
-   "cx": 835,
-   "cy": 460,
-   "w": 90,
-   "rot": 0,
-   "label": "PC1",
-   "showLabel": true
-  },
-  {
    "id": "nmhhqhox",
    "k": "comp",
    "type": "VV1",
@@ -270,11 +259,49 @@
    "rot": 0,
    "label": "L1",
    "showLabel": true
+  },
+  {
+   "id": "xq8yua8v",
+   "k": "comp",
+   "type": "BP",
+   "cx": 850,
+   "cy": 480,
+   "w": 90,
+   "rot": 0,
+   "label": "BP1",
+   "showLabel": true
+  },
+  {
+   "id": "camx61ts",
+   "k": "comp",
+   "type": "voyant",
+   "cx": 255,
+   "cy": 310,
+   "w": 40,
+   "rot": 0,
+   "label": "H1",
+   "showLabel": true
   }
  ],
  "tab": [],
  "fond": true,
- "tp": null,
+ "tp": {
+  "formation": "EEB180",
+  "duree": "4 h",
+  "date": "",
+  "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
+  "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">3</td><td>Disjoncteur</td><td>D1, D2, D3</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Voyant</td><td>H1</td></tr><tr><td class=\"n\">1</td><td>Bornier N / Ph / T</td><td>X1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Sortie de câble</td><td>SC1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage. Gaines ICTA : Ø16 (5 tronçons), Ø25 (1 tronçon).</p>",
+  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 en simple allumage depuis VV1.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : signalisation par le voyant H1.</li><li>Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1, D2 et D3.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (14 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
+  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
+  "edited": false,
+  "gen": {
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">2</td><td>Inter. différentiel 40A 30mA</td><td>I1, I2</td></tr><tr><td class=\"n\">3</td><td>Disjoncteur</td><td>D1, D2, D3</td></tr><tr><td class=\"n\">1</td><td>Contacteur 25A</td><td>KM1</td></tr><tr><td class=\"n\">1</td><td>Voyant</td><td>H1</td></tr><tr><td class=\"n\">1</td><td>Bornier N / Ph / T</td><td>X1</td></tr><tr><td class=\"n\">1</td><td>Bouton poussoir</td><td>BP1</td></tr><tr><td class=\"n\">1</td><td>Va-et-vient</td><td>VV1</td></tr><tr><td class=\"n\">1</td><td>Sortie de câble</td><td>SC1</td></tr><tr><td class=\"n\">1</td><td>Point lumineux DCL</td><td>L1</td></tr><tr><td class=\"n\">1</td><td>Boîte d’encastrement</td><td>B1</td></tr><tr><td class=\"n\">1</td><td>Chauffe-eau (L · N · T)</td><td>CE1</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R, embouts de câblage, goulotte, colliers, étiquettes de repérage. Gaines ICTA : Ø16 (5 tronçons), Ø25 (1 tronçon).</p>",
+   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : commande de L1 en simple allumage depuis VV1.</li><li>Réaliser le câblage : commande du contacteur KM1.</li><li>Réaliser le câblage : signalisation par le voyant H1.</li><li>Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1, D2 et D3.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (14 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul><table class=\"t\"><tr><th>Circuit</th><th>Section</th><th>Protection</th><th>Limite</th></tr><tr><td>Éclairage</td><td>1,5 mm²</td><td>Disjoncteur 16 A</td><td>8 points lumineux maxi</td></tr></table>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+  }
+ },
  "uni": [],
  "multi": [],
  "cart": true,
@@ -288,5 +315,294 @@
  "defisAt": null,
  "challenge": null,
  "animCfg": null,
- "sx": null
+ "sx": {
+  "list": [
+   {
+    "id": "7hhww807",
+    "titre": "Schéma de câblage 2"
+   }
+  ],
+  "data": {
+   "7hhww807": [
+    {
+     "id": "lvbjkg1s",
+     "k": "wire",
+     "color": "g16",
+     "style": "curve",
+     "pts": [
+      [
+       395,
+       155
+      ],
+      [
+       465,
+       230
+      ],
+      [
+       525,
+       315
+      ]
+     ]
+    },
+    {
+     "id": "38ikl3nk",
+     "k": "wire",
+     "color": "g16",
+     "style": "curve",
+     "pts": [
+      [
+       645,
+       205
+      ],
+      [
+       530,
+       205
+      ],
+      [
+       550,
+       325
+      ]
+     ]
+    },
+    {
+     "id": "2m5iy9yf",
+     "k": "wire",
+     "color": "g16",
+     "style": "curve",
+     "pts": [
+      [
+       810,
+       470
+      ],
+      [
+       655,
+       445
+      ],
+      [
+       660,
+       355
+      ],
+      [
+       575,
+       360
+      ]
+     ]
+    },
+    {
+     "id": "degc95s8",
+     "k": "wire",
+     "color": "g16",
+     "style": "curve",
+     "pts": [
+      [
+       420,
+       530
+      ],
+      [
+       545,
+       440
+      ],
+      [
+       530,
+       385
+      ]
+     ]
+    },
+    {
+     "id": "fsndpa0y",
+     "k": "wire",
+     "color": "g25",
+     "style": "curve",
+     "pts": [
+      [
+       230,
+       500
+      ],
+      [
+       435,
+       345
+      ],
+      [
+       515,
+       355
+      ]
+     ]
+    },
+    {
+     "id": "r446k2q5",
+     "k": "wire",
+     "color": "g16",
+     "style": "curve",
+     "pts": [
+      [
+       695,
+       230
+      ],
+      [
+       740,
+       300
+      ],
+      [
+       825,
+       260
+      ]
+     ]
+    },
+    {
+     "id": "uxxqkq0j",
+     "k": "comp",
+     "type": "I2",
+     "cx": 75,
+     "cy": 310,
+     "w": 80,
+     "rot": 0,
+     "label": "I1",
+     "showLabel": true
+    },
+    {
+     "id": "y1vq139x",
+     "k": "comp",
+     "type": "I2",
+     "cx": 75,
+     "cy": 535,
+     "w": 80,
+     "rot": 0,
+     "label": "I2",
+     "showLabel": true
+    },
+    {
+     "id": "ke8peot1",
+     "k": "comp",
+     "type": "D2",
+     "cx": 135,
+     "cy": 310,
+     "w": 40,
+     "rot": 0,
+     "label": "D1",
+     "showLabel": true
+    },
+    {
+     "id": "06fdk540",
+     "k": "comp",
+     "type": "D2",
+     "cx": 175,
+     "cy": 310,
+     "w": 40,
+     "rot": 0,
+     "label": "D2",
+     "showLabel": true
+    },
+    {
+     "id": "px8gitgf",
+     "k": "comp",
+     "type": "KM",
+     "cx": 215,
+     "cy": 310,
+     "w": 40,
+     "rot": 0,
+     "label": "KM1",
+     "showLabel": true
+    },
+    {
+     "id": "ik90vz9j",
+     "k": "comp",
+     "type": "bornier",
+     "cx": 135,
+     "cy": 105,
+     "w": 224,
+     "rot": 0,
+     "label": "X1",
+     "showLabel": false
+    },
+    {
+     "id": "v6zt1r81",
+     "k": "comp",
+     "type": "D2",
+     "cx": 135,
+     "cy": 535,
+     "w": 40,
+     "rot": 0,
+     "label": "D3",
+     "showLabel": true
+    },
+    {
+     "id": "ni86kbha",
+     "k": "comp",
+     "type": "VV1",
+     "cx": 390,
+     "cy": 530,
+     "w": 90,
+     "rot": 0,
+     "label": "VV1",
+     "showLabel": true
+    },
+    {
+     "id": "qfm4v5mo",
+     "k": "comp",
+     "type": "boite",
+     "cx": 555,
+     "cy": 360,
+     "w": 100,
+     "rot": 0,
+     "label": "B1",
+     "showLabel": false
+    },
+    {
+     "id": "0zp65lmg",
+     "k": "comp",
+     "type": "ce_dev",
+     "cx": 825,
+     "cy": 180,
+     "w": 110,
+     "rot": 0,
+     "label": "CE1",
+     "showLabel": true
+    },
+    {
+     "id": "zdxs4wx1",
+     "k": "comp",
+     "type": "sortie",
+     "cx": 680,
+     "cy": 200,
+     "w": 90,
+     "rot": 0,
+     "label": "SC1",
+     "showLabel": true
+    },
+    {
+     "id": "3br2xfm7",
+     "k": "comp",
+     "type": "lampe",
+     "cx": 410,
+     "cy": 130,
+     "w": 110,
+     "rot": 0,
+     "label": "L1",
+     "showLabel": true
+    },
+    {
+     "id": "2fk9tra0",
+     "k": "comp",
+     "type": "BP",
+     "cx": 850,
+     "cy": 480,
+     "w": 90,
+     "rot": 0,
+     "label": "BP1",
+     "showLabel": true
+    },
+    {
+     "id": "fn36kv80",
+     "k": "comp",
+     "type": "voyant",
+     "cx": 255,
+     "cy": 310,
+     "w": 40,
+     "rot": 0,
+     "label": "H1",
+     "showLabel": true
+    }
+   ]
+  }
+ }
 }
