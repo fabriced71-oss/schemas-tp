@@ -2,7 +2,7 @@
  "id": "tnhebxiv",
  "titre": "TP Eclairage a voyant témoin et signalisation avec volet ",
  "semaine": 5,
- "updatedAt": "2026-12-07T21:24:37.453Z",
+ "updatedAt": "2026-12-08T07:24:08.072Z",
  "els": [
   {
    "id": "kvweu2og",
@@ -239,6 +239,10 @@
   },
   "keep": {
    "travail": "À partir du schéma fourni en annexe, vous devez : Identifier chaque organe du schéma et vérifier le matériel mis à disposition. Réaliser le câblage : alimentation et commande du point lumineux L1.Réaliser le câblage : commande du contacteur KM1.Réaliser le câblage : commande de volet roulant par VR1 (montée / descente).Réaliser le câblage : raccordement de la sortie de câble SC1 (L, N, PE).Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1 et I2, départs protégés par D1 et D2.Réaliser le câblage : implantation des appareils modulaires sur le châssis (respect de l’ordre et des repères). Repérer les conducteurs et les appareils conformément au schéma. Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement. Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence. Remettre le poste de travail en ordre et ranger l’outillage."
+  },
+  "hide": {
+   "materiel": true,
+   "evaluation": true
   }
  },
  "uni": [],
