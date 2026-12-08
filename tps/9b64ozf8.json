@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:31:54.652Z",
+ "updatedAt": "2026-12-08T10:33:53.256Z",
  "els": [
   {
    "id": "19oheu01",
@@ -79,6 +79,61 @@
    "w": 40,
    "rot": 0,
    "label": "D3",
+   "showLabel": true
+  },
+  {
+   "id": "a5h4lvkc",
+   "k": "comp",
+   "type": "prise",
+   "cx": 835,
+   "cy": 460,
+   "w": 90,
+   "rot": 0,
+   "label": "PC1",
+   "showLabel": true
+  },
+  {
+   "id": "nmhhqhox",
+   "k": "comp",
+   "type": "VV1",
+   "cx": 390,
+   "cy": 530,
+   "w": 90,
+   "rot": 0,
+   "label": "VV1",
+   "showLabel": true
+  },
+  {
+   "id": "a01qfghf",
+   "k": "comp",
+   "type": "boite",
+   "cx": 555,
+   "cy": 360,
+   "w": 100,
+   "rot": 0,
+   "label": "B1",
+   "showLabel": false
+  },
+  {
+   "id": "emg550t8",
+   "k": "comp",
+   "type": "ce_dev",
+   "cx": 825,
+   "cy": 180,
+   "w": 110,
+   "rot": 0,
+   "label": "CE1",
+   "showLabel": true
+  },
+  {
+   "id": "c2b9hysh",
+   "k": "comp",
+   "type": "sortie",
+   "cx": 680,
+   "cy": 200,
+   "w": 90,
+   "rot": 0,
+   "label": "SC1",
    "showLabel": true
   }
  ],
