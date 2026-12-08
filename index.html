@@ -5488,6 +5488,9 @@ const TP_CSS=`
 .a4 section,.a4 .sign{position:relative}.a4 .hidb{position:absolute;right:0;top:-2px;font:600 11px Arial,sans-serif;color:#1d5fb0;background:#fff;border:1px solid #b9cbe3;border-radius:6px;padding:2px 7px;cursor:pointer;z-index:2}.a4 .sign .hidb{top:-22px}
 @media screen{.a4 .hid>*:not(.hidb){opacity:.33}.a4 .hid>.hidb{color:#b3261e;border-color:#e3b6b2;background:#fff5f4}}
 @media print{.a4 .hid,.a4 .hidb{display:none!important}}
+.a4 .evb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font:600 12px Arial,sans-serif;color:#33475b}.a4 .evb button{font:600 12px Arial,sans-serif;color:#1d5fb0;background:#fff;border:1px solid #b9cbe3;border-radius:6px;padding:4px 10px;cursor:pointer}.a4 .evb button.on{background:#1d5fb0;color:#fff;border-color:#1d5fb0}
+.a4 .eve{border:1px dashed #b9cbe3;background:#f6f9fd;border-radius:8px;padding:10px;margin:0 0 12px;font:13px Arial,sans-serif}.a4 .eve .er{display:flex;gap:6px;align-items:center;margin-bottom:6px}.a4 .eve input{font:13px Arial,sans-serif;border:1px solid #c9d3df;border-radius:5px;padding:5px 6px;background:#fff}.a4 .eve .ec{flex:1.2}.a4 .eve .ei{flex:2}.a4 .eve .eb{width:58px;text-align:center}.a4 .eve button{font:600 12px Arial,sans-serif;border:1px solid #b9cbe3;background:#fff;color:#1d5fb0;border-radius:6px;padding:4px 9px;cursor:pointer}.a4 .eve .ex{color:#b3261e;border-color:#e3b6b2}.a4 .eve .eh{display:flex;gap:6px;color:#5b6672;font-size:11px;margin-bottom:4px}.a4 .evt td.ck{text-align:center;width:13%}
+@media print{.a4 .evb,.a4 .eve{display:none!important}}
 .a4 td.rbc{position:relative;padding-right:30px}.a4 .rowb{position:absolute;right:3px;top:50%;transform:translateY(-50%);font:700 11px Arial,sans-serif;color:#b3261e;background:#fff;border:1px solid #e3b6b2;border-radius:5px;padding:1px 6px;cursor:pointer}
 @media screen{.a4 tr.rowhid td{color:#a8b0bb;text-decoration:line-through;background:#f6f7f9}.a4 tr.rowhid .rowb{color:#1d5fb0;border-color:#b9cbe3;text-decoration:none}}
 @media print{.a4 tr.rowhid,.a4 .rowb{display:none!important}.a4 td.rbc{padding-right:6px}}
@@ -5617,6 +5620,40 @@ function tpBanner(){const B=$("#tpUpd");if(!B)return;const t=doc.tp;tpPending=tp
     if(k==="-"){t.keep=t.keep||{};tpPending.forEach(x=>t.keep[x]=tpTxt(g[x]));tpPending=[];}
     else{(k==="*"?tpPending.slice():[k]).forEach(x=>{t[x]=g[x];t.gen[x]=g[x];});tpPending=tpPending.filter(x=>k!=="*"&&x!==k);toast("Énoncé mis à jour d’après le schéma");}
     scheduleSave();renderTP();});}
+/* ---------- notation des TP : note sur barème ou appréciation (Acquis / Partiellement acquis / Non acquis), critères au choix ---------- */
+let evOpen=false;
+const EV_APPR=["Acquis","Partiellement acquis","Non acquis"];
+function evParse(html){const box=document.createElement("div");box.innerHTML=html||"";const out=[];let carry=0,cname="";
+  box.querySelectorAll("tr").forEach(tr=>{const cells=[...tr.children];if(!cells.some(c=>c.tagName==="TD"))return;
+    const tx=cells.map(c=>c.textContent.replace(/\s+/g," ").trim());if(tx.some(x=>/^(note globale|total)/i.test(x)))return;
+    const bi=tx.findIndex(x=>/^\/\s*\d/.test(x));const b=bi>=0?parseFloat(tx[bi].replace(/[^\d,.]/g,"").replace(",","."))||0:5;
+    const oth=(bi>=0?tx.slice(0,bi):tx).filter(x=>x);let c,i;
+    if(carry>0){c=cname;i=oth.join(" ");carry--;}else{c=oth[0]||"";i=oth.slice(1).join(" ");const rs=+(cells[0].getAttribute("rowspan")||1);if(rs>1){cname=c;carry=rs-1;}}
+    if(c||i)out.push({c,i,b});});
+  return out.length?out:[{c:"Respect du schéma et des repères",i:"",b:5},{c:"Qualité du câblage",i:"",b:5},{c:"Sécurité et comportement au poste",i:"",b:5},{c:"Fonctionnement",i:"",b:5}];}
+function evHtml(cfg){const L=cfg.crit||[],hasI=L.some(x=>(x.i||"").trim()),ap=cfg.mode==="appr",span=hasI?2:1;
+  const rows=[];for(let k=0;k<L.length;k++){const x=L[k];let rs=1;if(hasI&&(k===0||L[k-1].c!==x.c)){while(k+rs<L.length&&L[k+rs].c===x.c&&x.c)rs++;}
+    const first=!hasI||k===0||L[k-1].c!==x.c||!x.c;
+    rows.push(`<tr>${first?`<td${rs>1?` rowspan="${rs}"`:""}>${esc(x.c)}</td>`:""}${hasI?`<td>${esc(x.i)}</td>`:""}${ap?EV_APPR.map(()=>`<td class="ck"></td>`).join(""):`<td class="n">/ ${String(+x.b||0).replace(".",",")}</td><td></td>`}</tr>`);}
+  const tot=L.reduce((a,x)=>a+(+x.b||0),0);
+  return `<table class="t"><tr><th>Critère</th>${hasI?"<th>Indicateurs de réussite</th>":""}${ap?EV_APPR.map(a=>`<th class="n">${a}</th>`).join(""):`<th class="n">Barème</th><th class="n">Note</th>`}</tr>${rows.join("")}`+
+    (ap?`<tr><th colspan="${span}">Appréciation globale</th>${EV_APPR.map(()=>`<td class="ck"></td>`).join("")}</tr>`:`<tr><th colspan="${span}">Note globale</th><th class="n">/ ${String(tot).replace(".",",")}</th><th></th></tr>`)+`</table>`;}
+function evBar(){const t=doc.tp,m=t.evalCfg?t.evalCfg.mode:"note";
+  let h=`<div class="evb">Notation : <button data-evm="note" class="${m==="note"?"on":""}">Note sur barème</button><button data-evm="appr" class="${m==="appr"?"on":""}">Acquis / Partiellement acquis / Non acquis</button><button data-eved="1" class="${evOpen?"on":""}">✎ Choisir les critères</button></div>`;
+  if(evOpen){const L=(t.evalCfg&&t.evalCfg.crit)||evParse(t.evaluation),ap=m==="appr";
+    h+=`<div class="eve"><div class="eh"><span style="flex:1.2">Critère</span><span style="flex:2">Indicateur de réussite (facultatif)</span>${ap?"":'<span style="width:58px;text-align:center">Barème</span>'}<span style="width:34px"></span></div>`+
+      L.map((x,k)=>`<div class="er"><input class="ec" data-ef="c" data-ei="${k}" value="${esc(x.c)}" placeholder="Critère"><input class="ei" data-ef="i" data-ei="${k}" value="${esc(x.i||"")}" placeholder="Indicateur">${ap?"":`<input class="eb" data-ef="b" data-ei="${k}" value="${esc(String(x.b))}" inputmode="decimal">`}<button class="ex" data-erm="${k}" title="Supprimer ce critère">✕</button></div>`).join("")+
+      `<button data-eadd="1">+ Ajouter un critère</button> <button data-eok="1">Terminé</button></div>`;}
+  return h;}
+function evCfg(){const t=doc.tp;if(!t.evalCfg)t.evalCfg={mode:"note",crit:evParse(t.evaluation)};return t.evalCfg;}
+function evApply(){const t=doc.tp;t.evaluation=evHtml(t.evalCfg);const E=$("#tpDoc").querySelector(".evt");if(E)E.innerHTML=t.evaluation;scheduleSave();}
+function evWire(){const D=$("#tpDoc");
+  D.querySelectorAll("[data-evm]").forEach(b=>b.onclick=()=>{const c=evCfg();c.mode=b.dataset.evm;evApply();renderTP();toast(c.mode==="appr"?"Évaluation par appréciation : Acquis / Partiellement acquis / Non acquis":"Évaluation par note sur barème");});
+  D.querySelectorAll("[data-eved]").forEach(b=>b.onclick=()=>{evCfg();evOpen=!evOpen;evApply();renderTP();});
+  D.querySelectorAll("[data-ef]").forEach(inp=>inp.addEventListener("input",()=>{const c=evCfg(),x=c.crit[+inp.dataset.ei];if(!x)return;const f=inp.dataset.ef;x[f]=f==="b"?(parseFloat(inp.value.replace(",","."))||0):inp.value;evApply();}));
+  D.querySelectorAll("[data-erm]").forEach(b=>b.onclick=()=>{const c=evCfg();c.crit.splice(+b.dataset.erm,1);evApply();renderTP();});
+  D.querySelectorAll("[data-eadd]").forEach(b=>b.onclick=()=>{const c=evCfg();c.crit.push({c:"",i:"",b:5});evApply();renderTP();const L=D.querySelectorAll('.eve .ec');const z=$("#tpDoc").querySelectorAll('.eve .ec');if(z.length)z[z.length-1].focus();});
+  D.querySelectorAll("[data-eok]").forEach(b=>b.onclick=()=>{evOpen=false;renderTP();});}
 function renderTP(){
   const t=doc.tp;if(!t)return;
   const ed=(k,tag="div")=>`<${tag} class="ed" contenteditable="true" data-k="${k}">${t[k]||""}</${tag}>`;
@@ -5634,14 +5671,14 @@ function renderTP(){
   <section data-hk="travail"><h2>Travail demandé</h2>${ed("travail")}</section>
   <section data-hk="contraintes"><h2>Contraintes et consignes</h2>${ed("contraintes")}</section>
   <section data-hk="materiel"><h2>Matériel mis à disposition <small>(d’après le schéma)</small></h2>${ed("materiel")}</section>
-  <section data-hk="evaluation"><h2>Évaluation</h2>${ed("evaluation")}<div class="sign" data-hk="sign"><div>Date :</div><div>Visa formateur :</div><div>Signature apprenant :</div></div></section>
+  <section data-hk="evaluation"><h2>Évaluation</h2>${evBar()}${t.evalCfg?`<div class="evt">${evHtml(t.evalCfg)}</div>`:ed("evaluation")}<div class="sign" data-hk="sign"><div>Date :</div><div>Visa formateur :</div><div>Signature apprenant :</div></div></section>
   <section class="annexe" data-pg="schema"><div class="sxb"><button data-sxdup="els" title="Ajoute une deuxième page de schéma identique, modifiable séparément">⧉ Dupliquer cette page</button><button data-sxed="main">✎ Modifier</button></div><h2>Annexe – Schéma de câblage</h2><figure>${svg}<figcaption>${esc(doc.titre||"")} – semaine ${esc(doc.semaine)}</figcaption></figure></section>`+
   ((doc.sx&&doc.sx.list)||[]).map(x=>`<section class="annexe" data-pg="schema"><div class="sxb"><button data-sxdup="sx_${x.id}">⧉ Dupliquer</button><button data-sxed="${x.id}">✎ Modifier</button><button class="rm" data-sxrm="${x.id}">✕ Retirer</button></div><h2>Annexe – <span class="ed" contenteditable="true" data-sxt="${x.id}">${esc(x.titre)}</span></h2><figure>${sheetSVG("sx_"+x.id)}<figcaption>${esc(doc.titre||"")} – semaine ${esc(doc.semaine)}</figcaption></figure></section>`).join("")+planAnnexes()+
   (t.blank||[]).map((b,i)=>`<section class="annexe vierge" data-pg="vierge"><button class="rmb" data-rmb="${i}" title="Retirer cette page vierge">✕ Retirer</button><h2 class="ed" contenteditable="true" data-bk="${i}">${b}</h2>
     <div class="who"><span>Nom :</span><span>Prénom :</span><span>Date :</span></div><div class="cadre"></div><figcaption>${esc(doc.titre||"")} – semaine ${esc(doc.semaine)}</figcaption></section>`).join("")+
   (t.plans||[]).map((k,i)=>{if(k&&typeof k==="object")return `<section class="annexe planx" data-pg="plans"><button class="rmb" data-rmp="${i}" title="Retirer ce schéma de l’énoncé">✕ Retirer</button><h2>Annexe – Schéma : ${esc(k.titre)}</h2><figure>${docSVG(k)}<figcaption>Schéma du TP « ${esc(k.titre)} » (semaine ${esc(k.semaine)})</figcaption></figure></section>`;const pl=PLANS.find(x=>x.k===k);return pl?`<section class="annexe planx" data-pg="plans"><button class="rmb" data-rmp="${i}" title="Retirer ce plan de l’énoncé">✕ Retirer</button><h2>Annexe – ${esc(pl.titre)}</h2><figure><img src="${pl.src}" alt="${esc(pl.titre)}"><figcaption>${esc(doc.titre||"")} – semaine ${esc(doc.semaine)}</figcaption></figure></section>`:"";}).join("");
   const cleanHTML=el=>{const c=el.cloneNode(true);c.querySelectorAll(".rowb").forEach(b=>b.remove());c.querySelectorAll(".rowhid").forEach(r=>r.classList.remove("rowhid"));c.querySelectorAll(".rbc").forEach(r=>r.classList.remove("rbc"));c.querySelectorAll('[class=""]').forEach(r=>r.removeAttribute("class"));return c.innerHTML;};
-  $("#tpDoc").querySelectorAll(".ed[data-k]").forEach(el=>el.addEventListener("input",()=>{doc.tp[el.dataset.k]=cleanHTML(el);doc.tp.edited=true;scheduleSave();}));tpBanner();
+  $("#tpDoc").querySelectorAll(".ed[data-k]").forEach(el=>el.addEventListener("input",()=>{doc.tp[el.dataset.k]=cleanHTML(el);doc.tp.edited=true;scheduleSave();}));tpBanner();evWire();
   {const M=$("#tpDoc").querySelector('.ed[data-k="materiel"]');if(M){const del=new Set(t.matDel||[]);
     M.querySelectorAll("tr").forEach(tr=>{if(tr.querySelector("th"))return;const tds=tr.querySelectorAll("td");if(!tds.length)return;const key=(tds.length>1?tds[1]:tds[0]).textContent.trim();
       const h=del.has(key);tr.classList.toggle("rowhid",h);const last=tds[tds.length-1];last.classList.add("rbc");
@@ -5675,7 +5712,7 @@ $("#tpRegen").onclick=ev=>{
   if(doc.tp&&doc.tp.gen&&TP_GEN.some(k=>tpTxt(doc.tp[k])!==tpTxt(doc.tp.gen[k])))confirmBtn(ev.currentTarget,"Remplacer mes modifications ?",go);else go();
 };
 function tpHTML(){
-  const clone=$("#tpDoc").cloneNode(true);clone.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));clone.querySelectorAll(".rmb,.excl,.hid,.hidb,tr.rowhid,.rowb,.sxb").forEach(e=>e.remove());clone.querySelectorAll("[data-sxt]").forEach(e=>e.removeAttribute("contenteditable"));clone.querySelectorAll("td.rbc").forEach(e=>e.classList.remove("rbc"));
+  const clone=$("#tpDoc").cloneNode(true);clone.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));clone.querySelectorAll(".rmb,.excl,.hid,.hidb,tr.rowhid,.rowb,.sxb,.evb,.eve").forEach(e=>e.remove());clone.querySelectorAll("[data-sxt]").forEach(e=>e.removeAttribute("contenteditable"));clone.querySelectorAll("td.rbc").forEach(e=>e.classList.remove("rbc"));
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(doc.titre||"TP")} – énoncé</title><style>body{margin:0;background:#e9ecf1;padding:10mm 0}@page{size:A4 portrait;margin:12mm}@media print{body{background:#fff;padding:0}}${TP_CSS}</style></head><body>${clone.outerHTML}</body></html>`;
 }
 $("#tpDl").onclick=async()=>{
