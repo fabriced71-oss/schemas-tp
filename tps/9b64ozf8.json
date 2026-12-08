@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:38:58.006Z",
+ "updatedAt": "2026-12-08T10:39:37.370Z",
  "els": [
   {
    "id": "bx3p72mn",
@@ -238,6 +238,17 @@
    "w": 90,
    "rot": 0,
    "label": "SC1",
+   "showLabel": true
+  },
+  {
+   "id": "5cxsbven",
+   "k": "comp",
+   "type": "lampe",
+   "cx": 410,
+   "cy": 130,
+   "w": 110,
+   "rot": 0,
+   "label": "L1",
    "showLabel": true
   }
  ],
