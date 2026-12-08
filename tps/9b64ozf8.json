@@ -2,8 +2,48 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:33:53.256Z",
+ "updatedAt": "2026-12-08T10:34:38.118Z",
  "els": [
+  {
+   "id": "e95oll0g",
+   "k": "wire",
+   "color": "g25",
+   "style": "curve",
+   "pts": [
+    [
+     230,
+     500
+    ],
+    [
+     435,
+     345
+    ],
+    [
+     515,
+     355
+    ]
+   ]
+  },
+  {
+   "id": "zfubdrxf",
+   "k": "wire",
+   "color": "g16",
+   "style": "curve",
+   "pts": [
+    [
+     695,
+     230
+    ],
+    [
+     740,
+     300
+    ],
+    [
+     825,
+     260
+    ]
+   ]
+  },
   {
    "id": "19oheu01",
    "k": "comp",
