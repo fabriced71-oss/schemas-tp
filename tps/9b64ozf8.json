@@ -2,7 +2,7 @@
  "id": "9b64ozf8",
  "titre": "TP chauffe eau Evaluation S5",
  "semaine": 5,
- "updatedAt": "2026-12-08T10:52:13.809Z",
+ "updatedAt": "2026-12-08T10:52:43.585Z",
  "els": [
   {
    "id": "19oheu01",
@@ -520,8 +520,56 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "oddzc9v7",
+   "s3dk4zyb"
+  ],
+  [
+   "4wksj1km",
+   "368ocbqw"
+  ],
+  [
+   "nqqsciba",
+   "568xt5xk"
+  ],
+  [
+   "9c14r03q",
+   "k07b6fxi"
+  ],
+  [
+   "lyz74ymn",
+   "hzzonox3"
+  ],
+  [
+   "qoguj9ly",
+   "t2ffd34e"
+  ],
+  [
+   "y3oh8f93",
+   "hlkx9j5w"
+  ],
+  [
+   "3peivxaw",
+   "wp1yz0j8"
+  ],
+  [
+   "fu4p2hsi",
+   "uxin4zqx"
+  ],
+  [
+   "02lba9t5",
+   "0059pcjo"
+  ],
+  [
+   "fkbv2aoa",
+   "bdbw7d8a"
+  ],
+  [
+   "s5bas3jo"
+  ]
+ ],
+ "binomesAt": "2026-12-08T10:52:23.484Z",
  "absents": [],
  "defis": null,
  "defisAt": null,
