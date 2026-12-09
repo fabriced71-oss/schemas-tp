@@ -1,0 +1,36 @@
+{
+ "id": "weucc5te",
+ "titre": "Nouveau TP",
+ "semaine": 5,
+ "updatedAt": "2026-12-09T12:00:15.565Z",
+ "els": [
+  {
+   "id": "zx3s5jlp",
+   "k": "comp",
+   "type": "PL_sonnette",
+   "cx": 546.5,
+   "cy": 432,
+   "w": 1096,
+   "rot": 0,
+   "label": "",
+   "showLabel": false
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
