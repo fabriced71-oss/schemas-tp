@@ -54,6 +54,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 m
 .zbar{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .zbar button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
 .zbar .st{margin-left:auto;font-size:13px;color:var(--mut)}
+.fm{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:14px;line-height:1.2}
+.fm small{font-size:12px;opacity:.8}.fm.good{background:light-dark(#e3f4e6,#173a22);color:light-dark(#1d6b31,#8fe0a3)}.fm.bad{background:var(--warnbg);color:var(--warn)}
 .stage{flex:1;overflow:auto;background:light-dark(#d9dde4,#0e1013);padding:12px;touch-action:pan-x pan-y;height:min(68vh,700px)}
 @media(max-width:980px){.stage{height:56vh}}
 .stage svg{display:block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
@@ -71,7 +73,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <button id="zOut" aria-label="Dézoomer">−</button>
     <button id="zFit">Ajuster</button>
     <button id="zIn" aria-label="Zoomer">+</button>
-    <span class="st" id="status">Exemple — non enregistré</span>
+    <span id="fmz"></span><span class="st" id="status">Exemple — non enregistré</span>
   </div>
   <div class="stage" id="stage"></div>
   <div class="mat" id="mat" hidden></div>
@@ -174,7 +176,11 @@ function facItems(){const it=[];if(P.parafoudre)it.push({grp:-1,t:'pf',m:modPF()
   g.circuits.forEach(ci=>{it.push({grp:gi,t:'q',m:modC(ci),rep:ci._r,top:ci.courbe+ci.cal,des:ci.nom});if(ci.aux)it.push({grp:gi,t:ci.aux,m:1,rep:ci._a,top:ci.aux.toUpperCase(),des:ci.nom})})});return it}
 function layoutRows(){const R=+P.rangee,it=facItems(),rows=[[]];let free=R;const gsz={};it.forEach(x=>gsz[x.grp]=(gsz[x.grp]||0)+x.m);let last=null;
  it.forEach(x=>{if(x.grp!==last&&gsz[x.grp]<=R&&gsz[x.grp]>free&&rows.at(-1).length){rows.push([]);free=R}last=x.grp;if(x.m>free){rows.push([]);free=R}rows.at(-1).push(x);free-=x.m});
- const used=it.reduce((a,x)=>a+x.m,0);return{rows,used,total:rows.length*R,R}}
+ const used=it.reduce((a,x)=>a+x.m,0),thr=P.locatif?0.2:0.3,need=used?rows.length:0,sug=Math.max(1,Math.ceil(used/(R*(1-thr))));
+ const fixed=P.nbRangees&&P.nbRangees!=='auto',nb=fixed?+P.nbRangees:Math.max(need,sug,1);if(!used)rows.length=0;while(rows.length<nb)rows.push([]);
+ const total=nb*R;return{rows,used,total,R,nb,fixed,thr,sug,over:Math.max(0,need-nb),free:Math.max(0,total-used)}}
+function freeInfo(){const L=layoutRows(),pct=Math.round(L.free/L.total*100),ok=!L.over&&L.free/L.total>=L.thr;return{L,pct,ok}}
+function freeBadge(){const{L,pct,ok}=freeInfo();return `<span class="fm ${ok?'good':'bad'}" title="Réserve minimale : ${L.thr*100} %${P.locatif?' (logement locatif)':''}"><svg viewBox="0 0 22 26" width="18" height="22" aria-hidden="true"><rect x="1" y="1" width="20" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="8" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg><b>${L.over?0:L.free}</b> module${L.free>1?'s':''} disponible${L.free>1?'s':''} sur ${L.total} · ${L.over?'coffret trop petit':pct+' %'} <small>(mini ${L.thr*100} %)</small></span>`}
 function alerts(){const a=[];reps();
  if(P.groupes.length<2)a.push('Un logement demande au moins 2 interrupteurs différentiels 30 mA.');
  P.groupes.forEach(g=>{if(g.circuits.length>8)a.push(`${g._r} : ${g.circuits.length} circuits (8 maximum conseillés par différentiel).`);
@@ -184,7 +190,9 @@ function alerts(){const a=[];reps();
    if(c.kind==='eclairage'&&c.pts>8)a.push(`${c._r} ${c.nom} : ${c.pts} points lumineux (8 maximum).`);
    if((c.kind==='prises'||c.kind==='prises16')&&c.pts>(c.sec==='1.5'?8:12))a.push(`${c._r} ${c.nom} : ${c.pts} prises (${c.sec==='1.5'?8:12} maximum en ${c.sec} mm²).`);
    if(c.poles==='3P+N'&&!tri())a.push(`${c._r} ${c.nom} : circuit triphasé sur une alimentation monophasée.`)})});
- const L=layoutRows(),res=L.total-L.used;if(res/L.total<0.2)a.push(`Réserve de ${res} module(s) sur ${L.total} (${Math.round(res/L.total*100)} %) : prévoir 20 % minimum, ajoutez une rangée.`);
+ const L=layoutRows(),pc=Math.round(L.free/L.total*100),tp=L.thr*100,more=L.sug>4?` (ou des rangées de ${L.R<18?18:24} modules)`:'';
+ if(L.over)a.push(`Coffret trop petit : ${L.used} modules à loger pour ${L.total} disponibles, il manque ${L.over} rangée(s). Choisissez au moins ${L.sug} rangées${more}.`);
+ else if(L.free/L.total<L.thr)a.push(`Réserve de ${L.free} module(s) sur ${L.total} (${pc} %) : ${tp} % minimum ${P.locatif?'en logement locatif':'demandés (20 % en logement locatif)'}. Passez à ${L.sug} rangées${more}.`);
  return a}
 
 /* ---------- dessin : primitives ---------- */
@@ -247,22 +255,22 @@ function drawMul(){reps();const C=CONDS(),ps=10,BY0=150,GB0=300,TY=560,PEY=530;c
  b+=Tx(24,H-60,'SCHÉMA MULTIFILAIRE','class="ti"')+Tx(24,H-42,(tri()?'Triphasé 400 V 3P+N':'Monophasé 230 V')+' · L marron, N bleu, PE vert/jaune')+cartouche(W,H,'Multifilaire 1/1');return sheet(W,H,b)}
 
 /* ---------- façade ---------- */
-function drawFac(){reps();const L=layoutRows(),mw=36,mh=92,rh=210,px=46,W=L.R*mw+px*2,top=70,H=top+L.rows.length*rh+150;
- const band={id:'#1546c9',q:'#d8dce3',km:'#e0a100',tl:'#e0a100',mn:'#e0a100',pf:'#c0392b'};let b=`<rect x="24" y="${top-30}" width="${W-48}" height="${L.rows.length*rh+30}" rx="10" fill="#eef0f3" stroke-width="1.4"/>`;
- L.rows.forEach((row,ri)=>{const y=top+ri*rh;b+=`<rect x="${px-6}" y="${y+mh/2-8}" width="${L.R*mw+12}" height="16" fill="#b9bfc8" stroke="none"/>`;let x=px,used=0;
+function drawFac(){reps();const L=layoutRows(),mw=36,mh=92,rh=210,px=46,W=L.R*mw+px*2,top=70,H=top+L.rows.length*rh+150+(L.over?20:0);
+ const band={id:'#1546c9',q:'#d8dce3',km:'#e0a100',tl:'#e0a100',mn:'#e0a100',pf:'#c0392b'};let b=`<rect x="24" y="${top-30}" width="${W-48}" height="${L.nb*rh+30}" rx="10" fill="#eef0f3" stroke-width="1.4"/>`+(L.over?`<rect x="24" y="${top+L.nb*rh+10}" width="${W-48}" height="${L.over*rh}" rx="10" fill="#fdecea" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.4"/>`:'');
+ L.rows.forEach((row,ri)=>{const y=top+ri*rh+(ri>=L.nb?20:0);b+=`<rect x="${px-6}" y="${y+mh/2-8}" width="${L.R*mw+12}" height="16" fill="#b9bfc8" stroke="none"/>`;let x=px,used=0;
   row.forEach(it=>{const w=it.m*mw;b+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="${mh}" rx="3" fill="#fbfbf9"/><rect x="${x+1}" y="${y}" width="${w-2}" height="7" fill="${band[it.t]}" stroke="none"/>`
    +Tx(x+w/2,y+20,it.rep,'text-anchor="middle" class="rp"')+Tx(x+w/2,y+32,it.top,'text-anchor="middle" class="sm"')
    +`<rect x="${x+w/2-6}" y="${y+42}" width="12" height="24" rx="2" fill="#2b2f36" stroke="none"/><rect x="${x+w/2-5}" y="${y+43}" width="10" height="10" rx="1.5" fill="${it.t==='id'?'#1546c9':'#e8e8e8'}" stroke="none"/>`
    +(it.sub?Tx(x+w/2,y+82,it.sub,'text-anchor="middle" class="sm"'):'')+`<rect x="${x+1}" y="${y+mh+6}" width="${w-2}" height="92" fill="#fff" stroke-width=".8"/>`+Vt(x+w/2+4,y+mh+12,trunc(it.des,16),'style="font-size:10px"');x+=w;used+=it.m});
   for(let k=used;k<L.R;k++){const X=px+k*mw;b+=`<rect x="${X+1}" y="${y+6}" width="${mw-2}" height="${mh-12}" rx="2" fill="#dfe2e7" stroke="#aab0b9" stroke-width=".8"/>`}
-  b+=Tx(30,y-8,'Rangée '+(ri+1),'class="sm"')});
- const res=L.total-L.used,pct=Math.round(res/L.total*100);
- b+=Tx(24,H-62,`COFFRET ${L.rows.length} RANGÉE${L.rows.length>1?'S':''} × ${L.R} MODULES`,'class="ti"')+Tx(24,H-44,`${L.used} modules occupés · ${res} libres (${pct} % de réserve) · AGCP en GTL`);
+  b+=ri<L.nb?Tx(30,y-8,'Rangée '+(ri+1),'class="sm"'):Tx(30,y-8,'Hors coffret — rangée manquante','style="fill:#c0392b;font-weight:600"')});
+ const pct=Math.round(L.free/L.total*100);
+ b+=Tx(24,H-62,`COFFRET ${L.nb} RANGÉE${L.nb>1?'S':''} × ${L.R} MODULES`,'class="ti"')+Tx(24,H-44,L.over?`${L.used} modules à loger pour ${L.total} : coffret trop petit`:`${L.used} modules occupés · ${L.free} disponibles (${pct} %, minimum ${L.thr*100} %${P.locatif?' en locatif':''}) · AGCP en GTL`);
  return sheet(Math.max(W,520),H,b)}
 
 /* ---------- matériel ---------- */
 function matHTML(){reps();const L=layoutRows(),m=new Map(),add=k=>m.set(k,(m.get(k)||0)+1);
- add(`Coffret ${L.rows.length} rangée(s) de ${L.R} modules`);add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
+ add(`Coffret ${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules`);add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
  if(P.parafoudre)add(`Parafoudre ${tri()?'3P+N':'1P+N'}`);
  P.groupes.forEach(g=>{add(`Interrupteur différentiel ${tri()?'4P':'2P'} ${g.cal} A ${g.sens} mA type ${g.classe}`);g.circuits.forEach(c=>{add(`Disjoncteur ${c.poles} courbe ${c.courbe} ${c.cal} A`);if(c.aux)add(AUXN[c.aux])})});
  const cab=new Map();P.groupes.forEach(g=>g.circuits.forEach(c=>{const k='Câble R2V / conducteurs '+cable(c)+' mm²';cab.set(k,(cab.get(k)||0)+1)}));
@@ -284,14 +292,14 @@ function renderEd(){const al=alerts(),gl=P.groupes.map((g,gi)=>`<div class="card
  ${g.circuits.map((c,ci)=>`<button class="row" data-ec="${gi}:${ci}"><span class="r">${esc(c._r)}</span><span class="d">${esc(c.nom)}${c.aux?` <span class="mut">+ ${esc(c._a)}</span>`:''}</span><span class="p">${esc(c.courbe+c.cal)} · ${esc(c.sec)} mm²</span></button>`).join('')}
  <button class="add" data-ac="${gi}">+ Ajouter un circuit</button></div>`).join('');
  const ph=tri()?(()=>{const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')n[c.ph]++}));return `<div class="mut" style="margin-top:6px">Répartition monophasée : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3}</div>`})():'';
- $('#ed').innerHTML=`<div class="card"><div class="gh"><h2 style="flex:1">${esc(P.nom)}</h2><button class="lnk" id="eP">Modifier</button></div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · rangées de ${P.rangee} modules</div>${ph}</div>
+ $('#ed').innerHTML=`<div class="card"><div class="gh"><h2 style="flex:1">${esc(P.nom)}</h2><button class="lnk" id="eP">Modifier</button></div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · coffret ${P.nbRangees&&P.nbRangees!=='auto'?P.nbRangees+' rangée'+(P.nbRangees>1?'s':''):'automatique'} de ${P.rangee} modules${P.locatif?' · logement locatif':''}</div>${ph}<div style="margin-top:8px">${freeBadge()}</div></div>
  ${gl}<button class="add" id="aG" style="background:var(--card)">+ Ajouter un interrupteur différentiel</button>
  ${al.length?`<div class="al"><b>Points à vérifier (${al.length})</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:6px;opacity:.8">Contrôles indicatifs, ils ne remplacent pas la NF C 15-100.</div></div>`:'<div class="ok">Aucun point bloquant détecté (contrôles indicatifs NF C 15-100).</div>'}`;
  $('#eP').onclick=projSheet;$('#aG').onclick=()=>{snap();P.groupes.push(grp());changed()};
  $('#ed').querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>grpSheet(+b.dataset.eg));
  $('#ed').querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{const[g,c]=b.dataset.ec.split(':').map(Number);circSheet(g,c)});
  $('#ed').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>kindSheet(+b.dataset.ac))}
-function render(){reps();$('#pname').textContent=P.nom;renderBoard();renderEd();setStatus()}
+function render(){reps();$('#fmz').innerHTML=freeBadge();$('#pname').textContent=P.nom;renderBoard();renderEd();setStatus()}
 
 /* ---------- fenêtres ---------- */
 let base=null;
@@ -348,7 +356,9 @@ function projSheet(){openSheet('Informations du tableau',`<div class="f">
  <label class="w">Adresse du chantier<input type="text" data-k="adresse" value="${esc(P.adresse)}" maxlength="90"></label>
  <label>Alimentation<select data-k="alim">${opt(['mono','tri'],P.alim,v=>v==='mono'?'Monophasé 230 V':'Triphasé 400 V')}</select></label>
  <label>Disjoncteur de branchement<select data-k="agcp">${opt(tri()?['10/30 A','30/60 A']:['15/45 A','30/60 A'],P.agcp)}</select></label>
+ <label>Nombre de rangées<select data-k="nbRangees">${opt(['auto','1','2','3','4'],P.nbRangees||'auto',v=>v==='auto'?'Automatique':v+' rangée'+(v>1?'s':''))}</select></label>
  <label>Modules par rangée<select data-k="rangee" data-n="1">${opt([13,18,24],P.rangee)}</select></label>
+ <label class="chk w"><input type="checkbox" data-k="locatif"${P.locatif?' checked':''}> Logement locatif (réserve 20 % au lieu de 30 %)</label>
  <label class="chk"><input type="checkbox" data-k="parafoudre"${P.parafoudre?' checked':''}> Parafoudre</label></div>
  <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>c.poles='1P+N'));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
 
