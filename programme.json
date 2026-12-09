@@ -420,7 +420,13 @@
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_chauffage_s5",
+       "slides": "chauffage",
+       "titre": "Les sources de chauffage électrique – cours (diapositives)"
+      }
+     ],
      "fiches": []
     },
     {
@@ -759,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-09T10:48:11.407Z",
+ "updatedAt": "2026-12-09T14:59:06.284Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
