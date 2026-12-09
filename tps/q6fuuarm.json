@@ -2,7 +2,7 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-09T07:08:16.388Z",
+ "updatedAt": "2026-12-09T07:29:37.218Z",
  "els": [
   {
    "id": "wqfhi903",
@@ -193,9 +193,72 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
- "absents": [],
+ "binomes": [
+  [
+   "y3oh8f93"
+  ],
+  [
+   "0059pcjo"
+  ],
+  [
+   "hzzonox3",
+   "k07b6fxi"
+  ],
+  [
+   "9c14r03q",
+   "bdbw7d8a"
+  ],
+  [
+   "fkbv2aoa"
+  ],
+  [
+   "oddzc9v7"
+  ],
+  [
+   "s3dk4zyb"
+  ],
+  [
+   "wp1yz0j8"
+  ],
+  [
+   "uxin4zqx"
+  ],
+  [
+   "4wksj1km"
+  ],
+  [
+   "02lba9t5"
+  ],
+  [
+   "lyz74ymn"
+  ],
+  [
+   "nqqsciba"
+  ],
+  [
+   "t2ffd34e"
+  ],
+  [
+   "s5bas3jo"
+  ],
+  [
+   "568xt5xk"
+  ],
+  [
+   "qoguj9ly"
+  ],
+  [
+   "fu4p2hsi"
+  ],
+  [
+   "368ocbqw"
+  ]
+ ],
+ "binomesAt": "2026-12-09T07:28:08.680Z",
+ "absents": [
+  "hlkx9j5w",
+  "3peivxaw"
+ ],
  "defis": null,
  "defisAt": null,
  "challenge": null,
