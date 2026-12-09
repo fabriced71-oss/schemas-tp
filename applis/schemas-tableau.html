@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schémas de tableau</title>
+<meta name="claude:search" content="Outil mobile pour concevoir un tableau électrique : on ajoute des interrupteurs différentiels et des circuits, et l'appli dessine la façade du coffret, le schéma unifilaire et le schéma multifilaire avec cartouche. Liste du matériel, contrôles indicatifs NF C 15-100, export SVG, PNG et projet. Logiciel de schéma électrique façon bureau d'études, utilisable sur téléphone et ordinateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier technique, précis, sans fioritures
+   IDEA: une planche de bureau d'études — façade de coffret et folios unifilaire / multifilaire avec cartouche
+   PICTURE: le schéma lui-même, grand, sur une feuille blanche
+   COLOUR and TYPE: feuille blanche, encre noire, bleu électrique en accent ; IBM Plex Sans Condensed
+   LAYOUT: onglets en haut, planche à gauche, éditeur à droite ; empilés sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf1,#14171c);--card:light-dark(#fff,#1e2229);--ink:light-dark(#15191f,#e8ebef);--mut:light-dark(#5b6370,#9aa3b0);--line:light-dark(#d5dae2,#323843);--acc:light-dark(#1546c9,#7ea2ff);--accbg:light-dark(#e6edff,#1f2a48);--warn:light-dark(#a33a00,#ffb07a);--warnbg:light-dark(#fff1e6,#3a2516)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px max(2vw,10px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brand{font:600 18px/1.1 "IBM Plex Sans Condensed",sans-serif;margin-right:auto;display:flex;flex-direction:column}
+.brand small{font:400 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--mut)}
+.hb{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.hb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.hb:disabled{opacity:.4}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(2vw,10px) 0;scroll-snap-type:x mandatory}
+nav.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mut);font-weight:600;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:16px}
+nav.tabs button[aria-selected=true]{background:var(--card);color:var(--acc)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 max(2vw,10px) 24px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="brand">Schémas de tableau <small id="pname">—</small></div>
+  <button class="hb" id="bUndo" disabled title="Annuler">↶ Annuler</button>
+  <button class="hb" id="bProj">Projets</button>
+  <button class="hb pri" id="bExp">Exporter</button>
+</header>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-v="fac" aria-selected="true">Façade du coffret</button>
+  <button role="tab" data-v="uni" aria-selected="false">Unifilaire</button>
+  <button role="tab" data-v="mul" aria-selected="false">Multifilaire</button>
+  <button role="tab" data-v="mat" aria-selected="false">Matériel</button>
+</nav>
+<style>
+.board{background:var(--card);border-radius:0 12px 12px 12px;display:flex;flex-direction:column;min-height:min(70vh,720px)}
+.zbar{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.zbar button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.zbar .st{margin-left:auto;font-size:13px;color:var(--mut)}
+.stage{flex:1;overflow:auto;background:light-dark(#d9dde4,#0e1013);padding:12px;touch-action:pan-x pan-y;height:min(68vh,700px)}
+@media(max-width:980px){.stage{height:56vh}}
+.stage svg{display:block;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.mat{padding:16px;overflow:auto;flex:1}
+.mat h3{font:600 18px "IBM Plex Sans Condensed",sans-serif;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<main>
+<section class="board" aria-label="Planche">
+  <div class="zbar" id="zbar">
+    <button id="zOut" aria-label="Dézoomer">−</button>
+    <button id="zFit">Ajuster</button>
+    <button id="zIn" aria-label="Zoomer">+</button>
+    <span class="st" id="status">Exemple — non enregistré</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="mat" id="mat" hidden></div>
+</section>
+<style>
+.ed{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:12px;padding:14px}
+.card h2{font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif;margin:0 0 4px}
+.mut{color:var(--mut);font-size:14px}
+.gh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.gh b{font:600 17px "IBM Plex Sans Condensed",sans-serif;color:var(--acc)}
+.gh span{flex:1;font-size:14px;color:var(--mut)}
+.lnk{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent}
+.row{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 8px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left}
+.row:hover{background:var(--accbg)}
+.row .r{font:600 14px "IBM Plex Sans Condensed",sans-serif;width:34px;color:var(--mut)}
+.row .d{flex:1}
+.row .p{font-size:13px;color:var(--mut);white-space:nowrap}
+.add{width:100%;min-height:44px;border:1px dashed var(--acc);color:var(--acc);background:transparent;border-radius:10px;margin-top:8px;font-weight:600}
+.al{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px}
+.al ul{margin:6px 0 0;padding-left:18px}
+.ok{background:var(--accbg);color:var(--acc);border-radius:12px;padding:12px 14px;font-size:14px}
+</style>
+<aside class="ed" id="ed"></aside>
+</main>
+<style>
+.back{position:fixed;inset:0;background:rgba(10,14,20,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.back{align-items:center}.sheet{border-radius:16px}}
+.sheet h3{font:600 22px/1.2 "IBM Plex Sans Condensed",sans-serif;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.sheet h3 span{flex:1}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.f label.w{grid-column:1/-1}
+.f input,.f select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.f input[type=checkbox]{min-height:24px;width:24px}
+.chk{flex-direction:row!important;align-items:center;font-size:15px!important;color:var(--ink)!important}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.acts .pri{background:var(--acc);color:#fff;border-color:var(--acc);margin-left:auto}
+.acts .del{color:#c0392b;border-color:#e3a9a2}
+.kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.kinds button{min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:6px 10px;line-height:1.2}
+.kinds small{display:block;color:var(--mut);font-size:12px}
+.pl{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.pl .d{flex:1}
+.msg{margin-top:10px;font-size:14px;color:var(--mut)}
+</style>
+<div id="sheetHost"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const CAL=[2,6,10,16,20,25,32,40,50,63];
+const SEC=['1.5','2.5','4','6','10','16'];
+const MAXCAL={'1.5':16,'2.5':20,'4':25,'6':32,'10':50,'16':63};
+const KINDS={eclairage:['Éclairage',16,'1.5'],prises:['Prises de courant',20,'2.5'],prises16:['Prises 16 A',16,'1.5'],plaque:['Plaque de cuisson',32,'6'],four:['Four',20,'2.5'],lavelinge:['Lave-linge',20,'2.5'],lavevaisselle:['Lave-vaisselle',20,'2.5'],sechelinge:['Sèche-linge',20,'2.5'],congel:['Congélateur',20,'2.5'],cumulus:['Chauffe-eau',20,'2.5','km'],chauffage:['Chauffage',20,'2.5'],volets:['Volets roulants',16,'1.5'],vmc:['VMC',2,'1.5'],clim:['Climatisation',20,'2.5'],pac:['Pompe à chaleur',32,'6'],irve:['Borne de recharge',40,'10'],autre:['Autre circuit',16,'1.5']};
+const AUX={'':'Aucun',km:'Contacteur jour/nuit (KM)',tl:'Télérupteur (TL)',mn:'Minuterie (MN)'};
+const AUXN={km:'Contacteur jour/nuit 20 A',tl:'Télérupteur 16 A',mn:'Minuterie'};
+const COL={L:'#8a4a1f',L1:'#8a4a1f',L2:'#1a1a1a',L3:'#7d848c',N:'#1f63d6'};
+const NEEDA=['plaque','lavelinge','irve'];
+
+const circ=(kind,nom,o={})=>{const k=KINDS[kind];return{id:uid(),kind,nom:nom||k[0],cal:k[1],sec:k[2],courbe:'C',poles:'1P+N',ph:'L1',aux:k[3]||'',pts:0,...o}};
+const grp=(o={})=>({id:uid(),cal:40,sens:30,classe:'AC',circuits:[],...o});
+function blank(){return{id:uid(),nom:'Nouveau tableau',client:'',adresse:'',installateur:'ETS DUPIN',alim:'mono',agcp:'15/45 A',parafoudre:false,rangee:13,groupes:[grp({circuits:[circ('eclairage'),circ('prises')]}),grp({classe:'A',circuits:[circ('plaque'),circ('lavelinge')]})]}}
+function sample(){return{id:uid(),nom:'Maison type T4 (exemple)',client:'M. et Mme Martin',adresse:'12 rue des Pins, Cestas',installateur:'ETS DUPIN',alim:'mono',agcp:'15/45 A',parafoudre:true,rangee:13,groupes:[
+ grp({circuits:[circ('eclairage','Éclairage séjour',{pts:6}),circ('eclairage','Éclairage chambres',{pts:5,aux:'tl'}),circ('prises','Prises séjour',{pts:8}),circ('prises','Prises chambres',{pts:9}),circ('volets'),circ('vmc')]}),
+ grp({classe:'A',circuits:[circ('plaque'),circ('lavelinge'),circ('lavevaisselle'),circ('four'),circ('prises','Prises cuisine',{pts:6})]}),
+ grp({circuits:[circ('cumulus'),circ('chauffage','Chauffage séjour'),circ('chauffage','Chauffage chambres'),circ('prises','Prises salle de bain',{pts:3}),circ('eclairage','Éclairage extérieur',{pts:3,aux:'mn'})]})]}}
+
+/* ---------- état et sauvegarde ---------- */
+const LSK='schemas-tableau-v1';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const clean=p=>JSON.stringify(p,(k,v)=>k[0]==='_'?undefined:v);
+let projects={};try{projects=JSON.parse(lsGet(LSK)||'{}')||{}}catch(e){projects={}}
+let P,isSample=false,view='fac',scale=1,hist=[],DB=null,dbPath='',saveT=0;
+function pickStart(){const cur=lsGet(LSK+'-cur');const list=Object.values(projects).sort((a,b)=>(b.maj||0)-(a.maj||0));
+ if(cur&&projects[cur])return structuredClone(projects[cur]);if(list[0])return structuredClone(list[0]);isSample=true;return sample()}
+P=pickStart();
+function setStatus(){$('#status').textContent=isSample?'Exemple — modifiez-le pour l’enregistrer':DB?'Enregistré dans votre compte':'Enregistré sur cet appareil'}
+function persist(){clearTimeout(saveT);saveT=setTimeout(async()=>{P.maj=Date.now();const j=clean(P);projects[P.id]=JSON.parse(j);lsSet(LSK,JSON.stringify(projects));lsSet(LSK+'-cur',P.id);
+ if(DB){try{await DB.collection(dbPath).doc(P.id).set({nom:P.nom,maj:P.maj,json:j});}catch(e){$('#status').textContent='Enregistré sur cet appareil (compte indisponible)';return}}setStatus()},600)}
+function changed(){isSample=false;persist();render()}
+function snap(){hist.push(clean(P));if(hist.length>60)hist.shift();$('#bUndo').disabled=false}
+$('#bUndo').onclick=()=>{if(!hist.length)return;P=JSON.parse(hist.pop());$('#bUndo').disabled=!hist.length;changed()};
+
+/* ---------- calculs ---------- */
+function reps(){let q=0;const c={km:0,tl:0,mn:0};P.groupes.forEach((g,i)=>{g._r='ID'+(i+1);g.circuits.forEach(ci=>{ci._r='Q'+(++q);ci._a=ci.aux?ci.aux.toUpperCase()+(++c[ci.aux]):''})})}
+const tri=()=>P.alim==='tri';
+const CONDS=()=>tri()?['L1','L2','L3','N']:['L','N'];
+const ccOf=ci=>ci.poles==='3P+N'?['L1','L2','L3','N']:[tri()?ci.ph:'L','N'];
+const cable=ci=>(ci.poles==='3P+N'?'5G':'3G')+ci.sec;
+const modC=ci=>ci.poles==='3P+N'?4:1, modG=()=>tri()?4:2, modPF=()=>tri()?4:2;
+function facItems(){const it=[];if(P.parafoudre)it.push({grp:-1,t:'pf',m:modPF(),rep:'F1',top:'Parafoudre',des:'Parafoudre'});
+ P.groupes.forEach((g,gi)=>{it.push({grp:gi,t:'id',m:modG(),rep:g._r,top:g.cal+' A',sub:g.sens+' mA '+g.classe,des:'Diff. '+g.sens+' mA type '+g.classe});
+  g.circuits.forEach(ci=>{it.push({grp:gi,t:'q',m:modC(ci),rep:ci._r,top:ci.courbe+ci.cal,des:ci.nom});if(ci.aux)it.push({grp:gi,t:ci.aux,m:1,rep:ci._a,top:ci.aux.toUpperCase(),des:ci.nom})})});return it}
+function layoutRows(){const R=+P.rangee,it=facItems(),rows=[[]];let free=R;const gsz={};it.forEach(x=>gsz[x.grp]=(gsz[x.grp]||0)+x.m);let last=null;
+ it.forEach(x=>{if(x.grp!==last&&gsz[x.grp]<=R&&gsz[x.grp]>free&&rows.at(-1).length){rows.push([]);free=R}last=x.grp;if(x.m>free){rows.push([]);free=R}rows.at(-1).push(x);free-=x.m});
+ const used=it.reduce((a,x)=>a+x.m,0);return{rows,used,total:rows.length*R,R}}
+function alerts(){const a=[];reps();
+ if(P.groupes.length<2)a.push('Un logement demande au moins 2 interrupteurs différentiels 30 mA.');
+ P.groupes.forEach(g=>{if(g.circuits.length>8)a.push(`${g._r} : ${g.circuits.length} circuits (8 maximum conseillés par différentiel).`);
+  const mx=Math.max(0,...g.circuits.map(c=>c.cal));if(mx>g.cal)a.push(`${g._r} : calibre ${g.cal} A inférieur au plus gros disjoncteur aval (${mx} A).`);
+  g.circuits.forEach(c=>{if(MAXCAL[c.sec]<c.cal)a.push(`${c._r} ${c.nom} : ${c.cal} A trop élevé pour ${c.sec} mm² (maximum ${MAXCAL[c.sec]} A).`);
+   if(NEEDA.includes(c.kind)&&g.classe==='AC')a.push(`${c._r} ${c.nom} : à placer sous un différentiel type A (ou F).`);
+   if(c.kind==='eclairage'&&c.pts>8)a.push(`${c._r} ${c.nom} : ${c.pts} points lumineux (8 maximum).`);
+   if((c.kind==='prises'||c.kind==='prises16')&&c.pts>(c.sec==='1.5'?8:12))a.push(`${c._r} ${c.nom} : ${c.pts} prises (${c.sec==='1.5'?8:12} maximum en ${c.sec} mm²).`);
+   if(c.poles==='3P+N'&&!tri())a.push(`${c._r} ${c.nom} : circuit triphasé sur une alimentation monophasée.`)})});
+ const L=layoutRows(),res=L.total-L.used;if(res/L.total<0.2)a.push(`Réserve de ${res} module(s) sur ${L.total} (${Math.round(res/L.total*100)} %) : prévoir 20 % minimum, ajoutez une rangée.`);
+ return a}
+
+/* ---------- dessin : primitives ---------- */
+const Ln=(x1,y1,x2,y2,e='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${e}/>`;
+const Tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
+const Vt=(x,y,s,o='')=>`<text transform="translate(${x} ${y}) rotate(-90)" text-anchor="end" ${o}>${esc(s)}</text>`;
+const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+function contact(x,yt,yb,t){let s=Ln(x,yb,x-(yb-yt)*.45,yt+2);const d=4;
+ if(t==='q')s+=Ln(x-d,yt-d,x+d,yt+d)+Ln(x-d,yt+d,x+d,yt-d);else if(t==='i')s+=Ln(x-d-1,yt,x+d+1,yt);else if(t==='k')s+=`<path d="M${x-5} ${yt} A5 5 0 0 0 ${x+5} ${yt}"/>`;return s}
+const earth=(x,y)=>Ln(x,y,x,y+8)+Ln(x-10,y+8,x+10,y+8)+Ln(x-6,y+12,x+6,y+12)+Ln(x-2,y+16,x+2,y+16);
+const ticks=(x,y,n)=>Array.from({length:n},(_,i)=>Ln(x-5,y+i*5+3,x+5,y+i*5-3)).join('');
+const dot=(x,y,c='#111')=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${c}" stroke="none"/>`;
+function cartouche(W,H,folio){const w=Math.min(470,W-40),x=W-w-20,y=H-84,h=64,c=w/3,d=new Date().toLocaleDateString('fr-FR');
+ return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>${Ln(x,y+h/2,x+w,y+h/2)}${Ln(x+c,y,x+c,y+h)}${Ln(x+2*c,y,x+2*c,y+h)}
+ ${[['Projet',P.nom],['Client',P.client],['Folio',folio],['Adresse',P.adresse],['Établi par',P.installateur],['Date',d]].map((v,i)=>{const cx=x+(i%3)*c+6,cy=y+(i<3?0:h/2);return Tx(cx,cy+11,v[0],'class="sm"')+Tx(cx,cy+26,trunc(v[1]||'—',Math.floor(c/6.6)),'class="tb"')}).join('')}</g>`}
+function sheet(W,H,body){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-w="${W}" data-h="${H}">
+<style>text{font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;fill:#111;stroke:none;font-size:11px}.sm{font-size:9px;fill:#666}.tb{font-size:12px;font-weight:600}.rp{font-weight:600;font-size:11px}.ti{font-size:15px;font-weight:600}</style>
+<rect width="${W}" height="${H}" fill="#fff"/><rect x="8" y="8" width="${W-16}" height="${H-16}" fill="none" stroke="#111" stroke-width="1.2"/>
+<g stroke="#111" stroke-width="1.5" fill="none" stroke-linecap="round">${body}</g></svg>`}
+
+/* ---------- unifilaire ---------- */
+function drawUni(){reps();const cw=54,ax=56,pfx=118;let x=P.parafoudre?160:104,b='';const gs=P.groupes.map(g=>{const n=Math.max(g.circuits.length,1),w=n*cw,o={x0:x,w,gx:x+w/2};x+=w+30;return o});
+ const W=Math.max(x+20,700),H=800,BY=170,GB=296;
+ b+=Tx(ax-30,32,'Arrivée réseau','class="tb"')+Ln(ax,40,ax,74)+ticks(ax,52,tri()?4:2)+contact(ax,74,104,'q')+`<ellipse cx="${ax}" cy="${116}" rx="10" ry="4"/>`+Ln(ax,104,ax,BY)
+  +Tx(ax+16,84,'Q0  AGCP','class="rp"')+Tx(ax+16,97,P.agcp+' 500 mA')+Tx(ax+16,110,tri()?'4P':'2P','class="sm"');
+ const endX=Math.max(ax,...gs.map(o=>o.gx),P.parafoudre?pfx:0);b+=Ln(ax,BY,endX,BY,'stroke-width="2.4"');
+ if(P.parafoudre)b+=dot(pfx,BY)+Ln(pfx,BY,pfx,204)+`<rect x="${pfx-8}" y="204" width="16" height="30"/>`+Ln(pfx-12,230,pfx+12,208)+Ln(pfx,234,pfx,256)+earth(pfx,256)+Tx(pfx+12,198,'F1','class="rp"');
+ P.groupes.forEach((g,i)=>{const o=gs[i],gx=o.gx;b+=dot(gx,BY)+Ln(gx,BY,gx,208)+contact(gx,208,238,'i')+`<ellipse cx="${gx}" cy="251" rx="10" ry="4"/>`+Ln(gx,238,gx,GB)+`<path d="M${gx-10} 251 h-7 v-23 h9" stroke-dasharray="3 3"/>`
+  +Tx(gx+14,214,g._r,'class="rp"')+Tx(gx+14,227,g.cal+' A · '+g.sens+' mA')+Tx(gx+14,240,'type '+g.classe,'class="sm"');
+  const cx=k=>o.x0+cw/2+k*cw;if(g.circuits.length)b+=Ln(cx(0),GB,cx(g.circuits.length-1),GB,'stroke-width="2"')+dot(gx,GB);
+  g.circuits.forEach((c,k)=>{const X=cx(k);b+=Ln(X,GB,X,318)+contact(X,318,348,'q')+Tx(X+8,326,c._r,'class="rp"')+Tx(X+8,339,c.courbe+c.cal+' A');let y=348;
+   if(c.aux){b+=Ln(X,348,X,382)+contact(X,382,410,c.aux==='km'?'k':'i')+`<rect x="${X+10}" y="387" width="16" height="16"/>`+Tx(X+12,399,c.aux==='km'?'':c.aux.toUpperCase(),'class="sm"')+`<path d="M${X-6} 396 h16" stroke-dasharray="2 2"/>`+Tx(X+8,421,c._a,'class="rp"');y=410}
+   b+=Ln(X,y,X,470)+ticks(X,446,c.poles==='3P+N'?4:2)+Vt(X+4,478,cable(c)+' mm²','class="sm"')+Vt(X+4,546,trunc(c.nom,24),'class="tb"')})});
+ b+=Tx(24,H-60,'SCHÉMA UNIFILAIRE','class="ti"')+Tx(24,H-42,(tri()?'Triphasé 400 V 3P+N':'Monophasé 230 V')+' · régime TT')+cartouche(W,H,'Unifilaire 1/1');return sheet(W,H,b)}
+
+/* ---------- multifilaire ---------- */
+function drawMul(){reps();const C=CONDS(),ps=10,BY0=150,GB0=300,TY=560,PEY=530;const yB=c=>BY0+C.indexOf(c)*ps,yG=c=>GB0+C.indexOf(c)*ps;
+ const seg=(x,y1,y2,c)=>Ln(x,y1,x,y2,`stroke="${COL[c]}" stroke-width="1.8"`);let b='',x=40;
+ C.forEach((c,k)=>{const X=x+k*ps;b+=seg(X,40,84,c)+contact(X,84,104,c==='N'?'i':'q')+seg(X,104,yB(c),c)});
+ b+=`<rect x="${x-14}" y="110" width="${C.length*ps+8}" height="6" stroke-width="1.2"/>`+`<path d="M${x-10} 96 H${x+(C.length-1)*ps-2}" stroke-dasharray="3 3" stroke-width="1"/>`+Tx(x+C.length*ps+6,92,'Q0  AGCP','class="rp"')+Tx(x+C.length*ps+6,105,P.agcp+' 500 mA')+Tx(x-6,34,'Arrivée réseau','class="tb"');
+ C.forEach((c,k)=>b+=Tx(14,yB(c)+4,c,`style="fill:${COL[c]};font-weight:600"`));
+ x+=C.length*ps+90;
+ if(P.parafoudre){C.forEach((c,k)=>{const X=x+k*ps;b+=dot(X,yB(c),COL[c])+seg(X,yB(c),214,c)});b+=`<rect x="${x-6}" y="214" width="${C.length*ps+2}" height="26"/>`+Ln(x-2,236,x+C.length*ps-8,218)+Ln(x+(C.length-1)*ps/2,240,x+(C.length-1)*ps/2,PEY,'stroke="#2f9e44" stroke-width="1.8"')+Tx(x+C.length*ps+2,226,'F1','class="rp"');x+=C.length*ps+40}
+ const G=P.groupes.map(g=>{const cols=g.circuits.map(c=>ccOf(c).length*ps+40);const w=Math.max(cols.reduce((a,v)=>a+v,0),C.length*ps+50);const o={x0:x,w,cols};x+=w+26;return o});
+ const W=Math.max(x+20,760),H=880;
+ C.forEach(c=>b+=Ln(40+C.indexOf(c)*ps,yB(c),W-24,yB(c),`stroke="${COL[c]}" stroke-width="2.2"`));
+ P.groupes.forEach((g,i)=>{const o=G[i],gx=o.x0+4;
+  C.forEach((c,k)=>{const X=gx+k*ps;b+=dot(X,yB(c),COL[c])+seg(X,yB(c),232,c)+contact(X,232,252,'i')+seg(X,252,yG(c),c)});
+  b+=`<path d="M${gx-6} 244 H${gx+(C.length-1)*ps-2}" stroke-dasharray="3 3" stroke-width="1"/><rect x="${gx-8}" y="262" width="${C.length*ps+6}" height="6" stroke-width="1.2"/>`
+   +Tx(gx+C.length*ps+4,238,g._r,'class="rp"')+Tx(gx+C.length*ps+4,251,g.cal+' A '+g.sens+' mA')+Tx(gx+C.length*ps+4,264,'type '+g.classe,'class="sm"');
+  const ge=o.x0+o.w-20;C.forEach(c=>b+=Ln(gx+C.indexOf(c)*ps,yG(c),ge,yG(c),`stroke="${COL[c]}" stroke-width="1.8"`));
+  let cx=o.x0+14;g.circuits.forEach((ci,k)=>{const cc=ccOf(ci).sort((a,b2)=>C.indexOf(a)-C.indexOf(b2));
+   cc.forEach((c,j)=>{const X=cx+j*ps;b+=dot(X,yG(c),COL[c])+seg(X,yG(c),372,c)+contact(X,372,392,c==='N'?'i':'q');
+    if(ci.aux){b+=seg(X,392,432,c)+contact(X,432,452,ci.aux==='km'?'k':'i')+seg(X,452,TY,c)}else b+=seg(X,392,TY,c);b+=`<circle cx="${X}" cy="${TY+3}" r="3" fill="#fff"/>`});
+   const lx=cx+(cc.length-1)*ps;b+=`<path d="M${cx-6} 384 H${lx-2}" stroke-dasharray="3 3" stroke-width="1"/>`+Tx(lx+6,370,ci._r,'class="rp"')+Tx(lx+6,383,ci.courbe+ci.cal,'class="sm"');
+   if(ci.aux)b+=`<path d="M${cx-6} 444 H${lx+6}" stroke-dasharray="3 3" stroke-width="1"/><rect x="${lx+6}" y="436" width="18" height="16"/>`+Tx(lx+8,448,ci.aux.toUpperCase(),'class="sm"')+Tx(lx+6,466,ci._a,'class="rp"');
+   const pe=cx+cc.length*ps;b+=Ln(pe,PEY,pe,TY,'stroke="#2f9e44" stroke-width="1.8"')+Ln(pe,PEY,pe,TY,'stroke="#f2c500" stroke-width="1.8" stroke-dasharray="4 4"')+dot(pe,PEY,'#2f9e44')+`<circle cx="${pe}" cy="${TY+3}" r="3" fill="#fff"/>`;
+   const mid=cx+(cc.length*ps)/2;b+=Vt(mid+4,TY+16,cable(ci)+' mm²','class="sm"')+Vt(mid+4,TY+82,trunc(ci.nom,22),'class="tb"');cx+=o.cols[k]})});
+ b+=Ln(40,PEY,W-24,PEY,'stroke="#2f9e44" stroke-width="2.6"')+Ln(40,PEY,W-24,PEY,'stroke="#f2c500" stroke-width="2.6" stroke-dasharray="6 6"')+Tx(44,PEY-6,'PE — barrette de terre','class="sm"')+Ln(40,PEY,40,PEY+20,'stroke="#2f9e44" stroke-width="1.8"')+earth(40,PEY+20);
+ b+=Tx(24,H-60,'SCHÉMA MULTIFILAIRE','class="ti"')+Tx(24,H-42,(tri()?'Triphasé 400 V 3P+N':'Monophasé 230 V')+' · L marron, N bleu, PE vert/jaune')+cartouche(W,H,'Multifilaire 1/1');return sheet(W,H,b)}
+
+/* ---------- façade ---------- */
+function drawFac(){reps();const L=layoutRows(),mw=36,mh=92,rh=210,px=46,W=L.R*mw+px*2,top=70,H=top+L.rows.length*rh+150;
+ const band={id:'#1546c9',q:'#d8dce3',km:'#e0a100',tl:'#e0a100',mn:'#e0a100',pf:'#c0392b'};let b=`<rect x="24" y="${top-30}" width="${W-48}" height="${L.rows.length*rh+30}" rx="10" fill="#eef0f3" stroke-width="1.4"/>`;
+ L.rows.forEach((row,ri)=>{const y=top+ri*rh;b+=`<rect x="${px-6}" y="${y+mh/2-8}" width="${L.R*mw+12}" height="16" fill="#b9bfc8" stroke="none"/>`;let x=px,used=0;
+  row.forEach(it=>{const w=it.m*mw;b+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="${mh}" rx="3" fill="#fbfbf9"/><rect x="${x+1}" y="${y}" width="${w-2}" height="7" fill="${band[it.t]}" stroke="none"/>`
+   +Tx(x+w/2,y+20,it.rep,'text-anchor="middle" class="rp"')+Tx(x+w/2,y+32,it.top,'text-anchor="middle" class="sm"')
+   +`<rect x="${x+w/2-6}" y="${y+42}" width="12" height="24" rx="2" fill="#2b2f36" stroke="none"/><rect x="${x+w/2-5}" y="${y+43}" width="10" height="10" rx="1.5" fill="${it.t==='id'?'#1546c9':'#e8e8e8'}" stroke="none"/>`
+   +(it.sub?Tx(x+w/2,y+82,it.sub,'text-anchor="middle" class="sm"'):'')+`<rect x="${x+1}" y="${y+mh+6}" width="${w-2}" height="92" fill="#fff" stroke-width=".8"/>`+Vt(x+w/2+4,y+mh+12,trunc(it.des,16),'style="font-size:10px"');x+=w;used+=it.m});
+  for(let k=used;k<L.R;k++){const X=px+k*mw;b+=`<rect x="${X+1}" y="${y+6}" width="${mw-2}" height="${mh-12}" rx="2" fill="#dfe2e7" stroke="#aab0b9" stroke-width=".8"/>`}
+  b+=Tx(30,y-8,'Rangée '+(ri+1),'class="sm"')});
+ const res=L.total-L.used,pct=Math.round(res/L.total*100);
+ b+=Tx(24,H-62,`COFFRET ${L.rows.length} RANGÉE${L.rows.length>1?'S':''} × ${L.R} MODULES`,'class="ti"')+Tx(24,H-44,`${L.used} modules occupés · ${res} libres (${pct} % de réserve) · AGCP en GTL`);
+ return sheet(Math.max(W,520),H,b)}
+
+/* ---------- matériel ---------- */
+function matHTML(){reps();const L=layoutRows(),m=new Map(),add=k=>m.set(k,(m.get(k)||0)+1);
+ add(`Coffret ${L.rows.length} rangée(s) de ${L.R} modules`);add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
+ if(P.parafoudre)add(`Parafoudre ${tri()?'3P+N':'1P+N'}`);
+ P.groupes.forEach(g=>{add(`Interrupteur différentiel ${tri()?'4P':'2P'} ${g.cal} A ${g.sens} mA type ${g.classe}`);g.circuits.forEach(c=>{add(`Disjoncteur ${c.poles} courbe ${c.courbe} ${c.cal} A`);if(c.aux)add(AUXN[c.aux])})});
+ const cab=new Map();P.groupes.forEach(g=>g.circuits.forEach(c=>{const k='Câble R2V / conducteurs '+cable(c)+' mm²';cab.set(k,(cab.get(k)||0)+1)}));
+ const rows=[...m].map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('')+[...cab].map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v} circuit${v>1?'s':''}</td></tr>`).join('');
+ const circ=P.groupes.flatMap(g=>g.circuits.map(c=>`<tr><td>${esc(c._r)}</td><td>${esc(c.nom)}</td><td>${esc(c.poles+' '+c.courbe+c.cal+' A')}</td><td>${esc(cable(c))} mm²</td><td>${esc(g._r+' type '+g.classe)}</td><td>${c.aux?esc(c._a):''}</td></tr>`)).join('');
+ return `<h3>Liste du matériel</h3><table><thead><tr><th>Désignation</th><th style="text-align:right">Qté</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="acts"><button id="cpMat">Copier la liste</button></div>
+ <h3 style="margin-top:22px">Tableau des circuits</h3><table class="stack"><thead><tr><th>Repère</th><th>Désignation</th><th>Protection</th><th>Câble</th><th>Différentiel</th><th>Auxiliaire</th></tr></thead><tbody>${circ}</tbody></table>`}
+
+/* ---------- affichage ---------- */
+function curSVG(){return view==='uni'?drawUni():view==='mul'?drawMul():drawFac()}
+function applyScale(){const s=$('#stage svg');if(!s)return;s.setAttribute('width',Math.round(s.dataset.w*scale));s.setAttribute('height',Math.round(s.dataset.h*scale))}
+function fit(){const s=$('#stage svg');if(!s)return;scale=Math.max(.25,Math.min(2,($('#stage').clientWidth-24)/s.dataset.w));applyScale()}
+let lastView='';
+function renderBoard(){const m=view==='mat';$('#stage').hidden=m;$('#mat').hidden=!m;$('#zbar').querySelectorAll('button').forEach(b=>b.hidden=m);
+ if(m){$('#mat').innerHTML=matHTML();$('#cpMat').onclick=()=>{const t=[...$('#mat').querySelectorAll('table')[0].rows].slice(1).map(r=>r.cells[1].textContent+' × '+r.cells[0].textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cpMat').textContent='Copié ✓',()=>$('#cpMat').textContent='Copie refusée')};return}
+ $('#stage').innerHTML=curSVG();if(lastView!==view){lastView=view;fit()}else applyScale()}
+function renderEd(){const al=alerts(),gl=P.groupes.map((g,gi)=>`<div class="card"><div class="gh"><b>${esc(g._r)}</b><span>${g.cal} A · ${g.sens} mA · type ${esc(g.classe)} · ${g.circuits.length} circuit${g.circuits.length>1?'s':''}</span><button class="lnk" data-eg="${gi}">Régler</button></div>
+ ${g.circuits.map((c,ci)=>`<button class="row" data-ec="${gi}:${ci}"><span class="r">${esc(c._r)}</span><span class="d">${esc(c.nom)}${c.aux?` <span class="mut">+ ${esc(c._a)}</span>`:''}</span><span class="p">${esc(c.courbe+c.cal)} · ${esc(c.sec)} mm²</span></button>`).join('')}
+ <button class="add" data-ac="${gi}">+ Ajouter un circuit</button></div>`).join('');
+ const ph=tri()?(()=>{const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')n[c.ph]++}));return `<div class="mut" style="margin-top:6px">Répartition monophasée : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3}</div>`})():'';
+ $('#ed').innerHTML=`<div class="card"><div class="gh"><h2 style="flex:1">${esc(P.nom)}</h2><button class="lnk" id="eP">Modifier</button></div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · rangées de ${P.rangee} modules</div>${ph}</div>
+ ${gl}<button class="add" id="aG" style="background:var(--card)">+ Ajouter un interrupteur différentiel</button>
+ ${al.length?`<div class="al"><b>Points à vérifier (${al.length})</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:6px;opacity:.8">Contrôles indicatifs, ils ne remplacent pas la NF C 15-100.</div></div>`:'<div class="ok">Aucun point bloquant détecté (contrôles indicatifs NF C 15-100).</div>'}`;
+ $('#eP').onclick=projSheet;$('#aG').onclick=()=>{snap();P.groupes.push(grp());changed()};
+ $('#ed').querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>grpSheet(+b.dataset.eg));
+ $('#ed').querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{const[g,c]=b.dataset.ec.split(':').map(Number);circSheet(g,c)});
+ $('#ed').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>kindSheet(+b.dataset.ac))}
+function render(){reps();$('#pname').textContent=P.nom;renderBoard();renderEd();setStatus()}
+
+/* ---------- fenêtres ---------- */
+let base=null;
+function openSheet(title,html,mount){base=clean(P);$('#sheetHost').innerHTML=`<div class="back" id="bk"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3><span>${esc(title)}</span><button class="lnk" id="xS" aria-label="Fermer">✕</button></h3>${html}</div></div>`;
+ $('#bk').onclick=e=>{if(e.target.id==='bk')closeSheet()};$('#xS').onclick=closeSheet;mount&&mount($('#bk .sheet'))}
+function closeSheet(){if(base&&base!==clean(P)){hist.push(base);if(hist.length>60)hist.shift();$('#bUndo').disabled=false}base=null;$('#sheetHost').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bk'))closeSheet()});
+const opt=(arr,v,lab=x=>x)=>arr.map(a=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(lab(a))}</option>`).join('');
+function bind(root,obj,after){root.querySelectorAll('[data-k]').forEach(el=>{const ev=el.type==='text'?'input':'change';el.addEventListener(ev,()=>{const k=el.dataset.k;let v=el.type==='checkbox'?el.checked:el.value;if(el.dataset.n)v=+v;obj[k]=v;after&&after(k,el);changed()})})}
+
+function kindSheet(gi){openSheet('Nouveau circuit dans '+P.groupes[gi]._r,`<div class="kinds">${Object.entries(KINDS).map(([k,v])=>`<button data-k2="${k}">${esc(v[0])}<small>${v[1]} A · ${v[2]} mm²${v[3]?' · contacteur':''}</small></button>`).join('')}</div>`,
+ s=>s.querySelectorAll('[data-k2]').forEach(b=>b.onclick=()=>{const c=circ(b.dataset.k2);if(tri()){const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(x=>n[x.ph]=(n[x.ph]||0)+1));c.ph=Object.keys(n).sort((a,b2)=>n[a]-n[b2])[0]}
+  P.groupes[gi].circuits.push(c);changed();const ci=P.groupes[gi].circuits.length-1;const b0=base;closeSheet();circSheet(gi,ci);base=b0}))}
+
+function circSheet(gi,ci){const c=P.groupes[gi].circuits[ci];reps();
+ openSheet(c._r+' — circuit',`<div class="f">
+ <label class="w">Désignation<input type="text" data-k="nom" value="${esc(c.nom)}" maxlength="40"></label>
+ <label>Usage<select data-k="kind">${opt(Object.keys(KINDS),c.kind,k=>KINDS[k][0])}</select></label>
+ <label>Auxiliaire<select data-k="aux">${opt(Object.keys(AUX),c.aux,k=>AUX[k])}</select></label>
+ <label>Calibre<select data-k="cal" data-n="1">${opt(CAL,c.cal,v=>v+' A')}</select></label>
+ <label>Courbe<select data-k="courbe">${opt(['B','C','D'],c.courbe)}</select></label>
+ <label>Section<select data-k="sec">${opt(SEC,c.sec,v=>v+' mm²')}</select></label>
+ <label>Pôles<select data-k="poles">${opt(tri()?['1P+N','3P+N']:['1P+N'],c.poles)}</select></label>
+ ${tri()&&c.poles!=='3P+N'?`<label>Phase<select data-k="ph">${opt(['L1','L2','L3'],c.ph)}</select></label>`:''}
+ <label>Nombre de points<input type="number" inputmode="numeric" min="0" max="40" data-k="pts" data-n="1" value="${c.pts||0}"></label>
+ <label class="w">Différentiel<select id="mvG">${opt(P.groupes.map((g,i)=>i),gi,i=>P.groupes[i]._r+' — '+P.groupes[i].cal+' A type '+P.groupes[i].classe)}</select></label></div>
+ <div class="acts"><button id="cU">↑ Monter</button><button id="cD">↓ Descendre</button><button id="cDup">Dupliquer</button><button class="del" id="cX">Supprimer</button><button class="pri" id="cOk">Terminé</button></div>`,s=>{
+  bind(s,c,(k)=>{if(k==='kind'){const K=KINDS[c.kind];c.cal=K[1];c.sec=K[2];c.aux=K[3]||'';if(Object.values(KINDS).some(v=>v[0]===c.nom))c.nom=K[0];setTimeout(()=>{const b0=base;circSheet(gi,ci);base=b0})}if(k==='poles'){setTimeout(()=>{const b0=base;circSheet(gi,ci);base=b0})}});
+  const arr=P.groupes[gi].circuits,re=(g,i)=>{changed();const b0=base;circSheet(g,i);base=b0};
+  s.querySelector('#cU').onclick=()=>{if(ci>0){[arr[ci-1],arr[ci]]=[arr[ci],arr[ci-1]];re(gi,ci-1)}};
+  s.querySelector('#cD').onclick=()=>{if(ci<arr.length-1){[arr[ci+1],arr[ci]]=[arr[ci],arr[ci+1]];re(gi,ci+1)}};
+  s.querySelector('#cDup').onclick=()=>{arr.splice(ci+1,0,{...structuredClone(c),id:uid(),nom:c.nom+' 2'});re(gi,ci+1)};
+  s.querySelector('#cX').onclick=()=>{arr.splice(ci,1);changed();closeSheet()};
+  s.querySelector('#mvG').onchange=e=>{const t=+e.target.value;arr.splice(ci,1);P.groupes[t].circuits.push(c);re(t,P.groupes[t].circuits.length-1)};
+  s.querySelector('#cOk').onclick=closeSheet})}
+
+function grpSheet(gi){const g=P.groupes[gi];reps();
+ openSheet(g._r+' — interrupteur différentiel',`<div class="f">
+ <label>Calibre<select data-k="cal" data-n="1">${opt([25,40,63,80],g.cal,v=>v+' A')}</select></label>
+ <label>Sensibilité<select data-k="sens" data-n="1">${opt([30,300],g.sens,v=>v+' mA')}</select></label>
+ <label class="w">Type<select data-k="classe">${opt(['AC','A','F','Hpi'],g.classe,v=>'Type '+v)}</select></label></div>
+ <p class="msg">Type A conseillé pour plaque de cuisson, lave-linge et borne de recharge.</p>
+ <div class="acts"><button id="gU">↑ Monter</button><button id="gD">↓ Descendre</button><button class="del" id="gX">Supprimer</button><button class="pri" id="gOk">Terminé</button></div><div id="gC"></div>`,s=>{
+  bind(s,g);const re=i=>{changed();const b0=base;grpSheet(i);base=b0};
+  s.querySelector('#gU').onclick=()=>{if(gi>0){[P.groupes[gi-1],P.groupes[gi]]=[P.groupes[gi],P.groupes[gi-1]];re(gi-1)}};
+  s.querySelector('#gD').onclick=()=>{if(gi<P.groupes.length-1){[P.groupes[gi+1],P.groupes[gi]]=[P.groupes[gi],P.groupes[gi+1]];re(gi+1)}};
+  s.querySelector('#gX').onclick=()=>{s.querySelector('#gC').innerHTML=`<p class="msg">Supprimer ${esc(g._r)} et ses ${g.circuits.length} circuit(s) ?</p><div class="acts"><button class="del" id="gXX">Oui, supprimer</button></div>`;s.querySelector('#gXX').onclick=()=>{P.groupes.splice(gi,1);changed();closeSheet()}};
+  s.querySelector('#gOk').onclick=closeSheet})}
+
+function projSheet(){openSheet('Informations du tableau',`<div class="f">
+ <label class="w">Nom du projet<input type="text" data-k="nom" value="${esc(P.nom)}" maxlength="60"></label>
+ <label>Client<input type="text" data-k="client" value="${esc(P.client)}" maxlength="60"></label>
+ <label>Établi par<input type="text" data-k="installateur" value="${esc(P.installateur)}" maxlength="60"></label>
+ <label class="w">Adresse du chantier<input type="text" data-k="adresse" value="${esc(P.adresse)}" maxlength="90"></label>
+ <label>Alimentation<select data-k="alim">${opt(['mono','tri'],P.alim,v=>v==='mono'?'Monophasé 230 V':'Triphasé 400 V')}</select></label>
+ <label>Disjoncteur de branchement<select data-k="agcp">${opt(tri()?['10/30 A','30/60 A']:['15/45 A','30/60 A'],P.agcp)}</select></label>
+ <label>Modules par rangée<select data-k="rangee" data-n="1">${opt([13,18,24],P.rangee)}</select></label>
+ <label class="chk"><input type="checkbox" data-k="parafoudre"${P.parafoudre?' checked':''}> Parafoudre</label></div>
+ <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>c.poles='1P+N'));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
+
+function openProject(p){P=p;isSample=false;hist=[];$('#bUndo').disabled=true;lastView='';persist();closeSheet();render()}
+function projListSheet(){const list=Object.values(projects).sort((a,b)=>(b.maj||0)-(a.maj||0));
+ openSheet('Mes projets',`<div class="acts" style="margin-top:0"><button class="pri" style="margin-left:0" id="nP">+ Nouveau tableau</button><button id="dP">Dupliquer le projet ouvert</button><button id="iP">Importer un fichier projet</button></div>
+ <div style="margin-top:10px">${list.length?list.map(p=>`<div class="pl"><div class="d"><b>${esc(p.nom)}</b><div class="mut">${esc(p.client||'')}${p.maj?' · modifié le '+new Date(p.maj).toLocaleDateString('fr-FR'):''}</div></div><button class="lnk" data-op="${esc(p.id)}">Ouvrir</button><button class="lnk" data-dp="${esc(p.id)}" aria-label="Supprimer">🗑</button></div>`).join(''):'<p class="msg">Aucun projet enregistré pour l’instant. L’exemple affiché sera enregistré dès votre première modification.</p>'}</div><div id="pmsg" class="msg"></div>`,s=>{
+  s.querySelector('#nP').onclick=()=>openProject(blank());
+  s.querySelector('#dP').onclick=()=>{const c=JSON.parse(clean(P));c.id=uid();c.nom=P.nom+' (copie)';openProject(c)};
+  s.querySelector('#iP').onclick=()=>$('#fileIn').click();
+  s.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>openProject(structuredClone(projects[b.dataset.op])));
+  s.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{const id=b.dataset.dp;if(b.dataset.c){delete projects[id];lsSet(LSK,JSON.stringify(projects));if(DB)DB.collection(dbPath).doc(id).delete().catch(()=>{});if(P.id===id){isSample=true;P=sample()}closeSheet();render();projListSheet()}else{b.dataset.c=1;b.textContent='Confirmer';}})})}
+$('#bProj').onclick=projListSheet;
+$('#fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const p=JSON.parse(await f.text());if(!Array.isArray(p.groupes))throw 0;p.id=uid();openProject(p)}catch(err){const m=$('#pmsg');if(m)m.textContent='Ce fichier n’est pas un projet valide.'}};
+
+/* ---------- export ---------- */
+let DL=null;
+const fname=ext=>(P.nom||'tableau').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'-'+({fac:'facade',uni:'unifilaire',mul:'multifilaire',mat:'facade'}[view])+'.'+ext;
+async function save(name,blob,msg){if(!DL){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Fichier enregistré : '+name}catch(e){msg.textContent='Le téléchargement n’est pas disponible ici.'}return}
+ try{await DL.save({filename:name,data:blob});msg.textContent='Fichier proposé : '+name}catch(e){msg.textContent='Téléchargement annulé ou refusé.'}}
+function svgFor(){return view==='mat'?drawFac():curSVG()}
+function png(){return new Promise((res,rej)=>{const svg=svgFor(),m=svg.match(/data-w="(\d+)" data-h="(\d+)"/),w=+m[1],h=+m[2],k=2,img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ img.onload=()=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(),'image/png')};img.onerror=rej;img.src=url})}
+$('#bExp').onclick=()=>{const lab={fac:'la façade',uni:'l’unifilaire',mul:'le multifilaire',mat:'la façade'}[view];
+ openSheet('Exporter',`<p class="msg" style="margin-top:0">Folio affiché : ${esc(lab)}. Changez d’onglet pour exporter un autre folio.</p>
+ <div class="acts" style="flex-direction:column;align-items:stretch"><button id="xPng">Image PNG de ${esc(lab)}</button><button id="xSvg">Dessin SVG de ${esc(lab)} (à imprimer ou retoucher)</button><button id="xJson">Fichier projet (.json) pour le rouvrir ailleurs</button><button id="xCopy">Copier le projet dans le presse-papiers</button></div><div class="msg" id="xMsg"></div>`,s=>{
+  const msg=s.querySelector('#xMsg');
+  s.querySelector('#xPng').onclick=async()=>{msg.textContent='Préparation de l’image…';try{save(fname('png'),await png(),msg)}catch(e){msg.textContent='Impossible de créer l’image.'}};
+  s.querySelector('#xSvg').onclick=()=>save(fname('svg'),new Blob([svgFor()],{type:'image/svg+xml'}),msg);
+  s.querySelector('#xJson').onclick=()=>save(fname('json').replace(/-(facade|unifilaire|multifilaire)\.json$/,'.json'),new Blob([clean(P)],{type:'application/json'}),msg);
+  s.querySelector('#xCopy').onclick=()=>navigator.clipboard.writeText(clean(P)).then(()=>msg.textContent='Projet copié.',()=>msg.textContent='Copie refusée par le navigateur.')})};
+
+/* ---------- onglets, zoom, pincement ---------- */
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderBoard()};
+$('#zIn').onclick=()=>{scale=Math.min(4,scale*1.25);applyScale()};$('#zOut').onclick=()=>{scale=Math.max(.2,scale/1.25);applyScale()};$('#zFit').onclick=fit;
+let pd=0,ps0=1;const st=$('#stage');
+st.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);ps0=scale}},{passive:true});
+st.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.2,Math.min(4,ps0*d/pd));applyScale()}},{passive:false});
+st.addEventListener('touchend',()=>{pd=0});
+const ro=new ResizeObserver(()=>{});ro.observe(st);
+
+render();
+
+/* ---------- compte et téléchargement (si disponibles) ---------- */
+(async()=>{try{DL=await window.claude?.use('downloads')}catch(e){}})();
+(async()=>{try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;dbPath='data/users/'+id;
+ const snapq=await db.collection(dbPath).get();const remote={};snapq.docs.forEach(d=>{try{const v=d.data();const p=JSON.parse(v.json);p.maj=v.maj;remote[p.id]=p}catch(e){}});
+ DB=db;for(const p of Object.values(projects)){if(!remote[p.id]||(remote[p.id].maj||0)<(p.maj||0)){try{await db.collection(dbPath).doc(p.id).set({nom:p.nom,maj:p.maj||Date.now(),json:JSON.stringify(p)})}catch(e){}}}
+ for(const p of Object.values(remote)){if(!projects[p.id]||(projects[p.id].maj||0)<(p.maj||0))projects[p.id]=p}lsSet(LSK,JSON.stringify(projects));
+ if(isSample&&!hist.length){const l=Object.values(projects).sort((a,b)=>(b.maj||0)-(a.maj||0));if(l[0]){P=structuredClone(l[0]);isSample=false;lastView=''}}render()}catch(e){}})();
+}
+</script>
+</body>
+</html>
