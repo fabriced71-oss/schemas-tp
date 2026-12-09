@@ -2,7 +2,7 @@
  "id": "q6fuuarm",
  "titre": "TP Chauffage avec thermostat ",
  "semaine": 5,
- "updatedAt": "2026-12-08T15:26:13.094Z",
+ "updatedAt": "2026-12-09T07:05:31.959Z",
  "els": [
   {
    "id": "wqfhi903",
@@ -129,7 +129,7 @@
    "id": "xlotvza9",
    "k": "comp",
    "type": "conn2",
-   "cx": 250,
+   "cx": 270,
    "cy": 260.7272727272727,
    "w": 51,
    "rot": 0,
