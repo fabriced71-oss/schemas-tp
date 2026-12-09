@@ -759,7 +759,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-08T18:57:51.909Z",
+ "updatedAt": "2026-12-09T10:48:11.407Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -828,6 +828,14 @@
    "desc": "25 questions (gestionnaire d’énergie, types de chauffage, régulation, fil pilote 4 / 6 ordres, dimensionnement). Identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur.",
    "url": "https://qcm-chauffage-antifraude.netlify.app/",
    "vis": true
+  },
+  {
+   "id": "app_schemas_tableau",
+   "titre": "Schémas de tableau – unifilaire et multifilaire",
+   "type": "Schéma",
+   "desc": "Composer un tableau électrique (différentiels, disjoncteurs, contacteurs) : façade du coffret, schéma unifilaire, schéma multifilaire et liste du matériel. Fonctionne sur téléphone, tablette et ordinateur.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/schemas-tableau.html",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -835,6 +843,7 @@
   "app_hub",
   "app_qcm_elec",
   "app_qcmaf",
-  "app_qcmchauf"
+  "app_qcmchauf",
+  "app_schemas_tableau"
  ]
 }
