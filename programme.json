@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-09T14:59:06.284Z",
+ "updatedAt": "2026-12-10T12:50:55.104Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -842,6 +842,14 @@
    "desc": "Composer un tableau électrique (différentiels, disjoncteurs, contacteurs) : façade du coffret, schéma unifilaire, schéma multifilaire et liste du matériel. Fonctionne sur téléphone, tablette et ordinateur.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/schemas-tableau.html",
    "vis": true
+  },
+  {
+   "id": "app_revf10",
+   "titre": "Révision F10 – Climatisation et PAC air/air",
+   "type": "QCM",
+   "desc": "Révision des 3 jours de formation F10 : 10 thèmes, examen blanc de 20 questions, revoir ses erreurs. Sans identification, la progression reste sur le téléphone.",
+   "url": "https://eidf-revision-f10.netlify.app/",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -850,6 +858,7 @@
   "app_qcm_elec",
   "app_qcmaf",
   "app_qcmchauf",
-  "app_schemas_tableau"
+  "app_schemas_tableau",
+  "app_revf10"
  ]
 }
