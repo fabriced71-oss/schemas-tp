@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-10T21:28:38.975Z",
+ "updatedAt": "2026-12-10T21:40:09.374Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -858,6 +858,22 @@
    "desc": "Jeu à projeter : présents, tirage des 23 cartes à coller sur le front, roue qui désigne l’élève et questions oui/non autorisées, scores. Ouvrir avec « Aperçu ».",
    "bundled": "appli_qsj",
    "vis": true
+  },
+  {
+   "id": "app_pannes",
+   "titre": "Jeu « La roue des pannes »",
+   "type": "Autre",
+   "desc": "Jeu de diagnostic en équipes à projeter : la roue tire une panne, l’équipe donne causes et démarche pendant le chrono, correction et note sur 9. Ouvrir avec « Aperçu ».",
+   "bundled": "appli_pannes",
+   "vis": true
+  },
+  {
+   "id": "app_champ",
+   "titre": "Jeu « Questions pour un champion » – électricité",
+   "type": "Autre",
+   "desc": "Quiz télé en équipes à projeter : 9 points gagnants au buzzer, 4 à la suite par thème, face à face. 63 questions. Ouvrir avec « Aperçu ».",
+   "bundled": "appli_champ",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -868,6 +884,8 @@
   "app_qcmchauf",
   "app_schemas_tableau",
   "app_revf10",
-  "app_qsj"
+  "app_qsj",
+  "app_pannes",
+  "app_champ"
  ]
 }
