@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La roue des pannes</title>
+<meta name="claude:search" content="Jeu de diagnostic pour une classe d’électriciens : une roue tire une panne (éclairage, prises, protections, chauffage, moteur, IRVE, photovoltaïque), l’équipe propose causes et démarche pendant un chrono, le formateur affiche la correction et note sur trois critères. Tableau des scores par équipe.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE atelier de dépannage, direct, précis
+   IDEA le bon d'intervention : un symptôme tiré au sort, une équipe qui mène l'enquête, une correction signée du formateur
+   PICTURE la roue des pannes en couleurs de familles, index rouge, en haut de l'onglet Jeu
+   COLOUR bleu électrique profond, blanc, rouge alarme en accent, couleurs par famille de panne
+   TYPE Rubik 700 titres + Nunito Sans
+   LAYOUT bandeau bleu, onglets Équipes / Jeu, roue à gauche et fiche panne à droite, pile sous 760px */
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#14202e,#eaf0fb);--mu:light-dark(#5a6678,#9fb0c8);--line:light-dark(#d5ddeb,#2a3a5c);--blue:#1f4fd1;--deep:#13306e;--red:#d6312b;--ok:#0f8a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{background:var(--deep);color:#fff;padding:22px max(5vw,16px) 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,5vw,46px)}.top p{margin:6px 0 16px;color:#c7d4f2;max-width:72ch}
+.reset{background:#fff;color:var(--deep);border:0;border-radius:12px;padding:10px 16px;min-height:44px;font:700 16px Rubik,Arial,sans-serif}.reset.warn{background:var(--red);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:none;border:0;color:#dfe7fb;font:700 16px Rubik,Arial,sans-serif;padding:12px 18px;border-radius:12px 12px 0 0;min-height:44px}
+.tabs button[aria-current=page]{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}.btn.on{outline:3px solid var(--red)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mu{color:var(--mu)}.small{font-size:14px}
+input[type=text]{font:16px inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.team{border:2px solid var(--line);border-radius:14px;padding:12px}.team h3{font-size:20px}
+.studs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px}
+.chip input{width:18px;height:18px;accent-color:var(--blue)}
+.wheelbox{max-width:500px;margin:0 auto}.wheelbox svg{width:100%;height:auto;display:block}
+#wg{transition:transform 4.2s cubic-bezier(.12,.75,.15,1);transform-origin:200px 200px}
+.fiche{border-left:8px solid var(--red);padding-left:14px}
+.sym{font:700 clamp(22px,3vw,30px)/1.2 Rubik,Arial,sans-serif;margin:6px 0 10px}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font:700 13px Rubik,Arial,sans-serif;color:#fff}
+.timer{font:700 54px/1 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}.timer.late{color:var(--red)}
+.corr{background:light-dark(#f4f7ff,#1b2746);border-radius:12px;padding:12px 14px;margin-top:12px}.corr h3{font-size:17px;margin-top:6px}.corr ul,.corr ol{margin:6px 0;padding-left:22px}
+.crit{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
+.pts{display:flex;gap:4px}.pts button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:700 16px Rubik,Arial,sans-serif}
+.pts button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mu)}td.n{text-align:right;font:700 20px Rubik,Arial,sans-serif;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mu)}
+@media(prefers-reduced-motion:reduce){#wg{transition:transform .2s}}
+</style></head><body>
+<header class="top"><div class="hd"><h1>La roue des pannes</h1><button class="reset" id="restart">↺ Recommencer du début</button></div>
+<p>La roue tire une panne. L’équipe désignée propose les causes possibles et sa démarche de dépannage avant la fin du chrono. Le formateur affiche la correction et note.</p>
+<nav class="tabs"><button data-v="eq">1. Équipes</button><button data-v="jeu">2. Jeu</button></nav></header>
+<main class="wrap" id="app"></main>
+<script>
+{
+const FAM={ecl:{n:"Éclairage",c:"#1f4fd1"},pri:{n:"Prises",c:"#0f8a5f"},pro:{n:"Protections",c:"#d6312b"},cha:{n:"Chauffage",c:"#e2620e"},mot:{n:"Moteur",c:"#7b3fc4"},ve:{n:"IRVE",c:"#2a9bc4"},pv:{n:"Photovoltaïque",c:"#c99a00"}};
+const P=[
+{f:"pro",s:"Le différentiel 30 mA déclenche dès qu’on le réarme.",c:["Défaut d’isolement sur un circuit ou un récepteur (câble abîmé, humidité dans une boîte)","Neutre et terre en contact","Neutre commun à deux différentiels"],d:["Consigner, puis abaisser tous les disjoncteurs divisionnaires sous ce différentiel","Réarmer le différentiel, puis remonter les disjoncteurs un par un pour trouver le circuit en défaut","Sur ce circuit, débrancher les récepteurs et mesurer l’isolement (500 V continu, au moins 0,5 MΩ) entre conducteurs actifs et terre","Réparer le câble, la boîte ou remplacer le récepteur en défaut"]},
+{f:"pro",s:"Le différentiel saute de temps en temps, souvent quand il pleut.",c:["Humidité dans une prise ou une boîte extérieure","Récepteur avec une fuite (chauffe-eau, lave-linge…)","Trop de circuits sur un même différentiel : les petites fuites s’additionnent"],d:["Faire préciser les circonstances au client (heure, météo, appareil en marche)","Contrôler les points exposés à l’humidité (extérieur, sous-sol)","Mesurer l’isolement des circuits suspects, éventuellement le courant de fuite à la pince","Répartir les circuits sur plusieurs différentiels si besoin"]},
+{f:"pri",s:"Le disjoncteur 16 A des prises déclenche quand on branche un radiateur d’appoint et la bouilloire.",c:["Surcharge : puissance totale supérieure à ce que supporte le circuit (16 A × 230 V ≈ 3 680 W)"],d:["Faire le bilan : radiateur 2 000 W + bouilloire 2 200 W = 4 200 W, soit environ 18 A","Vérifier la section et le calibre du circuit, ne jamais surcalibrer le disjoncteur","Conseiller de répartir les appareils ou de créer un circuit spécialisé"]},
+{f:"ecl",s:"Le disjoncteur éclairage déclenche instantanément dès qu’on allume une lampe.",c:["Court-circuit : douille, lampe ou câblage (phase et neutre en contact)","Conducteur pincé dans une boîte ou sous une vis"],d:["Consigner et faire la VAT","Mesurer à l’ohmmètre entre phase et neutre du circuit, interrupteur fermé, lampe retirée","Ouvrir les boîtes et la douille, rechercher le conducteur endommagé","Réparer puis refaire l’essai"]},
+{f:"ecl",s:"En va-et-vient, la lampe ne s’allume que pour certaines positions des interrupteurs.",c:["Commun et navette inversés sur un des va-et-vient","Phase ou retour lampe raccordé sur une navette"],d:["Consigner, repérer la borne commune (L) de chaque va-et-vient","Vérifier : phase sur le commun du premier, retour lampe sur le commun du second","Vérifier que les deux navettes relient les bornes 1 et 2 des deux appareils","Contrôler à l’ohmmètre puis faire l’essai des 4 positions"]},
+{f:"ecl",s:"Télérupteur : on entend le « clac » quand on appuie, mais la lampe reste éteinte.",c:["Lampe hors service","Circuit de puissance coupé : contact du télérupteur, retour lampe ou neutre de la lampe"],d:["Essayer une lampe neuve","Mesurer la tension en sortie du contact du télérupteur, contact fermé","Vérifier le neutre et le retour lampe jusqu’au point lumineux"]},
+{f:"ecl",s:"Télérupteur : aucun « clac » quand on appuie sur les boutons poussoirs.",c:["Disjoncteur de commande coupé ou absence de phase sur les BP","Bobine du télérupteur hors service","Neutre absent sur A2, bouton poussoir défectueux"],d:["Vérifier le disjoncteur de commande","Mesurer la tension entre A1 et A2 pendant l’appui sur un BP","Hors tension : mesurer la résistance de la bobine et tester la continuité des BP"]},
+{f:"pri",s:"Une prise ne donne plus de tension, les autres prises du circuit fonctionnent.",c:["Conducteur desserré ou mal enfoncé dans la prise ou dans la prise précédente (repiquage)","Conducteur coupé entre deux prises"],d:["Consigner et faire la VAT","Vérifier le serrage et l’enfoncement des conducteurs dans la prise et dans la précédente","Contrôler la continuité phase et neutre depuis la prise qui fonctionne"]},
+{f:"ecl",s:"Une lampe LED reste légèrement allumée ou clignote alors que l’interrupteur est ouvert.",c:["Interrupteur placé sur le neutre au lieu de la phase","Interrupteur à voyant lumineux","Courant capacitif sur une grande longueur de câble"],d:["Vérifier que l’interrupteur coupe bien la phase (VAT sur le retour lampe, interrupteur ouvert)","Corriger le câblage si l’interrupteur est sur le neutre","Supprimer le voyant ou ajouter un module anti-scintillement"]},
+{f:"cha",s:"Un radiateur reste toujours en hors-gel et ne suit pas la programmation.",c:["Fil pilote mal raccordé ou inversé","Programmateur ou gestionnaire mal réglé","Fil pilote raccordé par erreur sur le neutre"],d:["Déconnecter le fil pilote : le radiateur doit passer en Confort","Mesurer le signal entre fil pilote et neutre (testeur de fil pilote)","Vérifier les raccordements et la programmation du gestionnaire"]},
+{f:"cha",s:"Le disjoncteur de branchement coupe toute la maison les soirs d’hiver.",c:["Dépassement de la puissance souscrite (chauffage + cuisson + eau chaude en même temps)"],d:["Relever la puissance souscrite et faire le bilan des appareils utilisés le soir","Proposer un gestionnaire d’énergie avec délestage","Conseiller au client d’augmenter sa puissance souscrite si nécessaire"]},
+{f:"mot",s:"Un moteur triphasé tourne à l’envers après une intervention.",c:["Ordre des phases inversé au raccordement"],d:["Consigner","Inverser deux phases à l’alimentation du moteur","Vérifier le sens avec un contrôleur d’ordre des phases avant remise en service"]},
+{f:"mot",s:"Le relais thermique déclenche après quelques minutes de marche du moteur.",c:["Réglage du relais trop bas","Moteur surchargé ou en partie bloqué","Une phase manquante"],d:["Comparer le réglage au courant nominal de la plaque du moteur","Mesurer le courant sur chaque phase à la pince","Vérifier les trois tensions et l’état mécanique de la machine"]},
+{f:"ve",s:"La borne de recharge affiche un défaut, la voiture ne charge pas.",c:["Protection différentielle de la borne déclenchée (détection courant continu)","Câble ou prise de recharge endommagé","Défaut de communication borne et véhicule, ou délestage actif"],d:["Lire le code défaut de la borne","Vérifier et réarmer la protection dédiée","Contrôler le câble et la prise, essayer avec un autre véhicule","Vérifier le paramétrage de puissance et le délestage"]},
+{f:"pv",s:"L’onduleur photovoltaïque ne produit rien en plein soleil.",c:["Interrupteur-sectionneur DC ou AC ouvert","Disjoncteur AC déclenché","Défaut d’isolement côté DC ou tension réseau hors plage"],d:["Lire le message de l’onduleur","Vérifier les sectionneurs et le disjoncteur AC","Mesurer la tension DC de la chaîne avec les EPI adaptés : les panneaux sont sous tension dès qu’ils sont éclairés"]},
+{f:"pri",s:"Le testeur indique « terre absente » sur toutes les prises d’un logement.",c:["Conducteur de terre déconnecté à la barrette de terre","Prise de terre défectueuse ou absente"],d:["Vérifier la barrette de terre et le conducteur principal de protection","Mesurer la résistance de la prise de terre au telluromètre (100 Ω maximum conseillé)","Contrôler la continuité de la terre jusqu’aux prises"]}
+];
+const CRIT=[["Causes probables","c"],["Démarche et mesures","d"],["Sécurité (consignation, VAT, EPI)","s"]];
+const KEY="roue-pannes-eeb180";
+const NAMES=["Alex","Alexandre","Blandine","Christophe","Erik","Ethan","Géris","Haitem","Jean","Julien","Kévin","Kylan","Marco","Mathieu","Mickaël","Omar","Orgil","Quentin","Rayan","Swann","Vincent","Yahya","Hugo"];
+const TCOL=["#1f4fd1","#d6312b","#0f8a5f","#e2620e","#7b3fc4","#2a9bc4"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({nb:3,teams:["Équipe 1","Équipe 2","Équipe 3"].map(n=>({n,m:[],pts:0})),el:NAMES.map(n=>({n,p:true})),used:[],cur:null,turn:0,notes:{},show:false,dur:180,view:"eq",hist:[]});
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}if(!S||!S.teams)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");let rot=0,spinning=false,tLeft=S.dur,tRun=null;
+
+function setTeams(n){n=Math.max(2,Math.min(6,n));while(S.teams.length<n)S.teams.push({n:"Équipe "+(S.teams.length+1),m:[],pts:0});S.teams.length=n;S.nb=n;}
+function vEq(){app.innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h2>Équipes</h2>
+  <div class="row"><span>Nombre d’équipes</span>${[2,3,4,5,6].map(n=>`<button class="btn${S.nb===n?" on":""}" data-nb="${n}">${n}</button>`).join("")}</div></div>
+  <p class="mu small">Cochez les élèves présents puis composez les équipes au hasard. Vous pouvez renommer chaque équipe.</p>
+  <div class="studs">${S.el.map((e,i)=>`<label class="chip"><input type="checkbox" data-i="${i}" ${e.p?"checked":""}>${esc(e.n)}</label>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn red" id="mk">🎲 Composer les équipes au hasard</button><button class="btn pri" id="go">Commencer le jeu →</button></div>
+  <div class="teams">${S.teams.map((t,i)=>`<div class="team" style="border-color:${TCOL[i]}"><input type="text" data-tn="${i}" value="${esc(t.n)}" aria-label="Nom de l’équipe ${i+1}" style="width:100%;font-weight:700"><p class="small" style="margin:8px 0 0">${t.m.length?t.m.map(esc).join(", "):'<span class="mu">Pas encore de membres</span>'}</p></div>`).join("")}</div></div>`;
+  app.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>{setTeams(+b.dataset.nb);save();vEq()});
+  app.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{S.el[+c.dataset.i].p=c.checked;save()});
+  app.querySelectorAll("[data-tn]").forEach(c=>c.oninput=()=>{S.teams[+c.dataset.tn].n=c.value||("Équipe "+(+c.dataset.tn+1));save()});
+  app.querySelector("#mk").onclick=()=>{const L=mix(S.el.filter(e=>e.p).map(e=>e.n));S.teams.forEach(t=>t.m=[]);L.forEach((n,k)=>S.teams[k%S.nb].m.push(n));save();vEq()};
+  app.querySelector("#go").onclick=()=>show("jeu");}
+
+function wheel(){const L=P.map((p,i)=>i).filter(i=>!S.used.includes(i)),n=L.length,R=180,cx=200,cy=200;
+  if(!n)return `<svg viewBox="0 0 400 420"><circle cx="200" cy="200" r="180" fill="var(--line)"/><text x="200" y="206" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-size="20" fill="var(--mu)">Toutes les pannes sont sorties</text></svg>`;
+  const a=2*Math.PI/n;let g="";
+  L.forEach((pi,i)=>{const a0=-Math.PI/2+i*a,a1=a0+a,col=FAM[P[pi].f].c;
+    g+=n===1?`<circle cx="200" cy="200" r="180" fill="${col}"/>`:`<path d="M200 200L${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy+R*Math.sin(a0)).toFixed(1)}A180 180 0 0 1 ${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy+R*Math.sin(a1)).toFixed(1)}Z" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    g+=`<text transform="translate(200 200) rotate(${((a0+a/2)*180/Math.PI).toFixed(2)}) translate(${R-16} 0)" text-anchor="end" dominant-baseline="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="${n>12?15:18}" fill="#fff">Panne ${pi+1}</text>`;});
+  return `<svg viewBox="0 0 400 420" role="img" aria-label="Roue des pannes"><g id="wg" style="transform:rotate(${rot}deg)">${g}</g><circle cx="200" cy="200" r="32" fill="#13306e" stroke="#fff" stroke-width="4"/><text x="200" y="207" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff">⚡</text><path d="M200 46l-18-34h36z" fill="#d6312b" stroke="#fff" stroke-width="3"/></svg>`;}
+
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function vJeu(){const cur=S.cur,p=cur!=null?P[cur]:null,team=S.teams[S.turn%S.nb],nt=S.notes;
+  app.innerHTML=`<div class="grid2"><div class="panel"><div class="row" style="justify-content:space-between"><h2>À ${esc(team.n)} de jouer</h2><span class="mu">${P.length-S.used.length} panne(s) restante(s)</span></div>
+  <div class="wheelbox">${wheel()}</div>
+  <div class="row" style="justify-content:center"><button class="btn red" id="spin" style="font-size:20px;padding:14px 30px" ${cur!=null||S.used.length>=P.length?"disabled":""}>🎡 Tirer une panne</button></div>
+  <div class="row small mu" style="justify-content:center;margin-top:8px">${Object.entries(FAM).map(([k,f])=>`<span class="tag" style="background:${f.c}">${f.n}</span>`).join(" ")}</div></div>
+  <div class="panel">${p?`<div class="fiche"><span class="tag" style="background:${FAM[p.f].c}">${FAM[p.f].n} · panne ${cur+1}</span><p class="sym">${esc(p.s)}</p></div>
+   <div class="row" style="justify-content:space-between"><div><span class="mu small">Temps de réflexion</span><div class="timer${tLeft<=30?" late":""}" id="tm">${fmt(tLeft)}</div></div>
+   <div class="row"><button class="btn pri" id="ts">${tRun?"⏸ Pause":"▶ Chrono"}</button><button class="btn" id="tr">↺</button>${[120,180,300].map(d=>`<button class="btn${S.dur===d?" on":""}" data-d="${d}">${d/60} min</button>`).join("")}</div></div>
+   <p class="small mu">L’équipe doit donner : les causes possibles, sa démarche (dans l’ordre) et les règles de sécurité.</p>
+   <button class="btn" id="sh">${S.show?"🙈 Cacher la correction":"👁 Afficher la correction"}</button>
+   ${S.show?`<div class="corr"><h3>Causes probables</h3><ul>${p.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Démarche de dépannage</h3><ol>${p.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="small" style="margin:6px 0 0"><b>Toujours :</b> consigner, vérifier l’absence de tension (VAT) et porter les EPI avant d’intervenir.</p></div>`:""}
+   <h3 style="margin-top:16px">Note de ${esc(team.n)}</h3>${CRIT.map(([lab,k])=>`<div class="crit"><span>${lab}</span><div class="pts">${[0,1,2,3].map(v=>`<button data-k="${k}" data-v="${v}" class="${nt[k]===v?"sel":""}" aria-label="${lab} : ${v} point(s)">${v}</button>`).join("")}</div></div>`).join("")}
+   <div class="row" style="margin-top:14px"><button class="btn ok" id="val">✓ Valider la note (${CRIT.reduce((a,[,k])=>a+(nt[k]||0),0)} pts) et passer à l’équipe suivante</button></div>`
+  :`<h2>En attente</h2><p class="mu">Tirez une panne pour ${esc(team.n)}. Les pannes déjà sorties disparaissent de la roue.</p>`}</div></div>
+  <div class="panel" style="margin-top:18px"><h2>Scores</h2><table style="margin-top:8px"><tr><th>Équipe</th><th>Membres</th><th style="text-align:right">Points</th></tr>${S.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.pts-a.t.pts).map(({t,i})=>`<tr><td><b style="color:${TCOL[i]}">${esc(t.n)}</b></td><td class="small">${t.m.map(esc).join(", ")||"–"}</td><td class="n">${t.pts}</td></tr>`).join("")}</table>
+  <p class="small mu">Chaque panne est notée sur 9 : 3 points pour les causes, 3 pour la démarche, 3 pour la sécurité.</p></div>`;
+  const sp=app.querySelector("#spin");if(sp)sp.onclick=spin;
+  if(!p)return;
+  app.querySelector("#ts").onclick=()=>{if(tRun){clearInterval(tRun);tRun=null}else{tRun=setInterval(()=>{tLeft--;const e=document.getElementById("tm");if(e){e.textContent=fmt(tLeft);e.classList.toggle("late",tLeft<=30)}if(tLeft<=0){clearInterval(tRun);tRun=null;vJeu()}},1000)}vJeu()};
+  app.querySelector("#tr").onclick=()=>{clearInterval(tRun);tRun=null;tLeft=S.dur;vJeu()};
+  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.dur=+b.dataset.d;clearInterval(tRun);tRun=null;tLeft=S.dur;save();vJeu()});
+  app.querySelector("#sh").onclick=()=>{S.show=!S.show;save();vJeu()};
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.notes[b.dataset.k]=+b.dataset.v;save();vJeu()});
+  app.querySelector("#val").onclick=()=>{const s=CRIT.reduce((a,[,k])=>a+(S.notes[k]||0),0);team.pts+=s;S.used.push(cur);S.cur=null;S.notes={};S.show=false;S.turn++;clearInterval(tRun);tRun=null;tLeft=S.dur;save();vJeu()};}
+
+function spin(){if(spinning)return;const L=P.map((p,i)=>i).filter(i=>!S.used.includes(i));if(!L.length)return;spinning=true;
+  const n=L.length,k=Math.floor(Math.random()*n),seg=360/n,target=-(k+.5)*seg+(Math.random()-.5)*seg*.6;
+  rot=rot-((rot%360)+360)%360+360*6+((target%360)+360)%360;document.getElementById("wg").style.transform=`rotate(${rot}deg)`;document.getElementById("spin").disabled=true;
+  setTimeout(()=>{spinning=false;S.cur=L[k];S.notes={};S.show=false;tLeft=S.dur;save();vJeu()},4400);}
+
+function show(v){S.view=v;save();document.querySelectorAll(".tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});(v==="jeu"?vJeu:vEq)();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+{const R=document.getElementById("restart");let t=0;R.onclick=()=>{if(!R.classList.contains("warn")){R.classList.add("warn");R.textContent="Confirmer : tout recommencer ?";clearTimeout(t);t=setTimeout(()=>{R.classList.remove("warn");R.textContent="↺ Recommencer du début"},4000);return}
+  clearTimeout(t);const el=S.el,teams=S.teams.map(x=>({n:x.n,m:x.m,pts:0}));S=fresh();S.el=el;S.teams=teams;S.nb=teams.length;rot=0;clearInterval(tRun);tRun=null;tLeft=S.dur;save();R.classList.remove("warn");R.textContent="↺ Recommencer du début";show("jeu")};}
+show(S.view==="jeu"?"jeu":"eq");
+}
+</script></body></html>
