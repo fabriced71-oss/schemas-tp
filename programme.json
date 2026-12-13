@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T19:40:11.118Z",
+ "updatedAt": "2026-12-13T19:50:04.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -876,11 +876,19 @@
    "vis": true
   },
   {
-   "id": "app_habelec",
-   "titre": "Habilitation électrique BS / BR – cours, révisions et jeux",
-   "type": "Cours",
-   "desc": "Cours, QCM de révision, jeux et examen blanc pour la préparation aux habilitations BS et BR (NF C 18-510). Sans identification, la progression reste sur le téléphone.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html",
+   "id": "app_hexidbs",
+   "titre": "Habilitation BS – examen blanc avec identification (non-électricien)",
+   "type": "Examen blanc",
+   "desc": "Examen blanc BS : connexion avec prénom et nom, 20 questions, 30 minutes, réussite à 75 % et aucune faute éliminatoire. L’examen se bloque si l’élève quitte la page (code de déblocage donné par le formateur). Seul l’examen est accessible.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/examen-habilitation.html#BS",
+   "vis": true
+  },
+  {
+   "id": "app_hexidbr",
+   "titre": "Habilitation BR – examen blanc avec identification (chargé d’intervention générale)",
+   "type": "Examen blanc",
+   "desc": "Examen blanc BR : connexion avec prénom et nom, 20 questions, 30 minutes, réussite à 75 % et aucune faute éliminatoire. L’examen se bloque si l’élève quitte la page (code de déblocage donné par le formateur). Seul l’examen est accessible.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/examen-habilitation.html#BR",
    "vis": true
   }
  ],
@@ -900,7 +908,9 @@
   "app_habrevbs",
   "app_habrevbr",
   "app_habexbs",
-  "app_habexbr"
+  "app_habexbr",
+  "app_hexidbs",
+  "app_hexidbr"
  ],
  "appRes": {
   "app_habrevbs": {
