@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-10T21:40:09.374Z",
+ "updatedAt": "2026-12-13T19:15:55.634Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -874,6 +874,22 @@
    "desc": "Quiz télé en équipes à projeter : 9 points gagnants au buzzer, 4 à la suite par thème, face à face. 63 questions. Ouvrir avec « Aperçu ».",
    "bundled": "appli_champ",
    "vis": true
+  },
+  {
+   "id": "app_habelec",
+   "titre": "Habilitation électrique BS / BR – cours, révisions et jeux",
+   "type": "Cours",
+   "desc": "Cours, QCM de révision, jeux et examen blanc pour la préparation aux habilitations BS et BR (NF C 18-510). Sans identification, la progression reste sur le téléphone.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html",
+   "vis": true
+  },
+  {
+   "id": "app_habexam",
+   "titre": "Habilitation électrique – examen blanc BS / BR",
+   "type": "Examen blanc",
+   "desc": "20 questions tirées au hasard en 30 minutes, réussite à 75 % et aucune faute éliminatoire. Choisir BS ou BR en haut de la page.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -886,6 +902,8 @@
   "app_revf10",
   "app_qsj",
   "app_pannes",
-  "app_champ"
+  "app_champ",
+  "app_habelec",
+  "app_habexam"
  ]
 }
