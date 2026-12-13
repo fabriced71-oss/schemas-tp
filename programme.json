@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T19:30:47.087Z",
+ "updatedAt": "2026-12-13T19:36:11.415Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -884,14 +884,6 @@
    "vis": true
   },
   {
-   "id": "app_habexam",
-   "titre": "Habilitation électrique – examen blanc BS / BR",
-   "type": "Examen blanc",
-   "desc": "20 questions tirées au hasard en 30 minutes, réussite à 75 % et aucune faute éliminatoire. Choisir BS ou BR en haut de la page.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam",
-   "vis": true
-  },
-  {
    "id": "app_habrevbs",
    "titre": "Habilitation BS – révisions QCM (non-électricien, intervention élémentaire)",
    "type": "QCM",
@@ -905,6 +897,22 @@
    "type": "QCM",
    "desc": "Révisions pour l’habilitation BR : QCM avec correction après chaque réponse, jeux et cours. Sans identification, la progression reste sur le téléphone.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#rev-BR",
+   "vis": true
+  },
+  {
+   "id": "app_habexbs",
+   "titre": "Habilitation BS – examen blanc (non-électricien)",
+   "type": "Examen blanc",
+   "desc": "Examen blanc BS : 20 questions tirées au hasard, 30 minutes, réussite à 75 % et aucune faute éliminatoire. Sans identification, le résultat reste sur le téléphone.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam-BS",
+   "vis": true
+  },
+  {
+   "id": "app_habexbr",
+   "titre": "Habilitation BR – examen blanc (chargé d’intervention générale)",
+   "type": "Examen blanc",
+   "desc": "Examen blanc BR : 20 questions tirées au hasard, 30 minutes, réussite à 75 % et aucune faute éliminatoire. Sans identification, le résultat reste sur le téléphone.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam-BR",
    "vis": true
   }
  ],
@@ -922,6 +930,8 @@
   "app_habelec",
   "app_habexam",
   "app_habrevbs",
-  "app_habrevbr"
+  "app_habrevbr",
+  "app_habexbs",
+  "app_habexbr"
  ]
 }
