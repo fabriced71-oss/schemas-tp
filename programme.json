@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T20:11:21.000Z",
+ "updatedAt": "2026-12-13T21:39:28.125Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -857,7 +857,9 @@
    "type": "Autre",
    "desc": "Jeu à projeter : présents, tirage des 23 cartes à coller sur le front, roue qui désigne l’élève et questions oui/non autorisées, scores. Ouvrir avec « Aperçu ».",
    "bundled": "appli_qsj",
-   "vis": true
+   "vis": true,
+   "slug": "jeu-qui-suis-je-classe-eeb180",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/jeu-qui-suis-je-classe-eeb180.html"
   },
   {
    "id": "app_pannes",
@@ -865,7 +867,9 @@
    "type": "Autre",
    "desc": "Jeu de diagnostic en équipes à projeter : la roue tire une panne, l’équipe donne causes et démarche pendant le chrono, correction et note sur 9. Ouvrir avec « Aperçu ».",
    "bundled": "appli_pannes",
-   "vis": true
+   "vis": true,
+   "slug": "jeu-la-roue-des-pannes",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/jeu-la-roue-des-pannes.html"
   },
   {
    "id": "app_champ",
@@ -873,7 +877,9 @@
    "type": "Autre",
    "desc": "Quiz télé en équipes à projeter : 9 points gagnants au buzzer, 4 à la suite par thème, face à face. 63 questions. Ouvrir avec « Aperçu ».",
    "bundled": "appli_champ",
-   "vis": true
+   "vis": true,
+   "slug": "jeu-questions-pour-un-champion-electrici",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/jeu-questions-pour-un-champion-electrici.html"
   },
   {
    "id": "app_hexidbs",
@@ -914,6 +920,10 @@
  ],
  "appRes": {
   "app_habrevbs": {
+   "bar": 20,
+   "rows": {}
+  },
+  "app_hexidbs": {
    "bar": 20,
    "rows": {}
   }
