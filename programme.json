@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T19:50:04.000Z",
+ "updatedAt": "2026-12-13T19:58:17.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -880,7 +880,7 @@
    "titre": "Habilitation BS – examen blanc avec identification (non-électricien)",
    "type": "Examen blanc",
    "desc": "Examen blanc BS : connexion avec prénom et nom, 20 questions, 30 minutes, réussite à 75 % et aucune faute éliminatoire. L’examen se bloque si l’élève quitte la page (code de déblocage donné par le formateur). Seul l’examen est accessible.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/examen-habilitation.html#BS",
+   "url": "https://eidf-examen-habilitation.netlify.app/#BS",
    "vis": true
   },
   {
@@ -888,7 +888,7 @@
    "titre": "Habilitation BR – examen blanc avec identification (chargé d’intervention générale)",
    "type": "Examen blanc",
    "desc": "Examen blanc BR : connexion avec prénom et nom, 20 questions, 30 minutes, réussite à 75 % et aucune faute éliminatoire. L’examen se bloque si l’élève quitte la page (code de déblocage donné par le formateur). Seul l’examen est accessible.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/examen-habilitation.html#BR",
+   "url": "https://eidf-examen-habilitation.netlify.app/#BR",
    "vis": true
   }
  ],
