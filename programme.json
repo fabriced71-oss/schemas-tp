@@ -453,6 +453,10 @@
     {
      "type": "Éval",
      "titre": "TP noté : tableau"
+    },
+    {
+     "type": "Cours",
+     "titre": "Nouveau cours"
     }
    ],
    "days": [
@@ -765,7 +769,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T21:39:28.125Z",
+ "updatedAt": "2026-12-13T21:39:58.267Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
