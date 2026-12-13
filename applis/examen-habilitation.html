@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Examen blanc habilitation électrique BS BR</title>
+<title>Habilitation électrique BS BR</title>
 <meta name="claude:search" content="Application de révision, dossier d'examen imprimable et grilles d'évaluation pour passer l'habilitation électrique BS et BR (NF C 18-510). On y trouve les cours par jour, des QCM de révision, un examen blanc chronométré avec questions éliminatoires et des jeux : roue des thèmes, vrai ou faux, remise en ordre, zones et distances. Style panneau de sécurité jaune et noir. Aussi appelée quiz habilitation électrique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -484,12 +484,12 @@ function quiz(m,cfg){
     const pct=Math.round(score/items.length*100);
     const pass=cfg.pass?(pct>=cfg.pass&&elimErr===0):null;
     if(cfg.key)setBest(cfg.key,pct);
-    if(cfg.onEnd)cfg.onEnd(pct,pass,score,elimErr);
+    if(cfg.onEnd)cfg.onEnd(pct,pass,score,elimErr,log);
     const wrong=log.filter(l=>l.k!==l.it.a);
     m.innerHTML=`<div class="card res"><div class="q-head" style="justify-content:center">${cfg.label}</div>${cfg.cand?`<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin:8px 0">${avatar(cfg.cand,44)}<b style="font-size:20px">${esc(cfg.cand.nom)}</b></div>`:""}<div class="big">${score}/${items.length}</div><div>${pct} %</div>
     ${pass!==null?`<div class="verdict ${pass?"ok":"ko"}">${pass?"Admis":"Ajourné"}</div><p class="small">${pass?"Seuil de 75 % atteint, aucune faute éliminatoire.":(elimErr?`${elimErr} faute(s) sur des questions éliminatoires.`:"Seuil de 75 % non atteint.")}</p>`:""}
     <div class="cta" style="justify-content:center">${cfg.noAgain?"":`<button class="btn pri" id="again">Recommencer</button>`}${cfg.cand?`<button class="btn" id="nxc">Candidat suivant</button>`:""}${cfg.back?`<button class="btn" id="bk2">Retour</button>`:""}</div>
-    ${cfg.noReview?`<p class="small" style="margin-top:14px">Votre résultat a été transmis au formateur. La correction sera faite en groupe.</p>`:wrong.length?`<div class="rev"><h3 style="margin:18px 0 6px">À revoir (${wrong.length})</h3>${wrong.map(l=>`<div class="it"><b>${l.it.x?`<span class="elim">ÉLIM.</span>`:""}${l.it.q}</b><br>Bonne réponse : ${l.it.o[l.it.a]}<br><span class="small">${l.it.e||""}</span></div>`).join("")}</div>`:`<p>Sans faute. Bravo.</p>`}</div>`;
+    ${cfg.noReview?`<p class="small" style="margin-top:14px"><span id="exsent"><b>Transmission au formateur…</b></span> La correction sera faite en groupe.</p>`:wrong.length?`<div class="rev"><h3 style="margin:18px 0 6px">À revoir (${wrong.length})</h3>${wrong.map(l=>`<div class="it"><b>${l.it.x?`<span class="elim">ÉLIM.</span>`:""}${l.it.q}</b><br>Bonne réponse : ${l.it.o[l.it.a]}<br><span class="small">${l.it.e||""}</span></div>`).join("")}</div>`:`<p>Sans faute. Bravo.</p>`}</div>`;
     if($("#again"))$("#again").onclick=cfg.again||(()=>render());
     if(cfg.cand)$("#nxc").onclick=()=>{whoPick(S.level,false);go("exam");};
     if(cfg.back)$("#bk2").onclick=cfg.back;
@@ -1368,10 +1368,18 @@ function exLogin(m){
     if(pr.length<2||no.length<2){m.querySelector("#exe").textContent="Prénom et nom obligatoires.";return;}
     XS.id={sid:rnd(10),prenom:pr,nom:no,classe:(f.get("classe")||"").trim()};XS.lvl=lv||f.get("lvl");xsave();EX.lvl=XS.lvl;exPost("connexion");exBoot();};
 }
+let exFinTimer=null;
+async function exSendFin(){
+  if(!XS.fin||XS.fin.sent)return;
+  const o=Object.assign({v:1,e:"fin",sid:XS.id.sid,prenom:XS.id.prenom,nom:XS.id.nom,classe:XS.id.classe||"",app:"Examen blanc "+(XS.lvl||""),t:Date.now()},{score:XS.fin.score,total:XS.fin.total,pct:XS.fin.pct,res:XS.fin.res,fa:XS.fin.fa});
+  let ok=false;try{ok=(await fetch("https://ntfy.sh/"+EX.topic,{method:"POST",body:JSON.stringify(o)})).ok;}catch(e){}
+  if(ok){XS.fin.sent=true;xsave();clearTimeout(exFinTimer);}else{clearTimeout(exFinTimer);exFinTimer=setTimeout(exSendFin,8000);}
+  const z=document.getElementById("exsent");if(z)z.textContent=ok?"✔ Résultat transmis au formateur.":"Transmission en cours… gardez cette page ouverte avec du réseau.";
+}
 function exIntro(m){
   S.level=EX.lvl;const d=D(),dn=XS.done[EX.lvl];
-  if(dn){m.innerHTML=`<div class="card res"><div class="q-head" style="justify-content:center">Examen blanc ${d.name}</div><div class="big">${dn.pct} %</div><div class="verdict ${dn.pass?"ok":"ko"}">${dn.pass?"Admis":"Ajourné"}</div><p>${esc(XS.id.prenom)} ${esc(XS.id.nom)}, votre résultat a été transmis au formateur. Vous pouvez fermer cette page.</p><div class="cta" style="justify-content:center"><button class="btn" id="exre">Nouvelle tentative (code formateur)</button></div></div>`;
-    m.querySelector("#exre").onclick=()=>{const lk="r"+rnd(5);exCodeBox({titre:"Nouvelle tentative",msg:"Le formateur doit vous donner un code pour repasser l'examen.",lk,q:0,ok:()=>{delete XS.done[EX.lvl];xsave();exClose();exBoot();}});};return;}
+  if(dn){m.innerHTML=`<div class="card res"><div class="q-head" style="justify-content:center">Examen blanc ${d.name}</div><div class="big">${dn.pct} %</div><div class="verdict ${dn.pass?"ok":"ko"}">${dn.pass?"Admis":"Ajourné"}</div><p>${esc(XS.id.prenom)} ${esc(XS.id.nom)}</p><p id="exsent"><b>${XS.fin&&!XS.fin.sent?"Transmission en cours… gardez cette page ouverte avec du réseau.":"✔ Résultat transmis au formateur. Vous pouvez fermer cette page."}</b></p><div class="cta" style="justify-content:center"><button class="btn" id="exre">Nouvelle tentative (code formateur)</button></div></div>`;
+    if(XS.fin&&!XS.fin.sent)exSendFin();m.querySelector("#exre").onclick=()=>{const lk="r"+rnd(5);exCodeBox({titre:"Nouvelle tentative",msg:"Le formateur doit vous donner un code pour repasser l'examen.",lk,q:0,ok:()=>{delete XS.done[EX.lvl];xsave();exClose();exBoot();}});};return;}
   m.innerHTML=`<div class="card"><h2 style="font-size:32px">Examen blanc ${d.name}</h2><p><b>${esc(XS.id.prenom)} ${esc(XS.id.nom)}</b></p>
   <ul><li>20 questions tirées au hasard : QCM et vrai ou faux.</li><li>30 minutes, aucune correction pendant l'épreuve.</li><li>Réussite : <b>75 % de bonnes réponses</b> et <b>aucune faute</b> sur les questions marquées <span class="elim">ÉLIMINATOIRE</span>.</li>
   <li><b>Ne quittez pas la page</b> pendant l'épreuve : l'examen se bloque et le formateur est prévenu. Il faut alors son code pour continuer.</li></ul>
@@ -1383,8 +1391,9 @@ function exStart(){
   const pool=shuffle(d.Q).slice(0,14).concat(shuffle(d.VF).slice(0,6));
   quiz(m,{title:"Examen",items:shuffle(pool),key:null,label:"Examen blanc "+d.name+" · "+XS.id.prenom+" "+XS.id.nom,feedback:false,exam:true,time:1800,pass:75,noAgain:true,noReview:true,
     onQ:q=>{EX.q=q;},
-    onEnd:(pct,pass,score,elim)=>{EX.live=false;XS.run=false;XS.done[EX.lvl]={pct,pass,date:new Date().toLocaleDateString("fr-FR")};xsave();
-      exPost("fin",{score,total:20,pct,res:(pass?"Admis":"Ajourné")+(elim?" ("+elim+" faute(s) éliminatoire(s))":"")});}});
+    onEnd:(pct,pass,score,elim,log)=>{EX.live=false;XS.run=false;XS.done[EX.lvl]={pct,pass,date:new Date().toLocaleDateString("fr-FR")};
+      const fa=(log||[]).filter(l=>l.k!==l.it.a).map(l=>[String(l.it.q).replace(/<[^>]*>/g,"").slice(0,95),l.it.x?1:0]);
+      XS.fin={score,total:20,pct,res:(pass?"Admis":"Ajourné")+(elim?" ("+elim+" faute(s) éliminatoire(s))":""),fa,sent:false};xsave();exSendFin();setTimeout(()=>{const z=document.getElementById("exsent");if(z&&XS.fin&&XS.fin.sent)z.textContent="✔ Résultat transmis au formateur.";},1500);}});
 }
 function exBoot(){
   document.body.classList.add("examonly");const m=$("#main");
