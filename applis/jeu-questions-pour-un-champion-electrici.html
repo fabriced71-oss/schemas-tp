@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions pour un champion – électricité</title>
+<meta name="claude:search" content="Jeu télévisé de quiz pour une classe d’électriciens, en équipes, en trois manches : six questions par équipe chacun à son tour, quatre à la suite par thème avec chrono, puis face à face entre les deux meilleures équipes. 109 questions sur la NF C 15-100, les protections, l’habilitation, les mesures, les schémas, l’IRVE, le photovoltaïque et le chauffage.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE plateau télé, rythmé, encourageant
+   IDEA un plateau de jeu : pupitres d'équipes lumineux, carton de question, chrono
+   PICTURE le carton de question géant et les pupitres colorés des équipes en dessous
+   COLOUR bleu nuit profond, or vif en accent, une couleur franche par équipe
+   TYPE Rubik 800 titres + Nunito Sans
+   LAYOUT bandeau, onglets par manche, carton de question pleine largeur, pupitres en grille, pile sous 760px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0b1022);--card:light-dark(#fff,#151d38);--ink:light-dark(#141a2e,#eef1fb);--mu:light-dark(#5a6378,#a3aecb);--line:light-dark(#d6dceb,#2a3560);--night:#121a45;--gold:#f2b705;--ok:#0f8a5f;--ko:#c3302b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{background:var(--night);color:#fff;padding:22px max(5vw,16px) 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,4.6vw,44px);font-weight:800}.top h1 span{color:var(--gold)}
+.top p{margin:6px 0 16px;color:#c9d0ee;max-width:72ch}
+.reset{background:#fff;color:var(--night);border:0;border-radius:12px;padding:10px 16px;min-height:44px;font:700 16px Rubik,Arial,sans-serif}.reset.warn{background:var(--ko);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:none;border:0;color:#d9dff5;font:700 16px Rubik,Arial,sans-serif;padding:12px 16px;border-radius:12px 12px 0 0;min-height:44px}
+.tabs button[aria-current=page]{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.gold{background:var(--gold);color:#141a2e;border-color:var(--gold)}.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+.btn.on{outline:3px solid var(--gold)}.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mu{color:var(--mu)}.small{font-size:14px}
+input[type=text]{font:16px inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px}
+.carton{background:var(--night);color:#fff;border-radius:20px;padding:clamp(18px,3vw,34px);border:4px solid var(--gold);box-shadow:0 10px 30px rgba(18,26,69,.35)}
+.carton .th{display:inline-block;background:var(--gold);color:#141a2e;font:700 14px Rubik,Arial,sans-serif;border-radius:99px;padding:3px 12px}
+.carton .q{font:700 clamp(24px,3.6vw,40px)/1.2 Rubik,Arial,sans-serif;margin:14px 0 8px}
+.carton .a{font:700 clamp(20px,2.6vw,28px) Rubik,Arial,sans-serif;color:var(--gold);margin-top:10px}
+.pupitres{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.pup{border:0;border-radius:16px;padding:14px;color:#fff;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.pup b{font:700 20px Rubik,Arial,sans-serif}.pup .sc{font:800 40px/1 Rubik,Arial,sans-serif}
+.pup.buzz{outline:5px solid var(--gold);transform:scale(1.03)}.pup.out{opacity:.35}.pup:disabled{cursor:default}
+.timer{font:800 56px/1 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold)}.timer.late{color:var(--ko)}
+.ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mu)}td.n{text-align:right;font:700 18px Rubik,Arial,sans-serif;white-space:nowrap}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}.team{border:3px solid;border-radius:14px;padding:12px}
+.studs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px}.chip input{width:18px;height:18px}
+.win{text-align:center;padding:30px}.win .big{font:800 clamp(34px,6vw,60px) Rubik,Arial,sans-serif;color:var(--gold)}
+</style></head><body>
+<header class="top"><div class="hd"><h1>Questions pour un <span>champion</span> · électricité</h1><button class="reset" id="restart">↺ Recommencer du début</button></div>
+<p>Trois manches où chaque équipe répond à son tour, avec une question différente à chaque fois : la manche des 6 questions par équipe, le quatre à la suite par thème, puis le face à face entre les deux meilleures équipes.</p>
+<nav class="tabs"><button data-v="eq">Équipes</button><button data-v="m1">Manche 1 · 6 tours</button><button data-v="m2">Manche 2 · 4 à la suite</button><button data-v="m3">Manche 3 · Face à face</button><button data-v="pod">🏆 Podium</button></nav></header>
+<main class="wrap" id="app"></main>
+<script>
+const TH={nfc:"NF C 15-100",pro:"Protections",sec:"Sécurité et habilitation",epi:"EPI et mesures",sch:"Schémas et appareillage",ve:"IRVE",pv:"Photovoltaïque",cha:"Chauffage",lois:"Lois de l’électricité"};
+const QB=[
+["nfc","Section minimale des conducteurs d’un circuit d’éclairage ?","1,5 mm²"],
+["nfc","Calibre maximal du disjoncteur d’un circuit de prises 16 A en 2,5 mm² ?","20 A"],
+["nfc","Nombre maximal de points d’éclairage sur un circuit ?","8"],
+["nfc","Section et calibre pour le circuit d’une plaque de cuisson en monophasé ?","6 mm² et 32 A"],
+["nfc","Nombre minimal de prises de courant dans une cuisine ?","6, dont 4 au-dessus du plan de travail"],
+["nfc","Sensibilité des différentiels qui protègent les circuits d’un logement ?","30 mA"],
+["nfc","Où peut-on installer une prise 16 A dans une salle de bain ?","Hors volumes"],
+["pro","Contre quoi protège un disjoncteur divisionnaire ?","Les surintensités : surcharges et courts-circuits"],
+["pro","Que protège un interrupteur différentiel 30 mA ?","Les personnes, contre les défauts d’isolement"],
+["pro","Quel type de différentiel pour les circuits plaque de cuisson et lave-linge ?","Type A"],
+["pro","Quelle courbe de disjoncteur pour un fort courant de démarrage (moteur) ?","Courbe D"],
+["pro","Que représente IΔn sur un différentiel ?","Sa sensibilité (courant différentiel assigné)"],
+["pro","Rôle d’un parafoudre ?","Protéger contre les surtensions dues à la foudre"],
+["pro","Quelle différence entre une surcharge et un court-circuit ?","Surcharge : courant un peu trop fort et prolongé ; court-circuit : courant très fort et immédiat"],
+["sec","Que signifie VAT ?","Vérification d’absence de tension"],
+["sec","Citez les étapes de la consignation en basse tension.","Séparer, condamner, identifier, vérifier l’absence de tension (VAT)"],
+["sec","Quel indice d’habilitation pour un dépannage en basse tension ?","BR"],
+["sec","Que signifie l’indice B1V ?","Exécutant de travaux électriques au voisinage de pièces nues sous tension"],
+["sec","Jusqu’à quelle tension parle-t-on de très basse tension en alternatif ?","50 V"],
+["sec","Domaine de la basse tension en alternatif ?","De 50 V à 1 000 V"],
+["sec","Que faut-il faire avec un VAT avant et après la mesure ?","Le tester sur une source de tension connue"],
+["epi","Tension maximale d’utilisation des gants isolants de classe 00 ?","500 V en alternatif"],
+["epi","Quel appareil mesure un courant sans ouvrir le circuit ?","La pince ampèremétrique"],
+["epi","Quel appareil mesure la résistance de la prise de terre ?","Le telluromètre (contrôleur de terre)"],
+["epi","À quelle tension mesure-t-on l’isolement d’une installation 230 V ?","500 V en continu"],
+["epi","Quel EPI protège le visage contre l’arc électrique ?","L’écran facial anti-UV"],
+["epi","Que garantit le double triangle sur un tournevis ?","Outil isolé pour travailler jusqu’à 1 000 V"],
+["epi","Valeur minimale d’isolement pour un circuit 230 V ?","0,5 MΩ"],
+["sch","Combien de bornes possède un interrupteur va-et-vient ?","3"],
+["sch","Quel appareil permet d’allumer une lampe depuis plusieurs boutons poussoirs ?","Le télérupteur"],
+["sch","Comment sont repérées les bornes de la bobine d’un contacteur ?","A1 et A2"],
+["sch","Avec quoi commande-t-on un éclairage depuis trois endroits avec des interrupteurs ?","Deux va-et-vient et un permutateur"],
+["sch","Couleur du conducteur de protection ?","Vert et jaune"],
+["sch","Couleur du conducteur neutre ?","Bleu"],
+["sch","Que montre un schéma unifilaire ?","Plusieurs conducteurs représentés par un seul trait"],
+["ve","Que signifie IRVE ?","Infrastructure de recharge pour véhicules électriques"],
+["ve","Quelle prise est le standard européen de recharge en courant alternatif ?","La prise Type 2"],
+["ve","Puissance d’une borne monophasée de 32 A ?","Environ 7,4 kW"],
+["ve","Quel mode de recharge pour une borne murale fixe ?","Le mode 3"],
+["ve","Que faut-il pour installer une borne de plus de 3,7 kW ?","Une qualification IRVE"],
+["ve","Quelle protection différentielle pour une borne de recharge ?","Type A avec détection 6 mA continu, ou type B"],
+["ve","Puissance d’une borne triphasée de 32 A ?","Environ 22 kW"],
+["pv","Que fait l’onduleur d’une installation photovoltaïque ?","Il transforme le courant continu en courant alternatif"],
+["pv","En quelle unité exprime-t-on la puissance d’une installation PV ?","En kilowatt-crête (kWc)"],
+["pv","Pourquoi un panneau PV reste dangereux disjoncteur coupé ?","Il produit une tension continue dès qu’il est éclairé"],
+["pv","Que deviennent les tensions de panneaux montés en série ?","Elles s’additionnent"],
+["pv","Quel appareil coupe le côté courant continu ?","L’interrupteur-sectionneur DC"],
+["pv","Meilleure orientation des panneaux en France ?","Plein sud, inclinés d’environ 30°"],
+["pv","Qu’est-ce que l’autoconsommation avec vente du surplus ?","On consomme sa production et on vend le reste au réseau"],
+["cha","Les 4 ordres d’un fil pilote « 4 ordres » ?","Confort, Éco, Hors-gel, Arrêt"],
+["cha","Quel signal sur le fil pilote donne l’ordre Éco ?","230 V en pleine alternance"],
+["cha","Que fait un radiateur si son fil pilote n’est pas raccordé ?","Il reste en Confort"],
+["cha","Rôle principal d’un gestionnaire d’énergie ?","Le délestage, pour ne pas dépasser la puissance souscrite"],
+["cha","Méthode 40 W/m³ : puissance pour une pièce de 50 m³ ?","2 000 W"],
+["cha","Que signifie un COP de 3 pour une PAC ?","1 kWh d’électricité donne 3 kWh de chaleur"],
+["cha","Dans quel volume de salle de bain poser un sèche-serviettes classe II ?","Volume 2 ou hors volumes"],
+["lois","Formule de la loi d’Ohm ?","U = R × I"],
+["lois","Formule de la puissance en monophasé (récepteur résistif) ?","P = U × I"],
+["lois","Courant absorbé par un appareil de 2 300 W sous 230 V ?","10 A"],
+["lois","Comment branche-t-on un voltmètre ?","En parallèle"],
+["lois","Comment branche-t-on un ampèremètre ?","En série"],
+["lois","Que vaut 1 kWh ?","1 000 W pendant une heure"],
+["lois","Unité de la résistance électrique ?","L’ohm (Ω)"],
+["nfc","Nombre maximal de prises sur un circuit 16 A en 1,5 mm² ?","8"],
+["nfc","Hauteur minimale de l’axe d’une prise 16 A au-dessus du sol fini ?","5 cm"],
+["nfc","Nombre minimal de prises dans un séjour de 30 m² ?","8 (1 par tranche de 4 m², au moins 5)"],
+["nfc","Que signifie GTL ?","Gaine technique logement"],
+["nfc","Section minimale du conducteur de terre en cuivre isolé ?","16 mm²"],
+["pro","Que signifie la lettre C dans « C16 » sur un disjoncteur ?","La courbe de déclenchement C (usage courant)"],
+["pro","Rôle du disjoncteur de branchement (AGCP) ?","Couper toute l’installation et limiter à la puissance souscrite"],
+["pro","Un interrupteur différentiel protège-t-il contre les surcharges ?","Non, il faut un disjoncteur pour cela"],
+["pro","Pourquoi choisit-on 30 mA pour protéger les personnes ?","Au-delà, le courant dans le corps peut provoquer une fibrillation cardiaque"],
+["pro","Que risque-t-on avec un disjoncteur 32 A sur un câble 1,5 mm² ?","Le câble n’est plus protégé : échauffement et risque d’incendie"],
+["sec","Qui délivre le titre d’habilitation électrique ?","L’employeur"],
+["sec","Que permet l’indice BR ?","Les interventions en basse tension : dépannage, raccordement, mesures"],
+["sec","Que signifie l’indice BC ?","Chargé de consignation"],
+["sec","Qu’est-ce qu’un contact direct ?","Un contact avec une partie active normalement sous tension"],
+["sec","Qu’est-ce qu’un contact indirect ?","Un contact avec une masse mise accidentellement sous tension"],
+["sec","Premier réflexe face à une personne électrisée ?","Couper le courant sans la toucher, puis alerter les secours (15, 18 ou 112)"],
+["epi","Que mesure un multimètre en position Ω ?","Une résistance"],
+["epi","Comment vérifie-t-on la continuité d’un conducteur ?","Hors tension, à l’ohmmètre ou en position continuité"],
+["epi","Avec quoi vérifie-t-on le déclenchement d’un différentiel ?","Le bouton test, puis un contrôleur d’installation"],
+["epi","Un détecteur de tension sans contact remplace-t-il la VAT ?","Non, seule la VAT avec un appareil adapté est valable"],
+["epi","Quelle catégorie de mesure pour un multimètre utilisé dans un tableau de logement ?","CAT III"],
+["sch","Que montre un schéma architectural ?","L’emplacement des appareils sur le plan du logement"],
+["sch","Repères des contacts de puissance d’un contacteur ?","1-2, 3-4, 5-6"],
+["sch","Repère d’un contact auxiliaire à ouverture (NF) ?","11-12 (terminaison 1-2)"],
+["sch","Quelle couleur peut avoir un conducteur de phase ?","Toute couleur sauf bleu et vert-jaune (souvent rouge, marron ou noir)"],
+["sch","Combien de navettes entre deux va-et-vient ?","2"],
+["ve","Qu’est-ce que le mode 2 de recharge ?","Câble avec boîtier de contrôle, branché sur une prise domestique"],
+["ve","Puissance de recharge typique sur une prise renforcée ?","Environ 3,2 kW (14 A)"],
+["ve","Pourquoi une borne a-t-elle toujours un circuit dédié ?","La recharge dure longtemps à forte puissance : risque de surcharge"],
+["ve","Différence entre un VE et un VHR ?","VE : 100 % électrique ; VHR : hybride rechargeable"],
+["ve","À quoi sert le pilotage de la recharge ?","Adapter la puissance de recharge pour ne pas dépasser l’abonnement"],
+["pv","Que signifie « Wc » ?","Watt-crête : puissance d’un panneau dans des conditions standard"],
+["pv","Panneaux montés en parallèle : qu’est-ce qui s’additionne ?","Les courants"],
+["pv","Rôle d’une batterie dans une installation PV ?","Stocker l’énergie produite pour l’utiliser plus tard"],
+["pv","Pourquoi un parafoudre côté courant continu ?","Protéger panneaux et onduleur contre les surtensions de foudre"],
+["pv","Production annuelle moyenne de 1 kWc en France ?","Environ 1 000 à 1 300 kWh selon la région"],
+["cha","Quel signal sur le fil pilote donne l’ordre Arrêt ?","Une demi-alternance positive"],
+["cha","Quel signal sur le fil pilote donne l’ordre Hors-gel ?","Une demi-alternance négative"],
+["cha","Différence entre inertie sèche et inertie fluide ?","Cœur solide (fonte, céramique…) ou fluide caloporteur"],
+["cha","Que ne faut-il jamais couper sur un plancher chauffant électrique ?","Le câble chauffant (seule la liaison froide se coupe)"],
+["cha","Comment chauffe un convecteur ?","Par convection naturelle de l’air"],
+["lois","Résistance d’un radiateur de 2 300 W sous 230 V ?","23 Ω"],
+["lois","Énergie consommée par un radiateur de 1 500 W pendant 4 h ?","6 kWh"],
+["lois","Unité de la puissance électrique ?","Le watt (W)"],
+["lois","Fréquence du réseau électrique en France ?","50 Hz"],
+["lois","Tension entre deux phases en réseau 230/400 V ?","400 V"]
+];
+
+{
+const KEY="champion-elec-eeb180";
+const NAMES=["Alex","Alexandre","Blandine","Christophe","Erik","Ethan","Géris","Haitem","Jean","Julien","Kévin","Kylan","Marco","Mathieu","Mickaël","Omar","Orgil","Quentin","Rayan","Swann","Vincent","Yahya","Hugo"];
+const TC=["#1f4fd1","#c3302b","#0f8a5f","#7b3fc4"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({nb:3,teams:[1,2,3].map(i=>({n:"Équipe "+i,m:[],s1:0,s2:0,s3:0})),el:NAMES.map(n=>({n,p:true})),used:[],q:null,buzz:null,out:[],ans:false,view:"eq",goal:9,tours1:6,qdur:30,m2:{order:[],i:0,th:null,k:0,taken:[],ok:0},fin:null,goal3:9,g3v2:1});
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}if(!S||!S.teams)S=fresh();if(!S.tours1)S.tours1=6;if(S.qdur!==10&&S.qdur!==30)S.qdur=30;if(!S.g3v2){S.goal3=9;S.g3v2=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");let tm=null,tLeft=40;
+const pick=th=>{let L=QB.map((q,i)=>i).filter(i=>!S.used.includes(i)&&(!th||QB[i][0]===th));if(!th){const left=k=>QB.filter((q,i)=>q[0]===k&&!S.used.includes(i)).length;const R=L.filter(i=>left(QB[i][0])>4);if(R.length)L=R;}if(!L.length)return null;const i=L[Math.floor(Math.random()*L.length)];S.used.push(i);return i};
+const carton=()=>{if(S.q==null)return `<div class="carton"><p class="q" style="margin:0">Prêts ?</p><p style="margin:6px 0 0;color:#c9d0ee">Appuyez sur « Question suivante ».</p></div>`;const q=QB[S.q];
+  return `<div class="carton"><span class="th">${esc(TH[q[0]])}</span><p class="q">${esc(q[1])}</p>${S.ans?`<p class="a">→ ${esc(q[2])}</p>`:""}</div>`};
+
+function vEq(){app.innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h2>Équipes</h2><div class="row"><span>Nombre d’équipes</span>${[2,3,4].map(n=>`<button class="btn${S.nb===n?" on":""}" data-nb="${n}">${n}</button>`).join("")}</div></div>
+  <p class="mu small">Cochez les présents, composez les équipes au hasard, puis renommez-les si vous voulez.</p>
+  <div class="studs">${S.el.map((e,i)=>`<label class="chip"><input type="checkbox" data-i="${i}" ${e.p?"checked":""}>${esc(e.n)}</label>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn gold" id="mk">🎲 Composer les équipes au hasard</button><button class="btn" id="go">Commencer la manche 1 →</button></div>
+  <div class="teams">${S.teams.map((t,i)=>`<div class="team" style="border-color:${TC[i]}"><input type="text" data-tn="${i}" value="${esc(t.n)}" style="width:100%;font-weight:700" aria-label="Nom de l’équipe ${i+1}"><p class="small" style="margin:8px 0 0">${t.m.length?t.m.map(esc).join(", "):'<span class="mu">Pas encore de membres</span>'}</p></div>`).join("")}</div>
+  <p class="small mu" style="margin-top:12px">${QB.length} questions sur 9 thèmes : ${Object.values(TH).join(", ")}.</p></div>`;
+  app.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>{const n=+b.dataset.nb;while(S.teams.length<n)S.teams.push({n:"Équipe "+(S.teams.length+1),m:[],s1:0,s2:0,s3:0});S.teams.length=n;S.nb=n;save();vEq()});
+  app.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{S.el[+c.dataset.i].p=c.checked;save()});
+  app.querySelectorAll("[data-tn]").forEach(c=>c.oninput=()=>{S.teams[+c.dataset.tn].n=c.value||("Équipe "+(+c.dataset.tn+1));save()});
+  app.querySelector("#mk").onclick=()=>{const L=mix(S.el.filter(e=>e.p).map(e=>e.n));S.teams.forEach(t=>t.m=[]);L.forEach((n,k)=>S.teams[k%S.nb].m.push(n));save();vEq()};
+  app.querySelector("#go").onclick=()=>show("m1");}
+
+let TK="tn1";
+let qT=null,qLeft=0,curRe=null;
+function stopQ(){clearInterval(qT);qT=null}
+function startQ(){stopQ();qLeft=S.qdur||30;qT=setInterval(()=>{qLeft--;const e=document.getElementById("qtm");if(e){e.textContent=qLeft>0?qLeft:"Temps écoulé !";e.classList.toggle("late",qLeft<=5)}if(qLeft<=0){stopQ();curRe&&curRe();try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=440;o.connect(g);g.connect(A.destination);g.gain.value=.15;o.start();o.stop(A.currentTime+.5)}catch(e){}}},1000)}
+function ranking(){const ids=S.teams.map((_,i)=>i),tot=i=>S.teams[i].s1+S.teams[i].s2;
+  if(S.fin){const f=S.fin.slice().sort((x,y)=>S.teams[y].s3-S.teams[x].s3||tot(y)-tot(x));const rest=ids.filter(i=>!S.fin.includes(i)).sort((x,y)=>tot(y)-tot(x));return f.concat(rest)}
+  return ids.sort((x,y)=>tot(y)-tot(x))}
+const TROPHY=`<svg viewBox="0 0 240 200" aria-hidden="true" style="width:min(240px,60vw);height:auto;display:block;margin:0 auto"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#c98f00"/></linearGradient></defs><ellipse cx="120" cy="190" rx="70" ry="8" fill="rgba(0,0,0,.18)"/><rect x="78" y="160" width="84" height="26" rx="4" fill="#121a45"/><rect x="92" y="146" width="56" height="16" rx="3" fill="url(#gd)"/><rect x="110" y="118" width="20" height="30" fill="url(#gd)"/><path d="M62 18h116v34c0 40-26 66-58 70-32-4-58-30-58-70z" fill="url(#gd)"/><path d="M62 30H36c0 34 16 50 34 52M178 30h26c0 34-16 50-34 52" fill="none" stroke="#f2b705" stroke-width="9" stroke-linecap="round"/><path d="M128 34l-24 40h18l-8 32 30-46h-18l10-26z" fill="#121a45"/><path d="M72 24h12v40c0 10 4 20 10 28-14-6-22-18-22-34z" fill="#fff" opacity=".35"/></svg>`;
+function confetti(){const c=document.getElementById("cf");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const x=c.getContext("2d"),W=c.width=c.clientWidth,H=c.height=c.clientHeight,cols=["#f2b705","#1f4fd1","#c3302b","#0f8a5f","#7b3fc4","#ffffff"];
+  const P=Array.from({length:180},()=>({x:Math.random()*W,y:-Math.random()*H,r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4}));
+  const t0=performance.now();(function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;if(p.y>H&&t-t0<4500){p.y=-10;p.x=Math.random()*W}x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t-t0<8000)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)}
+function vPod(){const r=ranking(),tot=i=>S.teams[i].s1+S.teams[i].s2;const pl=[r[1],r[0],r[2]],H=[150,210,110],M=["2","1","3"],C=["#c0c7d4","#f2b705","#d38a4a"];
+  app.innerHTML=`<div class="panel" style="position:relative;overflow:hidden;text-align:center"><canvas id="cf" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <h2 style="font-size:clamp(28px,4vw,40px)">Le podium</h2><p class="mu">${S.fin?"Vainqueur du face à face en tête, puis classement des manches 1 et 2.":"Classement des manches 1 et 2."}</p>${TROPHY}
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;max-width:760px;margin:10px auto 0">${pl.map((i,k)=>i==null?"<div></div>":`<div><b style="font:800 clamp(18px,2.6vw,26px) Rubik,Arial,sans-serif;color:${TC[i]}">${esc(S.teams[i].n)}</b><p class="small" style="margin:4px 0 8px">${S.teams[i].m.map(esc).join(", ")||"&nbsp;"}</p>
+   <div style="height:${H[k]}px;background:${C[k]};border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141a2e;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)"><span style="font:800 54px/1 Rubik,Arial,sans-serif">${M[k]}</span><span class="small" style="font-weight:700">${tot(i)} pts${S.fin&&S.fin.includes(i)?` · face à face ${S.teams[i].s3}`:""}</span></div></div>`).join("")}</div>
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn gold" id="cfb">🎉 Relancer les confettis</button></div></div>
+  ${r.length>3?`<div class="panel" style="margin-top:16px"><h3>Suite du classement</h3><table style="margin-top:6px">${r.slice(3).map((i,k)=>`<tr><td>${k+4}<sup>e</sup></td><td><b style="color:${TC[i]}">${esc(S.teams[i].n)}</b></td><td class="n">${tot(i)} pts</td></tr>`).join("")}</table></div>`:""}`;
+  app.querySelector("#cfb").onclick=confetti;setTimeout(confetti,200);}
+
+function winner(ids,key,goal){const tn=S[TK]||0;if(tn%ids.length!==0)return null;const top=Math.max(...ids.map(i=>S.teams[i][key]));if(top<goal)return null;const w=ids.filter(i=>S.teams[i][key]===top);return w.length===1?w[0]:null}
+function m1End(ids){const tn=S[TK]||0;if(tn<S.tours1*ids.length)return "";const r=ids.slice().sort((a,b)=>S.teams[b].s1-S.teams[a].s1);
+  return `<div class="panel win"><p class="mu">Fin de la manche 1 · ${S.tours1} questions par équipe</p><div class="big">${esc(S.teams[r[0]].n)}</div><p>${S.teams[r[0]].s1===S.teams[r[1]].s1?"Égalité en tête ! ":""}Classement : ${r.map(i=>esc(S.teams[i].n)+" "+S.teams[i].s1+" pt"+(S.teams[i].s1>1?"s":"")).join(" · ")}</p><button class="btn gold" id="nx2">Passer à la manche 2 →</button></div>`+pup(ids,"s1",null)}
+function turnPanel(ids,key,goal){if(key==="s1"){const e=m1End(ids);if(e)return e}const tn=S[TK]||0,w=key==="s1"?null:winner(ids,key,goal),cur=ids[tn%ids.length],tour=Math.floor(tn/ids.length)+1;
+  if(w!=null)return `<div class="panel win"><p class="mu">Bravo !</p><div class="big">${esc(S.teams[w].n)}</div><p>gagne avec ${S.teams[w][key]} points (objectif ${goal}).</p>${key==="s1"?`<button class="btn gold" id="nx2">Passer à la manche 2 →</button>`:`<button class="btn gold" id="pod">🏆 Voir le podium →</button>`}</div>`+pup(ids,key,null);
+  const tie=key!=="s1"&&tn%ids.length===0&&tn>0&&Math.max(...ids.map(i=>S.teams[i][key]))>=goal;
+  const asked=S.q!=null&&S.qt===cur&&S.qk===TK;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="color:${TC[cur]};font-size:24px">Question pour ${esc(S.teams[cur].n)}</h3><span class="mu">${key==="s1"?`Tour ${tour} / ${S.tours1}`:`Tour ${tour}${tie?" · égalité : tour supplémentaire":""}`}</span></div>`+
+  (asked?`<div class="row" style="justify-content:flex-end;margin-bottom:8px"><span class="mu small">Chrono</span><div class="timer${qLeft<=5?" late":""}" id="qtm">${qLeft>0?qLeft:"Temps écoulé !"}</div></div>`+carton():`<div class="carton"><p class="q" style="margin:0">${esc(S.teams[cur].n)}, êtes-vous prêts ?</p><p style="margin:6px 0 0;color:#c9d0ee">Appuyez sur « Afficher la question ».</p></div>`)+
+  `<div class="row" style="margin-top:12px">${asked?`<button class="btn ok" id="ok">✓ Bonne réponse (${qLeft>0?"+"+(S.qdur===10?3:1):"+0 : temps écoulé"})</button><button class="btn ko" id="ko">✗ Mauvaise réponse</button><button class="btn" id="sa">${S.ans?"🙈 Cacher la réponse":"👁 Afficher la réponse"}</button>`:`<button class="btn gold" id="nq">▶ Afficher la question</button><span class="mu small">Chrono par question :</span>${[10,30].map(d=>`<button class="btn${S.qdur===d?" on":""}" data-qd="${d}">${d} s · ${d===10?"3 pts":"1 pt"}</button>`).join("")}`}</div>
+  <p class="small mu">Chaque équipe répond à son tour, avec une question différente : aucune question ne sort deux fois. Bonne réponse dans le temps : 3 points avec le chrono de 10 s, 1 point avec celui de 30 s ; 0 point si le temps est écoulé. ${key==="s1"?`La manche se joue en ${S.tours1} tours : chaque équipe reçoit ${S.tours1} questions.`:`Le gagnant est désigné à la fin d’un tour complet, quand une équipe atteint ${goal} points ; en cas d’égalité, on joue un tour de plus.`}</p>`+pup(ids,key,cur)}
+function pup(ids,key,cur){return `<div class="pupitres">${ids.map(i=>`<div class="pup${cur===i?" buzz":""}" style="background:${TC[i]}${cur!=null&&cur!==i?";opacity:.55":""}"><b>${esc(S.teams[i].n)}</b><span class="sc">${S.teams[i][key]}</span><span class="small">${cur===i?"à vous !":"en attente"}</span></div>`).join("")}</div>`}
+function wireTurn(ids,key,goal,re){curRe=re;const cur=ids[(S[TK]||0)%ids.length];
+  const nq=app.querySelector("#nq");if(nq)nq.onclick=()=>{const i=pick();if(i==null){alertMsg();return}S.q=i;S.qt=cur;S.qk=TK;S.ans=false;save();startQ();re()};
+  const sa=app.querySelector("#sa");if(sa)sa.onclick=()=>{S.ans=!S.ans;save();re()};
+  const fin=g=>{const pts=qLeft>0?(S.qdur===10?3:1):0;stopQ();if(g)S.teams[cur][key]+=pts;S.ans=false;S.q=null;S[TK]=(S[TK]||0)+1;save();re()};
+  const ok=app.querySelector("#ok");if(ok)ok.onclick=()=>fin(true);const ko=app.querySelector("#ko");if(ko)ko.onclick=()=>fin(false);
+  const n2=app.querySelector("#nx2");if(n2)n2.onclick=()=>show("m2");const pd=app.querySelector("#pod");if(pd)pd.onclick=()=>show("pod");
+  app.querySelectorAll("[data-qd]").forEach(b=>b.onclick=()=>{S.qdur=+b.dataset.qd;save();re()});}
+function alertMsg(){const p=document.createElement("p");p.className="panel";p.textContent="Plus de questions disponibles : recommencez une partie pour les réutiliser.";app.prepend(p)}
+
+function vM1(){const ids=S.teams.map((_,i)=>i);TK="tn1";app.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Manche 1 · ${S.tours1} questions par équipe</h2><span class="mu">Chaque équipe à son tour</span></div>`+turnPanel(ids,"s1",S.goal);wireTurn(ids,"s1",S.goal,vM1)}
+
+function vM2(){const M=S.m2;if(!M.order.length){M.order=S.teams.map((_,i)=>i).sort((a,b)=>S.teams[b].s1-S.teams[a].s1);M.i=0;save()}
+  const done=M.i>=M.order.length,t=done?null:M.order[M.i];
+  let h=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Manche 2 · Quatre à la suite</h2><span class="mu">4 questions sur un thème, en 40 secondes</span></div>`;
+  if(done){h+=`<div class="panel win"><p class="mu">Fin de la manche 2</p><div class="big">Place au face à face</div><button class="btn gold" id="nx3">Manche 3 →</button></div>`}
+  else if(M.th==null){h+=`<div class="panel"><h3>${esc(S.teams[t].n)}, choisissez votre thème</h3><p class="small mu">L’équipe la mieux classée après la manche 1 choisit en premier, puis les suivantes dans l’ordre du classement. Un thème déjà pris n’est plus disponible.</p><div class="ths">${Object.entries(TH).map(([k,n])=>`<button class="btn" data-th="${k}" ${M.taken.includes(k)||QB.filter((q,i)=>q[0]===k&&!S.used.includes(i)).length<4?"disabled":""}>${esc(n)}</button>`).join("")}</div></div>`}
+  else{h+=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="color:${TC[t]}">${esc(S.teams[t].n)} · ${esc(TH[M.th])} · question ${Math.min(M.k+1,4)} / 4</h3><div class="row"><div class="timer${tLeft<=10?" late":""}" id="tm">${tLeft}</div><button class="btn gold" id="ts">${tm?"⏸":"▶ Chrono"}</button></div></div>`;
+    if(M.k<4&&tLeft>0)h+=carton()+`<div class="row" style="margin-top:12px"><button class="btn ok" id="g">✓ Bonne réponse</button><button class="btn ko" id="b">✗ Mauvaise / passe</button><button class="btn" id="sa">${S.ans?"🙈 Cacher":"👁 Réponse"}</button></div>`;
+    else h+=`<div class="panel win"><p class="mu">${tLeft<=0?"Temps écoulé !":"Série terminée"}</p><div class="big">${M.ok} / 4</div><button class="btn gold" id="nt">Équipe suivante →</button></div>`;}
+  h+=`<div class="pupitres">${S.teams.map((x,i)=>`<div class="pup" style="background:${TC[i]}"><b>${esc(x.n)}</b><span class="sc">${x.s1+x.s2}</span><span class="small">manche 1 : ${x.s1} · manche 2 : ${x.s2}</span></div>`).join("")}</div>`;
+  app.innerHTML=h;
+  app.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{M.th=b.dataset.th;M.taken.push(M.th);M.k=0;M.ok=0;tLeft=40;S.q=pick(M.th);S.ans=false;save();vM2()});
+  const nx=app.querySelector("#nx3");if(nx)nx.onclick=()=>show("m3");
+  const ts=app.querySelector("#ts");if(ts)ts.onclick=()=>{if(tm){clearInterval(tm);tm=null}else tm=setInterval(()=>{tLeft--;const e=document.getElementById("tm");if(e){e.textContent=tLeft;e.classList.toggle("late",tLeft<=10)}if(tLeft<=0){clearInterval(tm);tm=null;vM2()}},1000);vM2()};
+  const step=g=>{if(g){S.teams[t].s2++;M.ok++}M.k++;S.ans=false;if(M.k<4&&tLeft>0)S.q=pick(M.th);else{clearInterval(tm);tm=null}save();vM2()};
+  const g=app.querySelector("#g");if(g)g.onclick=()=>step(true);const b=app.querySelector("#b");if(b)b.onclick=()=>step(false);
+  const sa=app.querySelector("#sa");if(sa)sa.onclick=()=>{S.ans=!S.ans;save();vM2()};
+  const nt=app.querySelector("#nt");if(nt)nt.onclick=()=>{M.i++;M.th=null;M.k=0;S.q=null;tLeft=40;save();vM2()};}
+
+function vM3(){if(!S.fin){const r=S.teams.map((_,i)=>i).sort((a,b)=>(S.teams[b].s1+S.teams[b].s2)-(S.teams[a].s1+S.teams[a].s2));S.fin=r.slice(0,2);S.tn3=0;S.teams.forEach(t=>t.s3=0);save()}
+  const ids=S.fin;TK="tn3";app.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Manche 3 · Face à face</h2><span class="mu">${esc(S.teams[ids[0]].n)} contre ${esc(S.teams[ids[1]].n)} · objectif ${S.goal3} points</span></div>`+turnPanel(ids,"s3",S.goal3)+
+  `<div class="panel" style="margin-top:16px"><h3>Classement après deux manches</h3><table style="margin-top:6px"><tr><th>Équipe</th><th style="text-align:right">Manche 1</th><th style="text-align:right">Manche 2</th><th style="text-align:right">Total</th></tr>${S.teams.map((t,i)=>({t,i})).sort((a,b)=>(b.t.s1+b.t.s2)-(a.t.s1+a.t.s2)).map(({t,i})=>`<tr><td><b style="color:${TC[i]}">${esc(t.n)}</b>${ids.includes(i)?" · finaliste":""}</td><td class="n">${t.s1}</td><td class="n">${t.s2}</td><td class="n">${t.s1+t.s2}</td></tr>`).join("")}</table>
+  <button class="btn" id="rf" style="margin-top:10px">Recalculer les finalistes</button></div>`;
+  wireTurn(ids,"s3",S.goal3,vM3);app.querySelector("#rf").onclick=()=>{S.fin=null;save();vM3()};}
+
+function show(v){stopQ();S.view=v;if(v!=="m2"){clearInterval(tm);tm=null}save();document.querySelectorAll(".tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(v!=="m1"&&v!=="m3"){} 
+  ({eq:vEq,m1:vM1,m2:vM2,m3:vM3,pod:vPod})[v]();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+{const R=document.getElementById("restart");let t=0;R.onclick=()=>{if(!R.classList.contains("warn")){R.classList.add("warn");R.textContent="Confirmer : tout recommencer ?";clearTimeout(t);t=setTimeout(()=>{R.classList.remove("warn");R.textContent="↺ Recommencer du début"},4000);return}
+  clearTimeout(t);const el=S.el,teams=S.teams.map(x=>({n:x.n,m:x.m,s1:0,s2:0,s3:0}));S=fresh();S.el=el;S.teams=teams;S.nb=teams.length;save();R.classList.remove("warn");R.textContent="↺ Recommencer du début";show("eq")};}
+show(S.view||"eq");
+}
+
+</script>
+</body></html>
