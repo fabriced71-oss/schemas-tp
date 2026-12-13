@@ -440,44 +440,122 @@
    "items": [
     {
      "type": "Cours",
-     "titre": "Disjoncteurs et calibres"
+     "titre": "Habilitation BS – cours (jour 1) et passage (jour 2)",
+     "cours": [
+      "c_habbsprog",
+      "c_habbscours",
+      "c_habbsqcm",
+      "c_habbsdossier"
+     ]
     },
     {
      "type": "Cours",
-     "titre": "Interrupteurs différentiels 30 mA : types AC et A"
-    },
-    {
-     "type": "TP",
-     "titre": "Câblage d’un tableau 3 rangées"
-    },
-    {
-     "type": "Éval",
-     "titre": "TP noté : tableau"
-    },
-    {
-     "type": "Cours",
-     "titre": "Nouveau cours"
+     "titre": "Habilitation BR – cours (jours 1 et 2) et passage (jour 3)",
+     "cours": [
+      "c_habbrprog",
+      "c_habbrcours",
+      "c_habbreval",
+      "c_habbrexam",
+      "c_habbrdossier"
+     ]
     }
    ],
    "days": [
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_habbsprog",
+       "titre": "Habilitation BS – Programme de formation (2 jours)",
+       "fname": "Programme_Habilitation_BS_2_jours_3.pdf",
+       "ftype": "application/pdf",
+       "size": 107970,
+       "bundled": "habbsprog"
+      },
+      {
+       "id": "c_habbscours",
+       "titre": "Habilitation BS – Cours complet",
+       "fname": "Cours_Habilitation_BS_3.pdf",
+       "ftype": "application/pdf",
+       "size": 90742,
+       "bundled": "habbscours"
+      }
+     ],
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_habbsqcm",
+       "titre": "Habilitation BS – Évaluation théorique (sujet)",
+       "fname": "QCM_Examen_BS_3.pdf",
+       "ftype": "application/pdf",
+       "size": 92667,
+       "bundled": "habbsqcm"
+      },
+      {
+       "id": "c_habbsdossier",
+       "titre": "Habilitation BS – Dossier d’examen (formateur)",
+       "fname": "Dossier_Examen_Habilitation_BS_3.pdf",
+       "ftype": "application/pdf",
+       "size": 153372,
+       "bundled": "habbsdossier"
+      }
+     ],
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_habbrprog",
+       "titre": "Habilitation BR – Programme de formation (3 jours)",
+       "fname": "Programme_Habilitation_BR_3_jours_3.pdf",
+       "ftype": "application/pdf",
+       "size": 133037,
+       "bundled": "habbrprog"
+      },
+      {
+       "id": "c_habbrcours",
+       "titre": "Habilitation BR – Cours complet",
+       "fname": "Cours_Habilitation_BR_Complet_3.pdf",
+       "ftype": "application/pdf",
+       "size": 105007,
+       "bundled": "habbrcours"
+      }
+     ],
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_habbreval",
+       "titre": "Habilitation BR – Évaluation théorique n°1 (entraînement)",
+       "fname": "Evaluation_Theorique_Habilitation_BR_3.pdf",
+       "ftype": "application/pdf",
+       "size": 102279,
+       "bundled": "habbreval"
+      }
+     ],
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_habbrexam",
+       "titre": "Habilitation BR – Évaluation théorique (examen)",
+       "fname": "Examen_Theorique_BR_3.pdf",
+       "ftype": "application/pdf",
+       "size": 102687,
+       "bundled": "habbrexam"
+      },
+      {
+       "id": "c_habbrdossier",
+       "titre": "Habilitation BR – Dossier d’examen (formateur)",
+       "fname": "Dossier_Examen_Habilitation_BR_3.pdf",
+       "ftype": "application/pdf",
+       "size": 152443,
+       "bundled": "habbrdossier"
+      }
+     ],
      "fiches": []
     }
    ]
@@ -769,7 +847,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T21:39:58.267Z",
+ "updatedAt": "2026-12-13T21:52:22.924Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -783,7 +861,16 @@
   "c_horloge_s3",
   "c_anim_hp_s3",
   "c_courant_s2",
-  "c_chauffage_s5"
+  "c_chauffage_s5",
+  "c_habbsprog",
+  "c_habbscours",
+  "c_habbsqcm",
+  "c_habbsdossier",
+  "c_habbrprog",
+  "c_habbrcours",
+  "c_habbreval",
+  "c_habbrexam",
+  "c_habbrdossier"
  ],
  "tpInstalled": [
   "tp_s4_espace1",
