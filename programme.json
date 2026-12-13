@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T19:36:11.415Z",
+ "updatedAt": "2026-12-13T19:40:11.118Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -882,38 +882,6 @@
    "desc": "Cours, QCM de révision, jeux et examen blanc pour la préparation aux habilitations BS et BR (NF C 18-510). Sans identification, la progression reste sur le téléphone.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html",
    "vis": true
-  },
-  {
-   "id": "app_habrevbs",
-   "titre": "Habilitation BS – révisions QCM (non-électricien, intervention élémentaire)",
-   "type": "QCM",
-   "desc": "Révisions pour l’habilitation BS : QCM avec correction après chaque réponse, jeux et cours. Sans identification, la progression reste sur le téléphone.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#rev-BS",
-   "vis": true
-  },
-  {
-   "id": "app_habrevbr",
-   "titre": "Habilitation BR – révisions QCM (chargé d’intervention générale)",
-   "type": "QCM",
-   "desc": "Révisions pour l’habilitation BR : QCM avec correction après chaque réponse, jeux et cours. Sans identification, la progression reste sur le téléphone.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#rev-BR",
-   "vis": true
-  },
-  {
-   "id": "app_habexbs",
-   "titre": "Habilitation BS – examen blanc (non-électricien)",
-   "type": "Examen blanc",
-   "desc": "Examen blanc BS : 20 questions tirées au hasard, 30 minutes, réussite à 75 % et aucune faute éliminatoire. Sans identification, le résultat reste sur le téléphone.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam-BS",
-   "vis": true
-  },
-  {
-   "id": "app_habexbr",
-   "titre": "Habilitation BR – examen blanc (chargé d’intervention générale)",
-   "type": "Examen blanc",
-   "desc": "Examen blanc BR : 20 questions tirées au hasard, 30 minutes, réussite à 75 % et aucune faute éliminatoire. Sans identification, le résultat reste sur le téléphone.",
-   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam-BR",
-   "vis": true
   }
  ],
  "appsInstalled": [
@@ -933,5 +901,11 @@
   "app_habrevbr",
   "app_habexbs",
   "app_habexbr"
- ]
+ ],
+ "appRes": {
+  "app_habrevbs": {
+   "bar": 20,
+   "rows": {}
+  }
+ }
 }
