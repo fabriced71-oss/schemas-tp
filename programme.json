@@ -765,7 +765,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T19:15:55.634Z",
+ "updatedAt": "2026-12-13T19:30:47.087Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -890,6 +890,22 @@
    "desc": "20 questions tirées au hasard en 30 minutes, réussite à 75 % et aucune faute éliminatoire. Choisir BS ou BR en haut de la page.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#exam",
    "vis": true
+  },
+  {
+   "id": "app_habrevbs",
+   "titre": "Habilitation BS – révisions QCM (non-électricien, intervention élémentaire)",
+   "type": "QCM",
+   "desc": "Révisions pour l’habilitation BS : QCM avec correction après chaque réponse, jeux et cours. Sans identification, la progression reste sur le téléphone.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#rev-BS",
+   "vis": true
+  },
+  {
+   "id": "app_habrevbr",
+   "titre": "Habilitation BR – révisions QCM (chargé d’intervention générale)",
+   "type": "QCM",
+   "desc": "Révisions pour l’habilitation BR : QCM avec correction après chaque réponse, jeux et cours. Sans identification, la progression reste sur le téléphone.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#rev-BR",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -904,6 +920,8 @@
   "app_pannes",
   "app_champ",
   "app_habelec",
-  "app_habexam"
+  "app_habexam",
+  "app_habrevbs",
+  "app_habrevbr"
  ]
 }
