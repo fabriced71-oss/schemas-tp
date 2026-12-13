@@ -4830,9 +4830,10 @@ let LVAC=null;
 function lvAudio(){try{LVAC=LVAC||new (window.AudioContext||window.webkitAudioContext)();if(LVAC.state==="suspended")LVAC.resume();}catch(e){}}
 function lvBip(){try{lvAudio();[0,.25,.5].forEach(d=>{const o=LVAC.createOscillator(),g=LVAC.createGain();o.frequency.value=880;o.connect(g);g.connect(LVAC.destination);g.gain.setValueAtTime(.25,LVAC.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,LVAC.currentTime+d+.2);o.start(LVAC.currentTime+d);o.stop(LVAC.currentTime+d+.2);});}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}}
 function lvNotif(t,b){try{if(window.Notification&&Notification.permission==="granted"){const n=new Notification(t,{body:b,tag:t});n.onclick=()=>{window.focus();lvOpen();n.close();};}}catch(e){}}
-async function lvPoll(){let ok=0;
-  for(const T of LV_TOPICS){try{const r=await fetch("https://ntfy.sh/"+T.t+"/json?poll=1&since=12h",{cache:"no-store"});if(!r.ok)continue;ok++;
-    (await r.text()).split("\n").forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=="message")return;const d=JSON.parse(m.message);if(d&&d.v===1&&d.sid){d.app=d.app||T.app;LV.ev[m.id]=d;if(d.e==="fin"&&/^Examen blanc/.test(d.app))lvExSave(d);}}catch(e){}});}catch(e){}}
+async function lvPoll(){if(document.hidden&&LV.upd)return;if(Date.now()<(LV.back||0))return;let ok=0;
+  try{const r=await fetch("https://ntfy.sh/"+LV_TOPICS.map(T=>T.t).join(",")+"/json?poll=1&since=12h",{cache:"no-store"});
+    if(r.status===429){LV.back=Date.now()+90000;LV.err="Le service d’alertes est saturé (trop de demandes depuis ce réseau) : nouvel essai automatique dans 1 min 30.";LV.upd=Date.now();lvDraw();return;}
+    if(r.ok){ok=1;(await r.text()).split("\n").forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=="message")return;const T=LV_TOPICS.find(x=>x.t===m.topic)||{};const d=JSON.parse(m.message);if(d&&d.v===1&&d.sid){d.app=d.app||T.app;LV.ev[m.id]=d;if(d.e==="fin"&&/^Examen blanc/.test(d.app))lvExSave(d);}}catch(e){}});}}catch(e){}
   LV.err=ok?"":"Le service d’alertes ne répond pas ici : utilisez le lien « ouvrir la page de suivi en ligne » ci-dessous.";LV.upd=Date.now();lvDraw();}
 function lvStudents(){const st={};
   Object.values(LV.ev).filter(d=>d.t>=LV.since).sort((a,b)=>a.t-b.t).forEach(d=>{
@@ -4850,7 +4851,8 @@ function lvAlerts(L){const A=[];L.forEach(s=>{const n=(s.prenom+" "+s.nom).trim(
   if(s.aide)A.push({id:"a"+s.sid+s.aide.t,ic:"✋",t:n+" a besoin d’aide",b:s.app+(s.aide.p?" · page "+s.aide.p:""),at:s.aide.t});
   s.fr.forEach(f=>A.push({id:"f"+s.sid+f.t,ic:"🔒",t:n+" a quitté l’appli",b:s.app+" · "+(f.r||"sortie")+(f.q?" · question "+f.q:""),code:f.lk&&s.etat==="bloqué"?debCode(s.sid,f.lk):"",at:f.t}));});
   return A.sort((a,b)=>b.at-a.at);}
-function lvSet(on){LV.on=on;lvSave();clearInterval(LV.timer);LV.timer=null;if(on){lvPoll();LV.timer=setInterval(lvPoll,5000);}else lvDraw();}
+function lvSet(on){LV.on=on;lvSave();clearInterval(LV.timer);LV.timer=null;if(on){lvPoll();LV.timer=setInterval(lvPoll,15000);}else lvDraw();}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LV.on)lvPoll();});
 function lvDraw(){
   const L=lvStudents(),A=lvAlerts(L),neu=A.filter(a=>!LV.seen[a.id]),fresh=neu.filter(a=>!LV.known||!LV.known.has(a.id));
   if(LV.on&&LV.init&&fresh.length){lvBip();fresh.forEach(a=>lvNotif(a.ic+" "+a.t,a.b));}
