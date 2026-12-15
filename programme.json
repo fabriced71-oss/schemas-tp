@@ -445,7 +445,8 @@
       "c_habbsprog",
       "c_habbscours",
       "c_habbsqcm",
-      "c_habbsdossier"
+      "c_habbsdossier",
+      "c_habbsdiapo"
      ]
     },
     {
@@ -456,7 +457,8 @@
       "c_habbrcours",
       "c_habbreval",
       "c_habbrexam",
-      "c_habbrdossier"
+      "c_habbrdossier",
+      "c_habbrdiapo"
      ]
     }
    ],
@@ -478,6 +480,11 @@
        "ftype": "application/pdf",
        "size": 90742,
        "bundled": "habbscours"
+      },
+      {
+       "id": "c_habbsdiapo",
+       "titre": "Habilitation BS – diaporama du cours (37 diapositives)",
+       "link": "https://claude.ai/artifact/WEp1CPizTkos2Bo47igW2f"
       }
      ],
      "fiches": []
@@ -520,6 +527,11 @@
        "ftype": "application/pdf",
        "size": 105007,
        "bundled": "habbrcours"
+      },
+      {
+       "id": "c_habbrdiapo",
+       "titre": "Habilitation BR – diaporama du cours (37 diapositives)",
+       "link": "https://claude.ai/artifact/1HT1CuWbxsxw7rHh4qFGQo"
       }
      ],
      "fiches": []
@@ -847,7 +859,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-13T21:52:22.924Z",
+ "updatedAt": "2026-12-15T07:32:57.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -870,7 +882,9 @@
   "c_habbrcours",
   "c_habbreval",
   "c_habbrexam",
-  "c_habbrdossier"
+  "c_habbrdossier",
+  "c_habbsdiapo",
+  "c_habbrdiapo"
  ],
  "tpInstalled": [
   "tp_s4_espace1",
