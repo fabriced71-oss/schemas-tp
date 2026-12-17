@@ -4842,7 +4842,7 @@ function lvNotif(t,b){try{if(window.Notification&&Notification.permission==="gra
 async function lvPoll(){if(document.hidden&&LV.upd)return;if(Date.now()<(LV.back||0))return;let ok=0;
   try{const r=await fetch("https://ntfy.sh/"+LV_TOPICS.map(T=>T.t).join(",")+"/json?poll=1&since=12h",{cache:"no-store"});
     if(r.status===429){LV.back=Date.now()+90000;LV.err="Le service d’alertes est saturé (trop de demandes depuis ce réseau) : nouvel essai automatique dans 1 min 30.";LV.upd=Date.now();lvDraw();return;}
-    if(r.ok){ok=1;(await r.text()).split("\n").forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=="message")return;const T=LV_TOPICS.find(x=>x.t===m.topic)||{};const d=JSON.parse(m.message);if(d&&d.v===1&&d.sid){d.app=d.app||T.app;LV.ev[m.id]=d;if(d.e==="fin"&&/^Examen blanc/.test(d.app))lvExSave(d);}}catch(e){}});}}catch(e){}
+    if(r.ok){ok=1;(await r.text()).split("\n").forEach(l=>{if(!l.trim())return;try{const m=JSON.parse(l);if(m.event!=="message")return;const T=LV_TOPICS.find(x=>x.t===m.topic)||{};const d=JSON.parse(m.message);if(d&&d.v===1&&d.sid){d.app=d.app||T.app;LV.ev[m.id]=d;if(d.e==="fin"&&/^Examen blanc/.test(d.app)&&d.t>=LV.since)lvExSave(d);}}catch(e){}});}}catch(e){}
   LV.err=ok?"":"Le service d’alertes ne répond pas ici : utilisez le lien « ouvrir la page de suivi en ligne » ci-dessous.";LV.upd=Date.now();lvDraw();}
 function lvStudents(){const st={};
   Object.values(LV.ev).filter(d=>d.t>=LV.since).sort((a,b)=>a.t-b.t).forEach(d=>{
@@ -4874,7 +4874,7 @@ function lvDraw(){
   C.innerHTML=`<header><h2>🔔 Suivi en direct des élèves</h2><span class="spacer"></span><button class="btn" id="lvX">Fermer</button></header>
   <div class="body">
    <div class="lvst ${LV.on?"on":""}"><b>${LV.on?"● Suivi actif":"○ Suivi arrêté"}</b><span>${LV.on?(LV.err?esc(LV.err):LV.upd?"mis à jour à "+new Date(LV.upd).toLocaleTimeString("fr-FR"):"connexion…"):"Démarrez le suivi pour recevoir les alertes des élèves."}</span></div>
-   <div class="aprow"><button class="btn ${LV.on?"":"primary"}" id="lvOn">${LV.on?"⏸ Arrêter le suivi":"▶ Démarrer le suivi"}</button><button class="btn" id="lvSnd">🔔 Activer le son et les notifications</button><button class="btn" id="lvNew" title="Masque les élèves déjà affichés">🧹 Nouvelle séance</button>${L.some(lvCanRst)?`<button class="btn" id="lvRstAll" style="${LV.rsAll?"background:#c62828;color:#fff;border-color:#c62828":""}" title="Remet à zéro le téléphone de tous les élèves de la liste (QCM anti-fraude et examens blancs) : ils reviennent à l’écran de connexion">${LV.rsAll?"⚠️ Confirmer : tout remettre à zéro ?":"↺ Tout remettre à zéro"}</button>`:""}${neu.length?`<button class="btn" id="lvAll">✓ Tout marquer comme vu</button>`:""}</div>
+   <div class="aprow"><button class="btn ${LV.on?"":"primary"}" id="lvOn">${LV.on?"⏸ Arrêter le suivi":"▶ Démarrer le suivi"}</button><button class="btn" id="lvSnd">🔔 Activer le son et les notifications</button><button class="btn" id="lvNew" title="Masque les élèves déjà affichés">🧹 Nouvelle séance</button><button class="btn" id="lvRstAll" style="${LV.rsAll?"background:#c62828;color:#fff;border-color:#c62828":""}" title="Efface tout de ton côté : élèves, alertes et résultats des QCM et examens blancs (pense à exporter les résultats avant). Les téléphones des élèves reçoivent aussi l’ordre de revenir à l’écran de connexion.">${LV.rsAll?"⚠️ Confirmer : tout effacer ?":"↺ Tout remettre à zéro"}</button>${neu.length?`<button class="btn" id="lvAll">✓ Tout marquer comme vu</button>`:""}</div>
    <div class="hint" id="lvSndOk"></div>
    <p class="hint">📱 Suivi aussi sur téléphone ou dans un autre onglet : <a href="https://eidf-applis.netlify.app/suivi.html" target="_blank" rel="noopener"><b>ouvrir la page de suivi en ligne</b></a></p>
    <h3>Alertes</h3>${A.length?`<div class="lval">${A.map(a=>`<div class="lva${LV.seen[a.id]?" vu":""}"><span class="ic">${a.ic}</span><div><b>${esc(a.t)}</b><small>${esc(a.b)} · ${lvH(a.at)}</small>${a.code?`<span class="lvcode">🔑 Code de déblocage : <b>${a.code}</b></span>`:""}</div>${LV.seen[a.id]?"<em>vu</em>":`<button class="btn" data-lvok="${esc(a.id)}">✓ Vu</button>`}</div>`).join("")}</div>`:`<p class="hint">Aucune alerte pour l’instant.</p>`}
@@ -4892,7 +4892,9 @@ function lvDraw(){
     if(LV.rs[sid]!=="arm"){LV.rs[sid]="arm";lvDraw();setTimeout(()=>{if(LV.rs[sid]==="arm"){delete LV.rs[sid];lvDraw();}},5000);return;}
     lvRst([{sid,app:b.dataset.app}]);});
   if($("#lvRstAll"))$("#lvRstAll").onclick=()=>{if(!LV.rsAll){LV.rsAll=1;lvDraw();setTimeout(()=>{if(LV.rsAll){LV.rsAll=0;lvDraw();}},5000);return;}
-    LV.rsAll=0;lvRst(lvStudents().filter(lvCanRst).map(s=>({sid:s.sid,app:s.app})));};}
+    LV.rsAll=0;const L2=lvStudents().filter(lvCanRst).map(s=>({sid:s.sid,app:s.app}));
+    LV.since=Date.now();LV.seen={};LV.rs={};lvSave();try{localStorage.removeItem(LVX_K)}catch(e){}lvDraw();toast("Suivi remis à zéro");
+    if(L2.length)lvRst(L2);};}
 /* remise à zéro à distance (un élève ou tous) */
 function lvCanRst(s){return (s.app==="QCM anti-fraude"||/^Examen blanc/.test(s.app||""))&&!s.reinit;}
 async function lvRst(list){LV.rs=LV.rs||{};list.forEach(x=>LV.rs[x.sid]="envoi");lvDraw();
