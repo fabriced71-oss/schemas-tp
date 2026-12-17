@@ -1395,9 +1395,18 @@ function exStart(){
       const fa=(log||[]).filter(l=>l.k!==l.it.a).map(l=>[String(l.it.q).replace(/<[^>]*>/g,"").slice(0,95),l.it.x?1:0]);
       XS.fin={score,total:20,pct,res:(pass?"Admis":"Ajourné")+(elim?" ("+elim+" faute(s) éliminatoire(s))":""),fa,sent:false};xsave();exSendFin();setTimeout(()=>{const z=document.getElementById("exsent");if(z&&XS.fin&&XS.fin.sent)z.textContent="✔ Résultat transmis au formateur.";},1500);}});
 }
+/* remise à zéro à distance par le formateur (bouton ↺ Reset du suivi des élèves) */
+let exES=null;
+function exListen(){if(exES||!XS.id||!window.EventSource)return;
+  try{exES=new EventSource("https://ntfy.sh/"+EX.topic+"/sse?since=2h");
+    exES.onmessage=ev=>{try{const m=JSON.parse(ev.data);const d=JSON.parse(m.message);
+      if(d&&d.e==="cmd_reset"&&XS.id&&d.to===XS.id.sid&&d.k===exCode(d.to,"reset"+d.t)){exPost("reinit",{par:"formateur"});try{exES.close()}catch(e){}
+        setTimeout(()=>{try{localStorage.removeItem(EX.K)}catch(e){}location.reload();},900);}}catch(e){}};}catch(e){}}
 function exBoot(){
   document.body.classList.add("examonly");const m=$("#main");
   if(!XS.id){exLogin(m);return;}
+  exListen();
+  {const hl=/#(BS|BR)/i.exec(location.hash||"");if(hl&&!XS.run&&XS.lvl!==hl[1].toUpperCase()){XS.lvl=hl[1].toUpperCase();xsave();}}
   EX.lvl=XS.lvl||exLevel();if(!EX.lvl){exLogin(m);return;}
   if(XS.run&&!EX.live){ // rechargement en cours d'examen : bloqué
     if(!XS.lock){const lk=rnd(6);XS.lock={lk,q:EX.q,r:"rechargement de la page"};xsave();exPost("fraude",{r:"rechargement de la page",q:0,lk});}
