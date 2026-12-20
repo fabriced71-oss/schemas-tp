@@ -446,7 +446,8 @@
       "c_habbscours",
       "c_habbsqcm",
       "c_habbsdossier",
-      "c_habbsdiapo"
+      "c_habbsdiapo",
+      "c_hab_appli_bs"
      ]
     },
     {
@@ -458,7 +459,8 @@
       "c_habbreval",
       "c_habbrexam",
       "c_habbrdossier",
-      "c_habbrdiapo"
+      "c_habbrdiapo",
+      "c_hab_appli_br"
      ]
     }
    ],
@@ -485,6 +487,11 @@
        "id": "c_habbsdiapo",
        "titre": "Habilitation BS – diaporama du cours (37 diapositives)",
        "link": "https://claude.ai/artifact/WEp1CPizTkos2Bo47igW2f"
+      },
+      {
+       "id": "c_hab_appli_bs",
+       "titre": "📱 Application Habilitation électrique – BS (cours, révisions, examen blanc)",
+       "link": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#BS"
       }
      ],
      "fiches": []
@@ -532,6 +539,11 @@
        "id": "c_habbrdiapo",
        "titre": "Habilitation BR – diaporama du cours (37 diapositives)",
        "link": "https://claude.ai/artifact/1HT1CuWbxsxw7rHh4qFGQo"
+      },
+      {
+       "id": "c_hab_appli_br",
+       "titre": "📱 Application Habilitation électrique – BR (cours, révisions, examen blanc)",
+       "link": "https://fabriced71-oss.github.io/schemas-tp/applis/habilitation-electrique.html#BR"
       }
      ],
      "fiches": []
@@ -859,7 +871,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-15T07:32:57.000Z",
+ "updatedAt": "2026-12-20T20:30:40.592Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -884,7 +896,9 @@
   "c_habbrexam",
   "c_habbrdossier",
   "c_habbsdiapo",
-  "c_habbrdiapo"
+  "c_habbrdiapo",
+  "c_hab_appli_bs",
+  "c_hab_appli_br"
  ],
  "tpInstalled": [
   "tp_s4_espace1",
