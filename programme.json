@@ -37,7 +37,8 @@
     },
     {
      "type": "Cours",
-     "titre": "Nouveau cours"
+     "titre": "Les conduits et gaines électriques – diaporama",
+     "cours": "gs1slid"
     }
    ],
    "days": [
@@ -929,7 +930,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-21T22:44:12.587Z",
+ "updatedAt": "2026-12-21T22:44:33.917Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
