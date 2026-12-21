@@ -34,6 +34,10 @@
       "gs1slid",
       "gs1cour"
      ]
+    },
+    {
+     "type": "Cours",
+     "titre": "Nouveau cours"
     }
    ],
    "days": [
@@ -925,7 +929,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-21T22:22:29.000Z",
+ "updatedAt": "2026-12-21T22:44:12.587Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
