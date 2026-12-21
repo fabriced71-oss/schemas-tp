@@ -22,6 +22,14 @@
      "type": "Cours",
      "titre": "Les principes de base de l’électricité",
      "cours": "c_principes_s1"
+    },
+    {
+     "type": "Cours",
+     "titre": "Les conduits et gaines électriques",
+     "cours": [
+      "gs1slid",
+      "gs1cour"
+     ]
     }
    ],
    "days": [
@@ -74,7 +82,24 @@
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "gs1slid",
+       "titre": "Les conduits et gaines électriques – diaporama",
+       "fname": "Les conduits et gaines électriques – diaporama.pdf",
+       "ftype": "application/pdf",
+       "size": 398419,
+       "gpath": "cours/S1/gs1slid-Les_conduits_et_gaines_electriques_diaporama.pdf"
+      },
+      {
+       "id": "gs1cour",
+       "titre": "Les conduits et gaines électriques – cours écrit",
+       "fname": "Les conduits et gaines électriques – cours.pdf",
+       "ftype": "application/pdf",
+       "size": 158822,
+       "gpath": "cours/S1/gs1cour-Les_conduits_et_gaines_electriques_cours.pdf"
+      }
+     ],
      "fiches": []
     },
     {
