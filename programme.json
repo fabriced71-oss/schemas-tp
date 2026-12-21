@@ -26,6 +26,14 @@
     {
      "type": "Cours",
      "titre": "Nouveau cours"
+    },
+    {
+     "type": "Cours",
+     "titre": "Les conduits et gaines électriques",
+     "cours": [
+      "gs1slid",
+      "gs1cour"
+     ]
     }
    ],
    "days": [
@@ -78,7 +86,24 @@
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "gs1slid",
+       "titre": "Les conduits et gaines électriques – diaporama",
+       "fname": "Les conduits et gaines électriques – diaporama.pdf",
+       "ftype": "application/pdf",
+       "size": 398419,
+       "gpath": "cours/S1/gs1slid-Les_conduits_et_gaines_electriques_diaporama.pdf"
+      },
+      {
+       "id": "gs1cour",
+       "titre": "Les conduits et gaines électriques – cours écrit",
+       "fname": "Les conduits et gaines électriques – cours.pdf",
+       "ftype": "application/pdf",
+       "size": 158822,
+       "gpath": "cours/S1/gs1cour-Les_conduits_et_gaines_electriques_cours.pdf"
+      }
+     ],
      "fiches": []
     },
     {
@@ -593,6 +618,14 @@
    "items": [
     {
      "type": "Cours",
+     "titre": "La VMC (ventilation mécanique contrôlée)",
+     "cours": [
+      "vmcslid",
+      "vmccour"
+     ]
+    },
+    {
+     "type": "Cours",
      "titre": "Passer du schéma de câblage au plan unifilaire"
     },
     {
@@ -606,7 +639,24 @@
    ],
    "days": [
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "vmcslid",
+       "titre": "La VMC – diaporama",
+       "fname": "La VMC – diaporama.pdf",
+       "ftype": "application/pdf",
+       "size": 4697874,
+       "gpath": "cours/S7/vmcslid-La_VMC_diaporama.pdf"
+      },
+      {
+       "id": "vmccour",
+       "titre": "La VMC – cours écrit",
+       "fname": "La VMC – cours.pdf",
+       "ftype": "application/pdf",
+       "size": 5271082,
+       "gpath": "cours/S7/vmccour-La_VMC_cours.pdf"
+      }
+     ],
      "fiches": []
     },
     {
@@ -875,7 +925,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-21T22:00:58.725Z",
+ "updatedAt": "2026-12-21T22:22:29.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
