@@ -2,7 +2,7 @@
  "id": "y50zz5mt",
  "titre": "Gâteaux usines  TP auto/maintien",
  "semaine": 5,
- "updatedAt": "2026-12-22T12:51:53.871Z",
+ "updatedAt": "2026-12-22T14:33:56.416Z",
  "els": [],
  "tab": [],
  "fond": true,
@@ -819,12 +819,129 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "uxin4zqx",
+   "02lba9t5"
+  ],
+  [
+   "y3oh8f93",
+   "fkbv2aoa"
+  ],
+  [
+   "bdbw7d8a",
+   "lyz74ymn"
+  ],
+  [
+   "0059pcjo",
+   "3peivxaw"
+  ],
+  [
+   "hlkx9j5w",
+   "fu4p2hsi"
+  ],
+  [
+   "568xt5xk",
+   "4wksj1km"
+  ],
+  [
+   "qoguj9ly",
+   "nqqsciba"
+  ],
+  [
+   "k07b6fxi",
+   "oddzc9v7"
+  ],
+  [
+   "s3dk4zyb",
+   "t2ffd34e"
+  ],
+  [
+   "368ocbqw",
+   "s5bas3jo"
+  ],
+  [
+   "wp1yz0j8",
+   "hzzonox3"
+  ],
+  [
+   "9c14r03q"
+  ]
+ ],
+ "binomesAt": "2026-12-22T14:33:30.688Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
- "challenge": null,
+ "defis": [
+  [
+   [
+    "0059pcjo",
+    "3peivxaw"
+   ],
+   [
+    "568xt5xk",
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "s3dk4zyb",
+    "t2ffd34e"
+   ],
+   [
+    "k07b6fxi",
+    "oddzc9v7"
+   ]
+  ],
+  [
+   [
+    "y3oh8f93",
+    "fkbv2aoa"
+   ],
+   [
+    "9c14r03q"
+   ]
+  ],
+  [
+   [
+    "wp1yz0j8",
+    "hzzonox3"
+   ],
+   [
+    "qoguj9ly",
+    "nqqsciba"
+   ]
+  ],
+  [
+   [
+    "368ocbqw",
+    "s5bas3jo"
+   ],
+   [
+    "uxin4zqx",
+    "02lba9t5"
+   ]
+  ],
+  [
+   [
+    "hlkx9j5w",
+    "fu4p2hsi"
+   ],
+   [
+    "bdbw7d8a",
+    "lyz74ymn"
+   ]
+  ]
+ ],
+ "defisAt": "2026-12-22T14:33:36.412Z",
+ "challenge": {
+  "cfg": {
+   "p": 6,
+   "e": 0,
+   "t": 14,
+   "dur": 20
+  },
+  "res": {},
+  "start": {}
+ },
  "animCfg": null,
  "sx": null
 }
