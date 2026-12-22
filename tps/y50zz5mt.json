@@ -2,19 +2,35 @@
  "id": "y50zz5mt",
  "titre": "Gâteaux usines ",
  "semaine": 5,
- "updatedAt": "2026-12-22T10:04:20.725Z",
+ "updatedAt": "2026-12-22T10:17:31.596Z",
  "els": [],
  "tab": [],
  "fond": true,
- "tp": null,
+ "tp": {
+  "formation": "EEB180",
+  "duree": "4 h",
+  "date": "",
+  "objectif": "<ul><li>Lire et exploiter un schéma électrique.</li><li>Réaliser le câblage d’une installation conformément au schéma et à la NF C 15-100.</li><li>Effectuer les vérifications et les essais avant la mise en service.</li></ul>",
+  "situation": "<p>Dans le cadre de la rénovation d’un logement, votre responsable vous confie la réalisation de l’installation décrite par le schéma en annexe. Vous travaillez en autonomie sur la platine d’atelier.</p>",
+  "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Arrêt d'urgence à clé NF</td><td>AU1</td></tr><tr><td class=\"n\">2</td><td>Bobine</td><td>KA1, KA2</td></tr><tr><td class=\"n\">1</td><td>BP NF</td><td>S1</td></tr><tr><td class=\"n\">2</td><td>BP NO</td><td>S2, S3</td></tr><tr><td class=\"n\">4</td><td>Voyant</td><td>H1, H2, H3, H4</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+  "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : signalisation par le voyant H1, H2, H3 et H4.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+  "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (12 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>",
+  "evaluation": "<table class=\"t\"><tr><th>Critère</th><th class=\"n\">Barème</th><th class=\"n\">Note</th></tr>\n      <tr><td>Respect du schéma et des repères</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Qualité du câblage (dénudage, serrage, rangement)</td><td class=\"n\">/ 5</td><td></td></tr>\n      <tr><td>Respect des couleurs et des sections</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><td>Sécurité et comportement au poste</td><td class=\"n\">/ 4</td><td></td></tr>\n      <tr><td>Vérifications, essais et fonctionnement</td><td class=\"n\">/ 3</td><td></td></tr>\n      <tr><th>Total</th><th class=\"n\">/ 20</th><th></th></tr></table>",
+  "edited": false,
+  "gen": {
+   "materiel": "<table class=\"t\"><tr><th class=\"n\">Qté</th><th>Désignation</th><th>Repères sur le schéma</th></tr><tr><td class=\"n\">1</td><td>Inter. différentiel bipolaire</td><td>I1</td></tr><tr><td class=\"n\">1</td><td>Disjoncteur bipolaire</td><td>D1</td></tr><tr><td class=\"n\">1</td><td>Arrêt d'urgence à clé NF</td><td>AU1</td></tr><tr><td class=\"n\">2</td><td>Bobine</td><td>KA1, KA2</td></tr><tr><td class=\"n\">1</td><td>BP NF</td><td>S1</td></tr><tr><td class=\"n\">2</td><td>BP NO</td><td>S2, S3</td></tr><tr><td class=\"n\">4</td><td>Voyant</td><td>H1, H2, H3, H4</td></tr></table>\n    <p>Conducteurs H07V-U / H07V-R : phase (rouge), embouts de câblage, goulotte, colliers, étiquettes de repérage.</p>",
+   "travail": "<p>À partir du schéma fourni en annexe, vous devez :</p><ol>\n    <li>Identifier chaque organe du schéma et vérifier le matériel mis à disposition.</li>\n    <li>Réaliser le câblage : signalisation par le voyant H1, H2, H3 et H4.</li><li>Réaliser le câblage : protection des personnes par l’interrupteur différentiel 30 mA I1, départs protégés par D1.</li>\n    <li>Repérer les conducteurs et les appareils conformément au schéma.</li>\n    <li>Effectuer les vérifications hors tension : continuité des conducteurs (dont le PE), absence de court-circuit, isolement.</li>\n    <li>Faire valider le câblage par le formateur, puis réaliser les essais de fonctionnement en sa présence.</li>\n    <li>Remettre le poste de travail en ordre et ranger l’outillage.</li></ol>",
+   "contraintes": "<p class=\"warn\"><b>Sécurité :</b> travail exclusivement hors tension. Aucune mise sous tension sans l’accord et la présence du formateur. Port des EPI obligatoire.</p>\n    <ul><li>Respecter le schéma et les repères (12 organes à câbler).</li>\n    <li>Couleurs normalisées : phase en rouge (ou marron/noir), neutre en bleu, conducteur de protection en vert/jaune, retours en violet ou orange.</li>\n    <li>Sections et protections selon la NF C 15-100 :</li></ul>\n    <ul><li>Qualité : dénudage à la bonne longueur, pas de cuivre apparent, serrage correct des bornes, conducteurs rangés en goulotte.</li>\n    <li>Durée : voir l’en-tête. Toute modification du schéma doit être validée par le formateur.</li></ul>"
+  }
+ },
  "uni": [],
  "multi": [
   {
    "id": "m22x2rvf",
    "k": "comp",
    "type": "M_au_cle_nc",
-   "cx": 160,
-   "cy": 129.72916666666666,
+   "cx": 198.80701754385967,
+   "cy": 164.57291666666666,
    "w": 60,
    "rot": 270,
    "label": "AU1",
@@ -46,8 +62,8 @@
    "id": "i2gq2pkw",
    "k": "comp",
    "type": "M_bp_nc",
-   "cx": 214.80701754385964,
-   "cy": 272.65870098039215,
+   "cx": 294,
+   "cy": 264.6298076923077,
    "w": 34,
    "rot": 0,
    "label": "S1",
@@ -57,7 +73,7 @@
    "id": "u4mexxy6",
    "k": "comp",
    "type": "M_bp_no",
-   "cx": 401,
+   "cx": 466.5,
    "cy": 273.1011351909185,
    "w": 40,
    "rot": 0,
@@ -68,7 +84,7 @@
    "id": "5gvc62iw",
    "k": "comp",
    "type": "M_bp_no",
-   "cx": 561,
+   "cx": 626.5,
    "cy": 272.65870098039215,
    "w": 40,
    "rot": 0,
@@ -162,6 +178,104 @@
    "rot": 0,
    "label": "KA1",
    "showLabel": true
+  },
+  {
+   "id": "fiofhwt3",
+   "k": "comp",
+   "type": "M_diff2",
+   "cx": 60,
+   "cy": 129.72916666666666,
+   "w": 83,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "9yqax5qu",
+   "k": "comp",
+   "type": "M_disj2",
+   "cx": 52.5,
+   "cy": 253.4190705128205,
+   "w": 68,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "kiy62590",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     70,
+     310
+    ],
+    [
+     145,
+     310
+    ],
+    [
+     145,
+     150
+    ],
+    [
+     160,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "98buyfor",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     240,
+     150
+    ],
+    [
+     635,
+     150
+    ],
+    [
+     635,
+     225
+    ]
+   ]
+  },
+  {
+   "id": "rklao7rd",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     295,
+     220
+    ],
+    [
+     295,
+     150
+    ]
+   ]
+  },
+  {
+   "id": "evhfe78u",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     470,
+     230
+    ],
+    [
+     470,
+     150
+    ]
+   ]
   }
  ],
  "cart": true,
