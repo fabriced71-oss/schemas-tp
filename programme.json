@@ -930,7 +930,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T06:53:23.591Z",
+ "updatedAt": "2026-12-23T07:03:32.819Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -1082,6 +1082,14 @@
    "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à résoudre en 30 minutes (consignation, câblage, calculs, protections, coupure, différentiel). Bilan par pièce à montrer au formateur.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/maison-sans-courant.html",
    "vis": true
+  },
+  {
+   "id": "app_vmcpanne",
+   "titre": "Jeu de dépannage « VMC en panne »",
+   "type": "Autre",
+   "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à trouver en 30 minutes (2 en simple flux, 2 en double flux, 2 en VMI), avec consignation. Pannes tirées au hasard. Bilan à montrer au formateur.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/vmc-en-panne.html",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -1103,7 +1111,8 @@
   "app_habexbr",
   "app_hexidbs",
   "app_hexidbr",
-  "app_maison"
+  "app_maison",
+  "app_vmcpanne"
  ],
  "appRes": {
   "app_habrevbs": {
