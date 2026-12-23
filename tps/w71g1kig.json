@@ -2,7 +2,7 @@
  "id": "w71g1kig",
  "titre": "Enedis ",
  "semaine": 5,
- "updatedAt": "2026-12-23T09:59:14.885Z",
+ "updatedAt": "2026-12-23T10:02:29.706Z",
  "els": [
   {
    "id": "r0ftobcj",
@@ -35,6 +35,72 @@
    "w": 62,
    "rot": 0,
    "label": "DB1",
+   "showLabel": true
+  },
+  {
+   "id": "mhidoyw3",
+   "k": "comp",
+   "type": "I2",
+   "cx": 460,
+   "cy": 215,
+   "w": 80,
+   "rot": 0,
+   "label": "I1",
+   "showLabel": true
+  },
+  {
+   "id": "9v65tepu",
+   "k": "comp",
+   "type": "D2",
+   "cx": 515,
+   "cy": 215,
+   "w": 40,
+   "rot": 0,
+   "label": "D1",
+   "showLabel": true
+  },
+  {
+   "id": "me03ms1n",
+   "k": "comp",
+   "type": "D2",
+   "cx": 555,
+   "cy": 223.8301158301158,
+   "w": 40,
+   "rot": 0,
+   "label": "D2",
+   "showLabel": true
+  },
+  {
+   "id": "4d41m566",
+   "k": "comp",
+   "type": "D2",
+   "cx": 600,
+   "cy": 225,
+   "w": 40,
+   "rot": 0,
+   "label": "D3",
+   "showLabel": true
+  },
+  {
+   "id": "5ghm7r8c",
+   "k": "comp",
+   "type": "D2",
+   "cx": 645,
+   "cy": 225,
+   "w": 40,
+   "rot": 0,
+   "label": "D4",
+   "showLabel": true
+  },
+  {
+   "id": "0wry0ys5",
+   "k": "comp",
+   "type": "D2",
+   "cx": 700,
+   "cy": 220,
+   "w": 40,
+   "rot": 0,
+   "label": "D5",
    "showLabel": true
   }
  ],
