@@ -16,6 +16,8 @@ button.go{background:var(--deep);color:#fff;font-weight:800;min-height:56px;padd
 button:focus-visible,input:focus-visible,select:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 input,select{font:16px Lexend,Arial,sans-serif;min-height:48px;width:100%;padding:10px 12px;border:2px solid #8d8650;border-radius:10px;background:#fff;color:#1c2317}
 label{display:grid;gap:5px;font-weight:600}
+#verrou{position:fixed;inset:0;z-index:50;background:#5c0b14;color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}#verrou>div{display:grid;gap:16px;width:min(420px,100%)}#verrou .go{background:#fff;color:#5c0b14}#verrou button:not(.go){background:#8f2a35;color:#fff}#vmsg{min-height:1.5em;font-weight:600}
+.moi{outline:3px solid currentColor;outline-offset:-3px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <style>
@@ -117,9 +119,9 @@ const best=()=>B.length?`<div><h3>Mes meilleurs temps</h3><table><tbody>${[...B]
 const bilan=()=>`<div><h3>Mon bilan</h3><table><tbody>${S.j.map(j=>`<tr><td><b>${Y[j.y].n}</b><br>${j.ok?Y[j.y].f[j.f].n:'Pas terminé'}</td><td>${j.ok?j.er?pl(j.er,'erreur'):'Juste du premier coup':''}${j.ok?`<br>${pl(j.log.length,'contrôle')}`:''}${j.hint?'<br>Avec indice':''}${j.sec?`<br><b>Sécurité : ${pl(j.sec,'faute')}</b>`:''}</td></tr>`).join('')}</tbody></table></div>`;
 function home(){
  $('#job').hidden=true;$('#home').hidden=false;street();const ok=S?S.j.filter(j=>j.ok).length:0;let h;
- if(!S)h=`<p>Six clients vous appellent. Contrôlez leur VMC, trouvez la panne et choisissez la bonne réparation en 30 minutes.</p><div class="duo"><label for="pre">Prénom<input id="pre" maxlength="24" autocomplete="off" value="${esc(cfg.pre)}"></label><label for="nom">Nom<input id="nom" maxlength="24" autocomplete="off" value="${esc(cfg.nom)}"></label></div><button class="go" data-a="start">Commencer la tournée</button><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><p class="small">Un contrôle prend 10 secondes. Une réponse fausse en coûte 30, un indice ou une faute de sécurité 1 minute. Le chrono continue même si vous quittez la page.</p>${best()}`;
- else if(S.st==='end')h=`<h2>Tournée terminée</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${S.free?'Six pannes réparées, après la fin du chrono.':`Six pannes réparées en <b>${mmss(S.used/1e3)}</b>, pénalités comprises.`}</p>${bilan()}<p>Montrez cet écran à votre formateur.</p>${best()}<button class="go" data-a="new">Rejouer avec d’autres pannes</button>`;
- else if(S.st==='late')h=`<h2>Temps écoulé</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${pl(ok,'panne')} sur 6. Vous pouvez finir sans chrono, mais ce temps ne comptera pas.</p>${bilan()}<button class="go" data-a="free">Finir sans chrono</button><button data-a="new">Recommencer</button>`;
+ if(!S)h=`<p>Six clients vous appellent. Contrôlez leur VMC, trouvez la panne et choisissez la bonne réparation en 30 minutes.</p><div class="duo"><label for="pre">Prénom<input id="pre" maxlength="24" autocomplete="off" value="${esc(cfg.pre)}"></label><label for="nom">Nom<input id="nom" maxlength="24" autocomplete="off" value="${esc(cfg.nom)}"></label></div><button class="go" data-a="start">Commencer la tournée</button><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><p class="small">Un contrôle prend 10 secondes. Une réponse fausse en coûte 30, un indice ou une faute de sécurité 1 minute.</p><p class="small"><b>Si vous quittez le jeu, il se bloque</b> et votre formateur est prévenu. Votre prénom, l’initiale de votre nom et votre résultat lui sont transmis et apparaissent dans le classement.</p>${best()}`;
+ else if(S.st==='end')h=`<h2>Tournée terminée</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${S.free?'Six pannes réparées, après la fin du chrono.':`Six pannes réparées en <b>${mmss(S.used/1e3)}</b>, pénalités comprises.`}</p>${S.free?'':podium()}${bilan()}${best()}<button class="go" data-a="new">Rejouer avec d’autres pannes</button>`;
+ else if(S.st==='late')h=`<h2>Temps écoulé</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${pl(ok,'panne')} sur 6. Vous pouvez finir sans chrono, mais ce temps ne comptera pas.</p>${podium()}${bilan()}<button class="go" data-a="free">Finir sans chrono</button><button data-a="new">Recommencer</button>`;
  else h=`<h2>${ok} sur 6 réparées</h2><p>Choisissez un appel. L’ordre est libre.</p><div class="calls">${S.j.map((j,i)=>`<button data-a="open" data-v="${i}" class="${j.ok?'ok':''}"><span>${Y[j.y].n}, client ${i%2+1}</span><span>${j.ok?'Réparée':j.log.length?'En cours':'En attente'}</span></button>`).join('')}</div><button data-a="${quit?'new':'ask'}">${quit?'Confirmer l’abandon':'Abandonner la partie'}</button>`;
  $('#side').innerHTML=h;time();save()}
 /* schémas */
@@ -134,9 +136,9 @@ function job(){const j=S.j[cur],y=Y[j.y],f=y.f[j.f];$('#home').hidden=true;const
  e.innerHTML=`<div class="row"><button data-a="back">Retour</button><b>${y.n}</b></div><div class="box"><p class="small">Le client</p><p class="say">«\u00a0${f.c}\u00a0»</p></div><div class="cols"><div class="box plan">${plan(j)}<p class="small">Bleu : air neuf. Orange : air vicié.</p></div><div class="box"><h3>1. Contrôler</h3><div class="pow ${j.on?'':'off'}"><b>${j.on?'Installation en service':'Installation consignée'}</b>${j.ok?'':`<button data-a="pow">${j.on?'Consigner':'Remettre en service'}</button>`}</div><ul class="pts" ${j.ok?'inert':''}>${y.p.map((p,i)=>`<li><button data-a="see" data-v="${i}" class="${j.log.includes(i)?'vu':''}"><b>${i+1}</b><span>${p[0]}${j.log.includes(i)?`<i>${read(j,i)}</i>`:''}</span></button></li>`).join('')}</ul></div></div><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><div class="box"><h3>2. Conclure</h3><div ${j.ok?'inert':''} style="display:grid;gap:12px"><fieldset><legend>Cause de la panne</legend>${y.f.map((x,i)=>`<label><input type="radio" name="c" id="c${i}" data-f="c" value="${i}" ${j.c===String(i)?'checked':''}>${x.n}</label>`).join('')}</fieldset><fieldset><legend>Réparation</legend>${j.ro.map(i=>`<label><input type="radio" name="r" id="r${i}" data-f="r" value="${i}" ${j.r===String(i)?'checked':''}>${f.r[i]}</label>`).join('')}</fieldset></div>${j.ok?`<div class="good"><b>Panne réparée</b><p>${f.e}</p></div><button class="go" data-a="${S.st==='end'?'back':nx<0?'back':'open'}" data-v="${nx}">${nx<0?'Voir mon bilan':'Client suivant'}</button>`:`${j.hint?`<p><b>Indice :</b> contrôlez de près « ${y.p[f.k][0]} ».</p>`:''}<div class="row"><button class="go" data-a="check">Valider</button>${j.hint?'':'<button data-a="hint">Indice (1 minute)</button>'}</div>`}</div>`;time();save()}
 const pen=s=>{if(S.st==='play'){S.ms-=s*1e3;S.used+=s*1e3}},say=(m,b)=>{fb=m;bad=!!b};
 const time=()=>{const t=$('#time');t.hidden=!S||S.st!=='play';if(t.hidden)return;const s=Math.max(0,Math.ceil(S.ms/1e3));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('low',s<180)};
-setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(!S||S.st!=='play')return;S.ms-=d;S.used+=d;if(S.ms<=0){S.st='late';cur=-1;home();return}time();if(n%5000<d)save()},250);
+setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(!S||S.st!=='play')return;S.ms-=d;S.used+=d;if(S.ms<=0){S.st='late';fini(null);cur=-1;home();return}time();if(n%5000<d)save()},250);
 const top0=()=>scrollTo(0,0),show=()=>{if(fb)$('#fb')?.scrollIntoView({block:'nearest'})};
-const A={start(){if(!cfg.pre.trim()||!cfg.nom.trim()){say('Écrivez votre prénom et votre nom.',1);home();return}say('');create();last=Date.now();home();top0()},
+const A={start(){if(!cfg.pre.trim()||!cfg.nom.trim()){say('Écrivez votre prénom et votre nom.',1);home();return}say('');create();debut();last=Date.now();home();top0()},
  ask(){quit=true;home()},new(){S=null;quit=false;cur=-1;say('');home();top0()},free(){S.st='free';S.free=1;home()},
  open(v){if(S.st==='late')return;cur=v;say('');quit=false;job();top0()},back(){cur=-1;say('');home();top0()},
  pow(){const j=S.j[cur];j.on=!j.on;say('');job()},
@@ -147,12 +149,48 @@ const A={start(){if(!cfg.pre.trim()||!cfg.nom.trim()){say('Écrivez votre préno
  hint(){S.j[cur].hint=true;pen(60);job()},
  check(){const j=S.j[cur];if(j.c===''||j.r===''){say('Choisissez une cause et une réparation.',1);job();show();return}
   if(!j.log.length){say('Faites au moins un contrôle avant de conclure.',1);job();show();return}
-  const c=j.c===String(j.f),r=j.r==='0';if(c&&r){j.ok=true;j.on=true;say('');if(S.j.every(x=>x.ok)){if(S.st==='play')B.push({d:S.d,s:S.used/1e3});S.st='end'}job()}
+  const c=j.c===String(j.f),r=j.r==='0';if(c&&r){j.ok=true;j.on=true;say('');if(S.j.every(x=>x.ok)){if(S.st==='play')B.push({d:S.d,s:S.used/1e3});const t=S.st==='play';S.st='end';if(t)fini(S.used/1e3)}job()}
   else{j.er++;pen(30);say((c?'La cause est juste, mais pas la réparation.':r?'La réparation est juste, mais pas la cause.':'Ni la cause ni la réparation ne sont bonnes.')+(S.st==='play'?' 30 secondes perdues.':''),1);job();show()}}};
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){A[b.dataset.a](b.dataset.v===undefined?undefined:+b.dataset.v);save()}});
 addEventListener('keydown',e=>{const g=e.target.closest?.('g[role=button]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.see(+g.dataset.v)}});
 addEventListener('input',e=>{const t=e.target;if(t.id==='pre')cfg.pre=t.value;if(t.id==='nom')cfg.nom=t.value;if(t.dataset.f)S.j[cur][t.dataset.f]=t.value;save()});
+const mesure=()=>({ok:S.j.filter(j=>j.ok).length,err:S.j.reduce((a,j)=>a+j.er,0),ind:S.j.filter(j=>j.hint).length,secu:S.j.reduce((a,j)=>a+j.sec,0)});
+/* ---------- suivi formateur, blocage à la sortie, classement ----------
+   Même protocole que « Suivi des élèves » de l'Atelier Schémas (messages ntfy gardés 12 h). */
+const GA='Jeu VMC en panne',TP='eidf-jeux-4b9e17c2d60a83f5',NT='https://ntfy.sh/';
+const h53=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const codeDe=(sid,lk)=>String(1000+h53('deb|eidf-deb-7c41b9|'+sid+'|'+lk)%9000);
+const alea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const qui=()=>({sid:S.sid,prenom:S.pre,nom:S.ini});
+const post=(e,x)=>fetch(NT+TP,{method:'POST',keepalive:true,body:JSON.stringify({v:1,e,...qui(),app:GA,t:Date.now(),...x})}).then(r=>r.ok,()=>false);
+const alerte=m=>fetch(NT+TP+'-alerte',{method:'POST',keepalive:true,body:`${S.pre} ${S.ini} (${GA}) : ${m}. Ouvrez le suivi des élèves.`}).catch(()=>{});
+let RK=null,rkT=0,finT=0,wl=null;
+const veille=async()=>{try{wl=await navigator.wakeLock?.request('screen')}catch(e){}};
+function debut(){cfg.sid=cfg.sid&&cfg.qui===cfg.pre.trim()+cfg.nom.trim()?cfg.sid:alea(10);cfg.qui=cfg.pre.trim()+cfg.nom.trim();
+ S.sid=cfg.sid;S.pre=cfg.pre.trim();S.ini=cfg.nom.trim()[0].toUpperCase()+'.';S.out=0;RK=null;post('debut');veille()}
+async function envoi(){if(!S?.fin||S.fin.ok)return;const F=S.fin;clearTimeout(finT);const ok=await post('fin',F.d);if(ok){F.ok=true;save()}else finT=setTimeout(envoi,9000);etat();if(ok)setTimeout(classe,1500)}
+const etat=()=>{const z=$('#envoi');if(z&&S?.fin)z.textContent=S.fin.ok?'Résultat transmis au formateur.':'Envoi du résultat… gardez cette page ouverte, avec du réseau.'};
+function fini(temps){fermer();S.lock=null;const m=mesure();S.fin={ok:false,d:{score:m.ok,total:6,temps,err:m.err,ind:m.ind,secu:m.secu,sorties:S.out||0,res:temps==null?'temps écoulé':mmss(temps)}};save();envoi();try{wl?.release()}catch(e){}}
+async function classe(){if(!S?.fin||Date.now()-rkT<3000)return;rkT=Date.now();const L={};let ok=false;
+ const met=d=>{if(d&&d.v===1&&d.e==='fin'&&d.app===GA&&typeof d.temps==='number'&&d.temps>0&&d.sid&&(!L[d.sid]||d.temps<L[d.sid].temps))L[d.sid]=d};
+ try{const r=await fetch(NT+TP+'/json?poll=1&since=12h',{cache:'no-store'});if(r.ok){ok=true;(await r.text()).split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message')met(JSON.parse(m.message))}catch(e){}})}}catch(e){}
+ if(!S?.fin)return;met({v:1,e:'fin',app:GA,...qui(),...S.fin.d});RK={ok,l:Object.values(L).sort((a,b)=>a.temps-b.temps)};const z=$('#podium');if(z)z.innerHTML=podHtml()}
+const podHtml=()=>{if(!RK)return '<p>Chargement du classement…</p>';const i=RK.l.findIndex(d=>d.sid===S.sid),ln=(d,k)=>`<tr${d.sid===S.sid?' class="moi"':''}><td><b>${k+1}</b></td><td>${esc(d.prenom)} ${esc(d.nom)}</td><td>${mmss(d.temps)}</td></tr>`;
+ return `${RK.l.length?`<table><tbody>${RK.l.slice(0,10).map(ln).join('')}${i>9?ln(RK.l[i],i):''}</tbody></table>`:'<p>Personne n’a encore fini dans les temps.</p>'}${RK.ok?'':'<p>Classement de la classe indisponible pour le moment. Vérifiez le réseau.</p>'}<button data-a="rank">Actualiser le classement</button>`};
+const podium=()=>{setTimeout(()=>{etat();if(!RK)classe()},0);return `<div><h3>Les 10 meilleurs du jour</h3><div id="podium" style="display:grid;gap:10px;margin-top:6px">${podHtml()}</div><p id="envoi" role="status" style="font-size:15px;margin-top:8px"></p></div>`};
+/* sortie du jeu : blocage jusqu'au code du formateur */
+function bloque(r){if(!S||S.st!=='play'||S.lock)return;S.lock={lk:alea(6),r};S.out=(S.out||0)+1;save();post('fraude',{r,lk:S.lock.lk});alerte('a quitté le jeu');verrou()}
+const fermer=()=>{$('#verrou')?.remove();$('main').inert=false};
+function verrou(){if(!S?.lock||S.st!=='play')return;fermer();$('main').inert=true;const o=document.createElement('div');o.id='verrou';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','vt');
+ o.innerHTML=`<div><h2 id="vt">Jeu bloqué</h2><p>Vous avez quitté le jeu. Votre formateur est prévenu : demandez-lui le code de déblocage. Le chrono continue.</p><label for="vcode">Code du formateur<input id="vcode" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="vmsg" role="status"></p><button class="go" data-a="deb">Débloquer</button><button data-a="dem">Demander le code</button></div>`;document.body.append(o);$('#vcode').focus()}
+Object.assign(A,{rank(){rkT=0;$('#podium').innerHTML='<p>Chargement du classement…</p>';classe()},
+ deb(){if($('#vcode').value.trim()===codeDe(S.sid,S.lock.lk)){S.lock=null;fermer();post('deblocage');veille()}else $('#vmsg').textContent='Code incorrect.'},
+ dem(){post('demande',{lk:S.lock.lk});alerte('demande le code de déblocage');$('[data-a=dem]').disabled=true;$('#vmsg').textContent='Demande envoyée à votre formateur.'}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bloque('sortie de la page');else if(S?.st==='play')veille()});
+addEventListener('pagehide',()=>bloque('sortie de la page'));
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='vcode')A.deb()});
+const reprise=()=>{if(S?.st==='play'){if(!S.sid){S=null;home();return}if(S.lock)verrou();else bloque('rechargement de la page')}else if(S?.fin&&!S.fin.ok)envoi()};
 const boot=d=>{let s=d&&d.cfg?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.cfg){S=s.S;B=s.B||[];cfg=s.cfg}last=Date.now();if(S&&S.st==='play'&&s.at){S.ms-=last-s.at;S.used+=last-s.at}if(S&&S.st!=='late'&&s.cur>=0){cur=s.cur;job()}else home()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B,cfg,cur,at:Date.now()}));hot?.ready?hot.ready(boot):boot(hot?.data??{});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B,cfg,cur,at:Date.now()}));const go=d=>{boot(d);reprise()};hot?.ready?hot.ready(go):go(hot?.data??{});
 }</script>
 </body></html>
