@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Chauffe-eau en panne</title>
+<meta name="claude:search" content="Jeu de dépannage individuel sur téléphone pour élèves plombiers : six appels de clients sur le chauffe-eau électrique, le groupe de sécurité et le réseau d’eau chaude, et le contacteur jour/nuit. L’élève contrôle sur un schéma, met en sécurité avant d’ouvrir, trouve la cause et choisit la réparation. Chrono de 30 minutes, classement.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#5cc3ee,#06283c);--ink:light-dark(#07202f,#e8f7ff);--card:light-dark(#fff,#0e3f5c);--soft:light-dark(#d8f1fc,#1a587c);--mut:light-dark(#1d4358,#b9dcee);--hot:#c2182b;--deep:light-dark(#0b3f66,#1f6fa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.08;text-wrap:balance}h1{font-size:clamp(30px,6vw,50px)}h2{font-size:clamp(25px,4.2vw,36px)}h3{font-size:20px;line-height:1.25}
+main{max-width:1080px;margin:auto;padding:clamp(16px,3vw,32px) max(16px,4vw) 48px}
+button{font:600 17px/1.25 Lexend,Arial,sans-serif;min-height:48px;padding:11px 18px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}
+button.go{background:var(--deep);color:#fff;font-weight:800;min-height:56px;padding:14px 26px}
+button:focus-visible,input:focus-visible,select:focus-visible,g[role=button]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+input,select{font:16px Lexend,Arial,sans-serif;min-height:48px;width:100%;padding:10px 12px;border:2px solid #4c89a8;border-radius:10px;background:#fff;color:#1c2317}
+label{display:grid;gap:5px;font-weight:600}
+#verrou{position:fixed;inset:0;z-index:50;background:#5c0b14;color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}#verrou>div{display:grid;gap:16px;width:min(420px,100%)}#verrou .go{background:#fff;color:#5c0b14}#verrou button:not(.go){background:#8f2a35;color:#fff}#vmsg{min-height:1.5em;font-weight:600}
+.moi{outline:3px solid currentColor;outline-offset:-3px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:flex;gap:10px 20px;align-items:center;margin-bottom:14px}.top h1{flex:1}
+.time{font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.time.low{color:var(--hot)}
+.home{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}.home svg{width:100%;display:block;border-radius:20px}
+.side{display:grid;gap:14px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:15px;color:var(--mut)}
+.calls{display:grid;gap:8px}.calls button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--card)}.calls .ok{background:var(--deep);color:#fff}
+@media(max-width:760px){.home{grid-template-columns:1fr;gap:14px}}
+</style>
+<div class="top"><h1>Chauffe-eau en panne</h1><div class="time" id="time" role="timer" hidden></div></div>
+<section class="home" id="home"><svg id="street" viewBox="0 0 600 350" role="img" aria-label="Un chauffe-eau, un groupe de sécurité et un contacteur jour/nuit"></svg><div class="side" id="side"></div></section>
+<style>
+#job{display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{background:var(--card);border-radius:20px;padding:clamp(14px,2.6vw,24px);display:grid;gap:14px}.say{font-size:19px;font-weight:600}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.plan svg{width:100%;display:block}
+.plan [role=button]{cursor:pointer}
+.pow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-radius:12px;padding:10px 14px;background:var(--hot);color:#fff}.pow.off{background:var(--deep)}.pow button{background:#fff;color:#1c2317}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pts button{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;align-items:center;padding:8px 12px}.pts b{width:30px;height:30px;border-radius:50%;display:grid;place-content:center;background:var(--card)}.pts .vu b{background:var(--deep);color:#fff}.pts span i{display:block;font-style:normal;font-weight:400;font-size:16px;margin-top:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend{font-weight:600;padding:0 0 6px}fieldset label{grid-template-columns:24px 1fr;gap:12px;align-items:center;font-weight:400;background:var(--soft);border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer}fieldset label:has(:checked){background:var(--deep);color:#fff}fieldset input{width:22px;height:22px;min-height:22px;padding:0;accent-color:var(--hot)}
+#fb{font-weight:600}#fb.bad{background:var(--hot);color:#fff;border-radius:12px;padding:10px 14px}#fb:empty{display:none}
+.good{background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+table{border-collapse:collapse;width:100%}td{text-align:left;padding:9px 8px;border-top:1px solid #4c89a8;vertical-align:top}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<section id="job" hidden></section>
+</main>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* point : [nom, état exigé (1 en service, 0 consigné, '' indifférent), relevé normal, x, y]
+   panne : n cause, c client, k point clé, m relevés modifiés, r réparation juste puis deux fausses, e explication */
+const Y=[
+{n:'Chauffe-eau électrique',p:[
+ ['Eau chaude au robinet',1,'Bien chaude, débit normal.',560,306],
+ ['Arrivée du courant au ballon (VAT)',1,'Le VAT signale la tension en heures creuses.',472,104],
+ ['Sécurité thermique',0,'Enclenchée.',546,104],
+ ['Thermostat',0,'Réglé vers 60 °C, il coupe bien à la bonne température.',472,154],
+ ['Résistance à l’ohmmètre',0,'24 Ω mesurés pour 2 200 W : correct.',546,154],
+ ['Isolement entre résistance et terre',0,'Correct, pas de défaut.',509,204],
+ ['Bride et dessous de cuve','','Secs, pas de rouille.',300,276],
+ ['Raccords et manchon diélectrique','','Manchon présent, raccords secs.',392,300],
+ ['Intérieur de la cuve et anode',0,'Peu de calcaire, anode encore épaisse.',300,110]],
+ f:[
+ {n:'Résistance coupée',c:'Je n’ai plus du tout d’eau chaude depuis hier.',k:4,m:{0:'Eau froide, débit normal.',4:'Résistance infinie (OL).'},r:['Vidanger, remplacer la résistance et son joint','Remplacer le groupe de sécurité','Augmenter le réglage du thermostat'],e:'Le courant arrive et le thermostat est bon, mais la résistance est coupée : OL à l’ohmmètre. Une 2 200 W en bon état fait environ 24 Ω (230² ÷ 2 200).'},
+ {n:'Thermostat resté collé',c:'L’eau était brûlante, et maintenant elle est froide.',k:3,m:{0:'Eau froide, débit normal.',2:'Déclenchée : elle a coupé le chauffage.',3:'Réglé vers 60 °C, mais son contact ne s’ouvre plus.'},r:['Remplacer le thermostat, puis contrôler la température','Réarmer la sécurité et repartir','Remplacer la cuve'],e:'Le thermostat n’a pas coupé, l’eau a surchauffé et la sécurité a joué son rôle. La réarmer sans changer le thermostat, c’est recommencer avec un risque de brûlure.'},
+ {n:'Résistance en défaut d’isolement',c:'Le différentiel saute dès que le ballon se met à chauffer.',k:5,m:{0:'Eau froide, débit normal.',1:'Rien : le différentiel a sauté.',5:'Défaut : le courant fuit vers la terre.'},r:['Vidanger, remplacer la résistance et son joint','Supprimer le fil de terre','Remplacer le thermostat'],e:'La gaine de la résistance est percée et l’eau touche la partie électrique. La terre et le différentiel protègent les personnes : on ne les supprime jamais.'},
+ {n:'Cuve entartrée',c:'J’ai de moins en moins d’eau chaude et le ballon crépite.',k:8,m:{0:'Chaude, mais elle s’épuise très vite.',8:'Plusieurs kilos de calcaire autour de la résistance.'},r:['Vidanger, détartrer, changer le joint et contrôler l’anode','Remplacer le contacteur jour/nuit','Régler le thermostat au maximum'],e:'Le calcaire prend la place de l’eau et isole la résistance. Chauffer plus fort accélère l’entartrage.'},
+ {n:'Joint de bride usé',c:'Ça goutte sous le ballon, juste au milieu.',k:6,m:{6:'L’eau perle autour de la bride. La cuve est saine.'},r:['Vidanger, remplacer le joint et resserrer les écrous en croix','Remplacer le chauffe-eau','Remplacer le groupe de sécurité'],e:'La fuite vient de la bride, pas de la cuve. Le joint se change à chaque démontage, et on serre en croix pour l’écraser régulièrement.'},
+ {n:'Cuve percée',c:'Il y a de l’eau rouillée par terre et la fuite grossit.',k:6,m:{0:'Chaude, un peu rousse.',6:'L’eau rouillée sort de l’habillage. La bride est sèche.',8:'Anode disparue, cuve attaquée par la rouille.'},r:['Couper l’eau et le courant, puis remplacer le chauffe-eau','Changer le joint de bride','Mettre de la pâte à joint sur la fuite'],e:'Une cuve percée ne se répare pas. L’anode s’use à la place de la cuve : quand elle a disparu, c’est la cuve qui rouille.'},
+ {n:'Manchon diélectrique absent',c:'Le raccord d’eau chaude, sous le ballon, est tout rouillé et il goutte.',k:7,m:{7:'Pas de manchon : le cuivre est vissé sur l’acier. Le raccord est rongé et goutte.'},r:['Poser un manchon diélectrique et refaire l’étanchéité','Resserrer le raccord plus fort','Remplacer la résistance'],e:'Cuivre et acier en contact dans l’eau forment une pile : l’acier est rongé. Le manchon diélectrique sépare les deux métaux.'},
+ {n:'Thermostat réglé trop bas',c:'L’eau n’est jamais assez chaude, même le matin.',k:3,m:{0:'Tiède, débit normal.',3:'Réglé sur 40 °C. Il coupe normalement.'},r:['Régler entre 55 et 60 °C et contrôler au robinet','Remplacer la résistance','Remplacer le ballon par un plus grand'],e:'Rien n’est cassé, c’est un réglage. Une eau stockée trop tiède favorise aussi les légionelles : on garde au moins 55 °C dans le ballon.'}]},
+{n:'Groupe de sécurité et réseau ECS',p:[
+ ['Pression au manomètre','','3 bar.',128,246],
+ ['Réducteur de pression','','En place, réglé sur 3 bar.',66,268],
+ ['Robinet d’arrêt du groupe','','Ouvert.',182,268],
+ ['Soupape et vidange du groupe','','Elle s’ouvre et se referme bien.',262,250],
+ ['Écoulement du groupe',1,'Quelques gouttes pendant la chauffe : c’est normal.',262,292],
+ ['Siphon et évacuation','','Dégagés, l’eau s’en va.',182,326],
+ ['Mitigeur thermostatique','','Réglé sur 50 °C, il répond bien.',398,196],
+ ['Mousseur de l’évier','','Propre.',566,222],
+ ['Clapets anti-retour de la douche','','Étanches : le tuyau d’eau froide reste froid.',566,132],
+ ['Eau chaude aux robinets',1,'Bien chaude, débit normal.',482,170],
+ ['Circulateur de bouclage',1,'Il tourne, le retour est chaud.',398,52]],
+ f:[
+ {n:'Groupe de sécurité entartré',c:'Le groupe coule tout le temps, même quand le ballon ne chauffe pas.',k:3,m:{3:'Elle ne se referme plus : le siège est entartré.',4:'Un filet d’eau continu, même sans chauffe.'},r:['Remplacer le groupe de sécurité','Boucher la sortie du groupe','Poser un réducteur de pression'],e:'La pression est bonne : c’est la soupape qui ne ferme plus. On ne bouche jamais un groupe, la cuve pourrait éclater. Le manœuvrer une fois par mois évite l’entartrage.'},
+ {n:'Pression du réseau trop forte',c:'Le groupe goutte toute la journée et ça cogne dans les tuyaux.',k:1,m:{0:'7 bar.',1:'Il n’y en a pas.',4:'Il coule souvent, même hors chauffe.'},r:['Poser un réducteur de pression réglé vers 3 bar','Remplacer le groupe de sécurité seul','Fermer un peu le robinet d’arrêt'],e:'Le groupe s’ouvre vers 7 bar : il fait son travail. La cause est la pression du réseau, à réduire dès qu’elle dépasse environ 5 bar.'},
+ {n:'Robinet d’arrêt du groupe fermé',c:'Depuis les travaux, plus une goutte d’eau chaude. L’eau froide marche.',k:2,m:{2:'Fermé.',4:'Rien ne coule.',9:'Aucun débit d’eau chaude.'},r:['Rouvrir le robinet, purger l’air, puis remettre le courant','Remplacer le mitigeur thermostatique','Remplacer la résistance'],e:'C’est l’eau froide qui pousse l’eau chaude hors du ballon. On vérifie que la cuve est pleine avant de remettre le courant, sinon la résistance grille.'},
+ {n:'Siphon du groupe bouché',c:'J’ai une flaque sous le ballon chaque matin.',k:5,m:{5:'Bouché par le calcaire, l’eau déborde.'},r:['Nettoyer le siphon et vérifier l’évacuation','Remplacer le chauffe-eau','Boucher la sortie du groupe'],e:'Les gouttes pendant la chauffe sont normales : l’eau se dilate. C’est leur évacuation qui est bouchée.'},
+ {n:'Mitigeur thermostatique bloqué',c:'La douche est tiède, alors que le ballon est très chaud.',k:6,m:{6:'Entartré : il sort 32 °C quel que soit le réglage.',9:'Tiède aux robinets, bien chaude avant le mitigeur.'},r:['Détartrer ou remplacer le mitigeur, puis contrôler la température','Augmenter le thermostat du ballon','Remplacer le groupe de sécurité'],e:'L’eau est chaude avant le mitigeur et tiède après : la panne est là. Il protège des brûlures, avec 50 °C maximum dans les pièces pour la toilette.'},
+ {n:'Clapet anti-retour de la douche usé',c:'L’eau froide arrive tiède et le ballon se vide trop vite.',k:8,m:{8:'L’eau chaude passe dans le tuyau d’eau froide, il est tiède.',9:'Chaude au début, puis elle s’épuise vite.'},r:['Remplacer les clapets anti-retour du mitigeur de douche','Remplacer la résistance','Augmenter la pression du réseau'],e:'Sans clapet étanche, l’eau chaude et l’eau froide se mélangent dans le mitigeur, même fermé.'},
+ {n:'Mousseur entartré',c:'Je n’ai plus qu’un filet d’eau à l’évier. Ailleurs, tout va bien.',k:7,m:{7:'Bouché par le calcaire.',9:'Bien chaude. Débit faible à l’évier seulement.'},r:['Démonter et détartrer le mousseur','Remplacer le groupe de sécurité','Poser un surpresseur'],e:'Un seul robinet est touché : la panne est à ce robinet, pas sur le réseau. On commence toujours par le plus simple.'},
+ {n:'Circulateur de bouclage bloqué',c:'Il faut attendre plusieurs minutes avant d’avoir de l’eau chaude à l’étage.',k:10,m:{9:'Froide longtemps, puis bien chaude.',10:'À l’arrêt, le retour est froid.'},r:['Débloquer ou remplacer le circulateur et purger la boucle','Remplacer le ballon par un plus grand','Remplacer le mitigeur thermostatique'],e:'La boucle fait tourner l’eau chaude pour qu’elle arrive tout de suite. Une boucle arrêtée refroidit, avec un risque de légionelles.'}]},
+{n:'Contacteur jour/nuit',p:[
+ ['Disjoncteur chauffe-eau 20 A','','Enclenché.',274,122],
+ ['Interrupteur différentiel','','Enclenché.',156,122],
+ ['Disjoncteur de commande 2 A','','Enclenché.',216,122],
+ ['Manette du contacteur','','Sur « Auto ».',342,98],
+ ['Enclenchement en heures creuses',1,'On entend un clac au début des heures creuses.',388,98],
+ ['Essai en marche forcée',1,'Le ballon se met à chauffer.',342,148],
+ ['Affichage du compteur','','Il passe en heures creuses aux horaires prévus.',56,150],
+ ['Aspect du contacteur et des bornes','','Propre, aucune trace de chaud.',388,148],
+ ['Arrivée du courant au ballon (VAT)',1,'Tension en heures creuses, rien en heures pleines.',440,286],
+ ['Raccordement dans le capot du ballon',0,'Fils bien serrés, terre raccordée.',522,226]],
+ f:[
+ {n:'Contacteur en panne, bobine coupée',c:'Plus d’eau chaude le matin. Si je force la manette, ça chauffe.',k:4,m:{4:'Aucun clac, alors que le compteur est en heures creuses.',8:'Rien en heures creuses. Tension si on force la manette.'},r:['Faire remplacer le contacteur par un électricien habilité','Remplacer la résistance du ballon','Remplacer le groupe de sécurité'],e:'La marche forcée fonctionne : le ballon est bon. Le compteur donne l’ordre, mais le contacteur ne se ferme plus tout seul.'},
+ {n:'Le compteur ne passe plus en heures creuses',c:'L’eau reste froide depuis qu’on a changé le compteur.',k:6,m:{4:'Aucun clac de toute la nuit.',6:'Il reste en heures pleines, même la nuit.',8:'Rien, même la nuit.'},r:['Faire contrôler le compteur et le contrat par le fournisseur ou le gestionnaire du réseau','Remplacer le contacteur','Remplacer le thermostat'],e:'Sans ordre du compteur, le contacteur attend. Le compteur appartient au gestionnaire du réseau : personne d’autre ne l’ouvre.'},
+ {n:'Contacts du contacteur collés',c:'Ma facture a augmenté et le ballon chauffe en pleine journée.',k:8,m:{4:'On n’entend plus rien : il reste enclenché toute la journée.',8:'Tension en permanence, même en heures pleines.'},r:['Faire remplacer le contacteur par un électricien habilité','Baisser le thermostat du ballon','Remplacer la résistance'],e:'La manette est sur Auto et le compteur est en heures pleines, mais le courant passe encore : les contacts sont soudés.'},
+ {n:'Manette restée sur Arrêt',c:'On rentre de vacances et il n’y a plus d’eau chaude.',k:3,m:{3:'Sur « O », arrêt.',4:'Aucun clac.',8:'Rien, même en heures creuses.'},r:['Remettre la manette sur Auto et prévenir du délai de chauffe','Remplacer le contacteur','Remplacer le ballon'],e:'Sur O, le contacteur ignore le compteur. On commence toujours par contrôler les réglages. Il faut une nuit pour retrouver un ballon chaud.'},
+ {n:'Fil abîmé qui touche la carcasse',c:'Le différentiel saute depuis que quelqu’un a remonté le capot du ballon.',k:9,m:{1:'Déclenché. Il ressaute quand le ballon doit chauffer.',5:'Le différentiel saute aussitôt.',8:'Rien : le différentiel a sauté.',9:'Un fil a été pincé par le capot, il touche la carcasse.'},r:['Mettre en sécurité, remplacer le fil et vérifier la terre','Enlever la terre pour que ça tienne','Remplacer le différentiel'],e:'Le fil pincé envoie le courant dans la carcasse, puis dans la terre, et le différentiel coupe. Sans la terre, c’est la personne qui toucherait le ballon qui serait en danger.'},
+ {n:'Borne desserrée dans le tableau',c:'Ça sent le chaud dans le tableau quand le ballon chauffe.',k:7,m:{5:'Le ballon chauffe, mais l’odeur de chaud revient.',7:'Une borne est noircie et le plastique a fondu.'},r:['Couper et faire intervenir un électricien habilité','Resserrer la borne sous tension','Remplacer le disjoncteur par un 32 A'],e:'Un mauvais serrage chauffe et peut mettre le feu. On coupe tout de suite. Le travail dans le tableau revient à un électricien habilité.'},
+ {n:'Disjoncteur de commande déclenché',c:'Plus d’eau chaude depuis l’orage. La manette est bien sur Auto.',k:2,m:{2:'Déclenché. Il tient quand on le réenclenche.',4:'Aucun clac.',8:'Rien, même en heures creuses.'},r:['Le réenclencher une fois et contrôler. S’il ressaute, appeler un électricien','Le remplacer par un 20 A','Remplacer la résistance du ballon'],e:'Ce petit disjoncteur alimente la bobine du contacteur. S’il est coupé, le contacteur ne se ferme plus. On réenclenche une seule fois : s’il ressaute, il y a un défaut.'},
+ {n:'Fil sorti du bornier du ballon',c:'On m’a changé le thermostat la semaine dernière et l’eau est froide.',k:9,m:{5:'Le ballon ne chauffe pas.',9:'Le neutre est sorti du bornier.'},r:['Mettre en sécurité, rebrancher le fil et contrôler le serrage','Remplacer encore le thermostat','Faire remplacer le contacteur'],e:'Le courant arrive jusqu’au ballon mais ne passe pas dans la résistance. Après chaque intervention, on contrôle le serrage en tirant doucement sur les fils.'}]}];
+const KEY='chauffe-eau-en-panne-solo';let S=null,B=[],cfg={pre:'',nom:''},cur=-1,fb='',bad=false,last=Date.now(),quit=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,B,cfg,at:Date.now()}))}catch(e){}};
+function create(){const j=[0,1,2].flatMap(y=>shuf(Y[y].f.map((_,i)=>i)).slice(0,2).map(f=>({y,f,log:[],on:true,c:'',r:'',ro:shuf([0,1,2]),er:0,sec:0,hint:false,ok:false})));
+ S={who:cfg.pre.trim()+' '+cfg.nom.trim(),ms:18e5,used:0,st:'play',j,d:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}}
+const read=(j,i)=>Y[j.y].f[j.f].m[i]||Y[j.y].p[i][2];
+/* rue */
+const street=()=>{const N=['Chauffe-eau','Groupe et réseau','Jour/nuit'];$('#street').innerHTML=`<path d="M0 0h600v350H0z" fill="#f3f7f8"/><path d="M0 0h600v262H0z" fill="#e3d3bf"/><path d="M0 52h600M0 104h600M0 156h600M0 208h600" stroke="#d3bfa6" stroke-width="3"/><path d="M0 262h600v88H0z" fill="#0b3f66"/>
+<rect x="60" y="24" width="112" height="196" rx="34" fill="#b7c3c9"/><rect x="52" y="18" width="112" height="196" rx="34" fill="#fff"/><path d="M140 30q14 8 14 30v110q0 26-14 34z" fill="#dfe7ea"/><path d="M80 60h54v26H80z" fill="#0b3f66" opacity=".12"/><circle cx="108" cy="176" r="14" fill="#c2182b"/><path d="M108 176l7-9" stroke="#fff" stroke-width="4"/><path d="M84 214v48" stroke="#2f7fd6" stroke-width="11"/><path d="M132 214v48" stroke="#d8261c" stroke-width="11"/>
+<path d="M300 20v60M300 150v40" stroke="#c98a3a" stroke-width="20"/><rect x="262" y="74" width="76" height="80" rx="12" fill="#d9a04a"/><path d="M322 78q12 6 12 20v36q0 12-12 18z" fill="#b57d2c"/><path d="M338 112h34" stroke="#b57d2c" stroke-width="16"/><rect x="366" y="88" width="30" height="48" rx="8" fill="#c2182b"/><path d="M262 112h-30" stroke="#b57d2c" stroke-width="16"/><rect x="206" y="94" width="30" height="36" rx="6" fill="#1d6fb8"/><path d="M276 190h48l-9 26h-30z" fill="#fff" stroke="#8fa2ab" stroke-width="4"/><path d="M300 216v14q0 16 16 16t16-14v-4" fill="none" stroke="#8fa2ab" stroke-width="9"/><path d="M300 164q9 13 0 18-9-5 0-18z" fill="#2f7fd6"/>
+<rect x="448" y="30" width="104" height="190" rx="10" fill="#b7c3c9"/><rect x="440" y="24" width="104" height="190" rx="10" fill="#fff"/><circle cx="468" cy="46" r="9" fill="#8fa2ab"/><circle cx="516" cy="46" r="9" fill="#8fa2ab"/><path d="M456 74h34v66h-34z" fill="#ffd84d"/><path d="M494 74h34v66h-34z" fill="#0b3f66"/><circle cx="473" cy="107" r="9" fill="#fff"/><path d="M512 97a11 11 0 1 0 6 18 10 10 0 0 1-6-18z" fill="#fff"/><rect x="480" y="150" width="24" height="42" rx="4" fill="#33474b"/><rect x="484" y="154" width="16" height="16" rx="3" fill="#c2182b"/>`+N.map((n,y)=>{const c=108+y*192,J=S?S.j.filter(j=>j.y===y):[],led=(q,x)=>`<circle cx="${x}" cy="322" r="11" fill="${J[q]?.ok?'#35c46a':'#e8374a'}" stroke="#fff" stroke-width="3"/>`;return `<text x="${c}" y="296" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="20" fill="#fff">${n}</text>${led(0,c-18)}${led(1,c+18)}`}).join('')};
+const mmss=s=>Math.floor(s/60)+' min '+String(Math.floor(s%60)).padStart(2,'0');
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const best=()=>B.length?`<div><h3>Mes meilleurs temps</h3><table><tbody>${[...B].sort((a,b)=>a.s-b.s).slice(0,5).map(x=>`<tr><td>${esc(x.d)}</td><td>${mmss(x.s)}</td></tr>`).join('')}</tbody></table></div>`:'';
+const bilan=()=>`<div><h3>Mon bilan</h3><table><tbody>${S.j.map(j=>`<tr><td><b>${Y[j.y].n}</b><br>${j.ok?Y[j.y].f[j.f].n:'Pas terminé'}</td><td>${j.ok?j.er?pl(j.er,'erreur'):'Juste du premier coup':''}${j.ok?`<br>${pl(j.log.length,'contrôle')}`:''}${j.hint?'<br>Avec indice':''}${j.sec?`<br><b>Sécurité : ${pl(j.sec,'faute')}</b>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+function home(){
+ $('#job').hidden=true;$('#home').hidden=false;street();const ok=S?S.j.filter(j=>j.ok).length:0;let h;
+ if(!S)h=`<p>Six clients vous appellent. Contrôlez leur chauffe-eau et leur réseau, trouvez la panne et choisissez la bonne réparation en 30 minutes.</p><div class="duo"><label for="pre">Prénom<input id="pre" maxlength="24" autocomplete="off" value="${esc(cfg.pre)}"></label><label for="nom">Nom<input id="nom" maxlength="24" autocomplete="off" value="${esc(cfg.nom)}"></label></div><button class="go" data-a="start">Commencer la tournée</button><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><p class="small">Un contrôle prend 10 secondes. Une réponse fausse en coûte 30, un indice ou une faute de sécurité 1 minute.</p><p class="small"><b>Si vous quittez le jeu, il se bloque</b> et votre formateur est prévenu. Votre prénom, l’initiale de votre nom et votre résultat lui sont transmis et apparaissent dans le classement.</p>${best()}`;
+ else if(S.st==='end')h=`<h2>Tournée terminée</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${S.free?'Six pannes réparées, après la fin du chrono.':`Six pannes réparées en <b>${mmss(S.used/1e3)}</b>, pénalités comprises.`}</p>${S.free?'':podium()}${bilan()}${best()}<button class="go" data-a="new">Rejouer avec d’autres pannes</button>`;
+ else if(S.st==='late')h=`<h2>Temps écoulé</h2><p><b>${esc(S.who)}</b>, le ${S.d}</p><p>${pl(ok,'panne')} sur 6. Vous pouvez finir sans chrono, mais ce temps ne comptera pas.</p>${podium()}${bilan()}<button class="go" data-a="free">Finir sans chrono</button><button data-a="new">Recommencer</button>`;
+ else h=`<h2>${ok} sur 6 réparées</h2><p>Choisissez un appel. L’ordre est libre.</p><div class="calls">${S.j.map((j,i)=>`<button data-a="open" data-v="${i}" class="${j.ok?'ok':''}"><span>${Y[j.y].n}, client ${i%2+1}</span><span>${j.ok?'Réparée':j.log.length?'En cours':'En attente'}</span></button>`).join('')}</div><button data-a="${quit?'new':'ask'}">${quit?'Confirmer l’abandon':'Abandonner la partie'}</button>`;
+ $('#side').innerHTML=h;time();save()}
+/* schémas */
+const CO='#2f7fd6',HO='#d8261c',GY='#8fa2ab',IN='#07202f';
+const w=(d,c,k=9)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k}" stroke-linejoin="round"/>`,tx=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}">${t}</text>`;
+const bx=(x,y,W,H,f)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="${f||'#eef3f5'}" stroke="${IN}" stroke-width="3"/>`;
+const tap=(x,y)=>`<path d="M${x-40} ${y}h36q10 0 10 10v12" fill="none" stroke="${GY}" stroke-width="11"/><path d="M${x-22} ${y-4}v-12M${x-32} ${y-18}h20" stroke="${GY}" stroke-width="7"/><path d="M${x+6} ${y+28}q7 10 0 14-7-4 0-14z" fill="${HO}"/>`;
+const mod=(x,t)=>bx(x,66,50,112,'#fff')+`<rect x="${x+17}" y="142" width="16" height="28" rx="3" fill="#33474b"/>`+tx(x+25,92,t);
+const NET=[
+ ()=>`<defs><linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58a75"/><stop offset=".6" stop-color="#f7c3a8"/><stop offset="1" stop-color="#8ecbf0"/></linearGradient></defs><rect x="186" y="14" width="228" height="256" rx="44" fill="#cfd9de" stroke="${IN}" stroke-width="3"/><rect x="202" y="30" width="196" height="224" rx="34" fill="url(#cv)" stroke="${IN}" stroke-width="2"/>`+w('M236 336V214',CO)+w('M364 336V48',HO)+w('M300 256V160M284 256V176H316V256','#5b4a3f',7)+w('M330 256V140',GY,12)+w('M364 334H510',HO)+w('M60 334H236',CO)+bx(262,254,76,14,GY)+w('M330 270H424V230','#5b6a70',3)+bx(436,58,146,176,'#fff')+tx(509,82,'Sous le capot')+tap(556,300)+tx(100,322,'Eau froide')+tx(470,322,'Eau chaude'),
+ ()=>w('M10 300H222V240',CO)+w('M150 300H222',CO)+w('M100 300V340H440V212H376',CO,7)+w('M440 340H592V108',CO,7)+w('M286 222V238H344V196H372',HO)+w('M424 196H508V108H540M508 196H540',HO,8)+w('M508 108V52H254V30','#e8837a',6)+'<rect x="190" y="26" width="128" height="196" rx="30" fill="#fff" stroke="#07202f" stroke-width="3"/>'+tx(254,130,'Ballon')+bx(44,284,44,32,'#d9a04a')+bx(202,250,40,40,'#d9a04a')+w('M222 290V312',GY,6)+'<path d="M204 310h36l-7 16h-22z" fill="#fff" stroke="#07202f" stroke-width="3"/>'+w('M222 326V346',GY,7)+'<circle cx="128" cy="276" r="2"/>'+w('M128 300V264','#33474b',4)+bx(374,176,50,40,'#d9a04a')+tx(400,166,'Mitigeur')+bx(372,34,52,36,'#cfd9de')+tx(446,38,'Bouclage','start')+tx(544,96,'Douche')+tx(546,186,'Évier')+tx(8,336,'Arrivée','start'),
+ ()=>bx(18,100,76,100,'#eef3f5')+'<rect x="30" y="112" width="52" height="22" rx="3" fill="#bfe3a5"/>'+tx(56,92,'Compteur')+bx(116,30,306,176,'#dfe7ea')+tx(269,54,'Tableau')+w('M94 184H130M130 184H320','#5b6a70',4)+mod(131,'Diff.')+mod(191,'2 A')+mod(249,'20 A')+bx(314,66,102,112,'#fff')+tx(365,196,'Contacteur')+w('M365 206V310H522V256','#5b6a70',7)+'<rect x="462" y="20" width="120" height="180" rx="30" fill="#fff" stroke="#07202f" stroke-width="3"/>'+tx(522,112,'Ballon')+'<path d="M490 200h64v44q0 10-10 10h-44q-10 0-10-10z" fill="#cfd9de" stroke="#07202f" stroke-width="3"/>'];
+const LG=['Bleu : eau froide. Rouge : eau chaude.','Bleu : eau froide. Rouge : eau chaude. Rose : retour du bouclage.','Gris : câble électrique.'];
+function plan(j){const y=Y[j.y];return `<svg viewBox="0 0 600 355" aria-label="Schéma de l’installation, points de contrôle numérotés"><path d="M0 0h600v350H0z" fill="#fff"/><g font-family="Lexend,Arial" font-size="18" font-weight="600" fill="#07202f">${NET[j.y]()}</g>${y.p.map((p,i)=>`<g role="button" tabindex="${j.ok?-1:0}" data-a="see" data-v="${i}" aria-label="${p[0]}"><circle cx="${p[3]}" cy="${p[4]}" r="26" fill="transparent"/><circle cx="${p[3]}" cy="${p[4]}" r="17" fill="${j.log.includes(i)?'#1b7f4d':'#07202f'}" stroke="#fff" stroke-width="3"/><text x="${p[3]}" y="${p[4]+7}" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="19" fill="#fff">${i+1}</text></g>`).join('')}</svg>`}
+function job(){const j=S.j[cur],y=Y[j.y],f=y.f[j.f];$('#home').hidden=true;const e=$('#job');e.hidden=false;const nx=S.j.findIndex(x=>!x.ok);
+ e.innerHTML=`<div class="row"><button data-a="back">Retour</button><b>${y.n}</b></div><div class="box"><p class="small">Le client</p><p class="say">«\u00a0${f.c}\u00a0»</p></div><div class="cols"><div class="box plan">${plan(j)}<p class="small">${LG[j.y]}</p></div><div class="box"><h3>1. Contrôler</h3><div class="pow ${j.on?'':'off'}"><b>${j.on?'Courant en service':'Courant coupé et condamné'}</b>${j.ok?'':`<button data-a="pow">${j.on?'Mettre en sécurité':'Remettre en service'}</button>`}</div><ul class="pts" ${j.ok?'inert':''}>${y.p.map((p,i)=>`<li><button data-a="see" data-v="${i}" class="${j.log.includes(i)?'vu':''}"><b>${i+1}</b><span>${p[0]}${j.log.includes(i)?`<i>${read(j,i)}</i>`:''}</span></button></li>`).join('')}</ul></div></div><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><div class="box"><h3>2. Conclure</h3><div ${j.ok?'inert':''} style="display:grid;gap:12px"><fieldset><legend>Cause de la panne</legend>${y.f.map((x,i)=>`<label><input type="radio" name="c" id="c${i}" data-f="c" value="${i}" ${j.c===String(i)?'checked':''}>${x.n}</label>`).join('')}</fieldset><fieldset><legend>Réparation</legend>${j.ro.map(i=>`<label><input type="radio" name="r" id="r${i}" data-f="r" value="${i}" ${j.r===String(i)?'checked':''}>${f.r[i]}</label>`).join('')}</fieldset></div>${j.ok?`<div class="good"><b>Panne réparée</b><p>${f.e}</p></div><button class="go" data-a="${S.st==='end'?'back':nx<0?'back':'open'}" data-v="${nx}">${nx<0?'Voir mon bilan':'Client suivant'}</button>`:`${j.hint?`<p><b>Indice :</b> contrôlez de près « ${y.p[f.k][0]} ».</p>`:''}<div class="row"><button class="go" data-a="check">Valider</button>${j.hint?'':'<button data-a="hint">Indice (1 minute)</button>'}</div>`}</div>`;time();save()}
+const pen=s=>{if(S.st==='play'){S.ms-=s*1e3;S.used+=s*1e3}},say=(m,b)=>{fb=m;bad=!!b};
+const time=()=>{const t=$('#time');t.hidden=!S||S.st!=='play';if(t.hidden)return;const s=Math.max(0,Math.ceil(S.ms/1e3));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('low',s<180)};
+setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(!S||S.st!=='play')return;S.ms-=d;S.used+=d;if(S.ms<=0){S.st='late';fini(null);cur=-1;home();return}time();if(n%5000<d)save()},250);
+const top0=()=>scrollTo(0,0),show=()=>{if(fb)$('#fb')?.scrollIntoView({block:'nearest'})};
+const A={start(){if(!cfg.pre.trim()||!cfg.nom.trim()){say('Écrivez votre prénom et votre nom.',1);home();return}say('');create();debut();last=Date.now();home();top0()},
+ ask(){quit=true;home()},new(){S=null;quit=false;cur=-1;say('');home();top0()},free(){S.st='free';S.free=1;home()},
+ open(v){if(S.st==='late')return;cur=v;say('');quit=false;job();top0()},back(){cur=-1;say('');home();top0()},
+ pow(){const j=S.j[cur];j.on=!j.on;say('');job()},
+ see(v){const j=S.j[cur],p=Y[j.y].p[v];if(j.ok||j.log.includes(v))return;
+  if(p[1]===0&&j.on){j.sec++;pen(60);say(`Danger : « ${p[0]} » se contrôle courant coupé. Mettez en sécurité d’abord. 1 minute perdue.`,1);job();show();return}
+  if(p[1]===1&&!j.on){say(`« ${p[0]} » se contrôle en service. Remettez en service d’abord.`,1);job();show();return}
+  j.log.push(v);pen(10);say('');job()},
+ hint(){S.j[cur].hint=true;pen(60);job()},
+ check(){const j=S.j[cur];if(j.c===''||j.r===''){say('Choisissez une cause et une réparation.',1);job();show();return}
+  if(!j.log.length){say('Faites au moins un contrôle avant de conclure.',1);job();show();return}
+  const c=j.c===String(j.f),r=j.r==='0';if(c&&r){j.ok=true;j.on=true;say('');if(S.j.every(x=>x.ok)){if(S.st==='play')B.push({d:S.d,s:S.used/1e3});const t=S.st==='play';S.st='end';if(t)fini(S.used/1e3)}job()}
+  else{j.er++;pen(30);say((c?'La cause est juste, mais pas la réparation.':r?'La réparation est juste, mais pas la cause.':'Ni la cause ni la réparation ne sont bonnes.')+(S.st==='play'?' 30 secondes perdues.':''),1);job();show()}}};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){A[b.dataset.a](b.dataset.v===undefined?undefined:+b.dataset.v);save()}});
+addEventListener('keydown',e=>{const g=e.target.closest?.('g[role=button]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.see(+g.dataset.v)}});
+addEventListener('input',e=>{const t=e.target;if(t.id==='pre')cfg.pre=t.value;if(t.id==='nom')cfg.nom=t.value;if(t.dataset.f)S.j[cur][t.dataset.f]=t.value;save()});
+const mesure=()=>({ok:S.j.filter(j=>j.ok).length,err:S.j.reduce((a,j)=>a+j.er,0),ind:S.j.filter(j=>j.hint).length,secu:S.j.reduce((a,j)=>a+j.sec,0)});
+/* ---------- suivi formateur, blocage à la sortie, classement ----------
+   Même protocole que « Suivi des élèves » de l'Atelier Schémas (messages ntfy gardés 12 h). */
+const GA='Jeu Chauffe-eau en panne',TP='eidf-jeux-4b9e17c2d60a83f5',NT='https://ntfy.sh/';
+const h53=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const codeDe=(sid,lk)=>String(1000+h53('deb|eidf-deb-7c41b9|'+sid+'|'+lk)%9000);
+const alea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const qui=()=>({sid:S.sid,prenom:S.pre,nom:S.ini});
+const post=(e,x)=>fetch(NT+TP,{method:'POST',keepalive:true,body:JSON.stringify({v:1,e,...qui(),app:GA,t:Date.now(),...x})}).then(r=>r.ok,()=>false);
+const alerte=m=>fetch(NT+TP+'-alerte',{method:'POST',keepalive:true,body:`${S.pre} ${S.ini} (${GA}) : ${m}. Ouvrez le suivi des élèves.`}).catch(()=>{});
+let RK=null,rkT=0,finT=0,wl=null;
+const veille=async()=>{try{wl=await navigator.wakeLock?.request('screen')}catch(e){}};
+function debut(){cfg.sid=cfg.sid&&cfg.qui===cfg.pre.trim()+cfg.nom.trim()?cfg.sid:alea(10);cfg.qui=cfg.pre.trim()+cfg.nom.trim();
+ S.sid=cfg.sid;S.pre=cfg.pre.trim();S.ini=cfg.nom.trim()[0].toUpperCase()+'.';S.out=0;RK=null;post('debut');veille()}
+async function envoi(){if(!S?.fin||S.fin.ok)return;const F=S.fin;clearTimeout(finT);const ok=await post('fin',F.d);if(ok){F.ok=true;save()}else finT=setTimeout(envoi,9000);etat();if(ok)setTimeout(classe,1500)}
+const etat=()=>{const z=$('#envoi');if(z&&S?.fin)z.textContent=S.fin.ok?'Résultat transmis au formateur.':'Envoi du résultat… gardez cette page ouverte, avec du réseau.'};
+function fini(temps){fermer();S.lock=null;const m=mesure();S.fin={ok:false,d:{score:m.ok,total:6,temps,err:m.err,ind:m.ind,secu:m.secu,sorties:S.out||0,res:temps==null?'temps écoulé':mmss(temps)}};save();envoi();try{wl?.release()}catch(e){}}
+async function classe(){if(!S?.fin||Date.now()-rkT<3000)return;rkT=Date.now();const L={};let ok=false;
+ const met=d=>{if(d&&d.v===1&&d.e==='fin'&&d.app===GA&&typeof d.temps==='number'&&d.temps>0&&d.sid&&(!L[d.sid]||d.temps<L[d.sid].temps))L[d.sid]=d};
+ try{const r=await fetch(NT+TP+'/json?poll=1&since=12h',{cache:'no-store'});if(r.ok){ok=true;(await r.text()).split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message')met(JSON.parse(m.message))}catch(e){}})}}catch(e){}
+ if(!S?.fin)return;met({v:1,e:'fin',app:GA,...qui(),...S.fin.d});RK={ok,l:Object.values(L).sort((a,b)=>a.temps-b.temps)};const z=$('#podium');if(z)z.innerHTML=podHtml()}
+const podHtml=()=>{if(!RK)return '<p>Chargement du classement…</p>';const i=RK.l.findIndex(d=>d.sid===S.sid),ln=(d,k)=>`<tr${d.sid===S.sid?' class="moi"':''}><td><b>${k+1}</b></td><td>${esc(d.prenom)} ${esc(d.nom)}</td><td>${mmss(d.temps)}</td></tr>`;
+ return `${RK.l.length?`<table><tbody>${RK.l.slice(0,10).map(ln).join('')}${i>9?ln(RK.l[i],i):''}</tbody></table>`:'<p>Personne n’a encore fini dans les temps.</p>'}${RK.ok?'':'<p>Classement de la classe indisponible pour le moment. Vérifiez le réseau.</p>'}<button data-a="rank">Actualiser le classement</button>`};
+const podium=()=>{setTimeout(()=>{etat();if(!RK)classe()},0);return `<div><h3>Les 10 meilleurs du jour</h3><div id="podium" style="display:grid;gap:10px;margin-top:6px">${podHtml()}</div><p id="envoi" role="status" style="font-size:15px;margin-top:8px"></p></div>`};
+/* sortie du jeu : blocage jusqu'au code du formateur */
+function bloque(r){if(!S||S.st!=='play'||S.lock)return;S.lock={lk:alea(6),r};S.out=(S.out||0)+1;save();post('fraude',{r,lk:S.lock.lk});alerte('a quitté le jeu');verrou()}
+const fermer=()=>{$('#verrou')?.remove();$('main').inert=false};
+function verrou(){if(!S?.lock||S.st!=='play')return;fermer();$('main').inert=true;const o=document.createElement('div');o.id='verrou';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','vt');
+ o.innerHTML=`<div><h2 id="vt">Jeu bloqué</h2><p>Vous avez quitté le jeu. Votre formateur est prévenu : demandez-lui le code de déblocage. Le chrono continue.</p><label for="vcode">Code du formateur<input id="vcode" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="vmsg" role="status"></p><button class="go" data-a="deb">Débloquer</button><button data-a="dem">Demander le code</button></div>`;document.body.append(o);$('#vcode').focus()}
+Object.assign(A,{rank(){rkT=0;$('#podium').innerHTML='<p>Chargement du classement…</p>';classe()},
+ deb(){if($('#vcode').value.trim()===codeDe(S.sid,S.lock.lk)){S.lock=null;fermer();post('deblocage');veille()}else $('#vmsg').textContent='Code incorrect.'},
+ dem(){post('demande',{lk:S.lock.lk});alerte('demande le code de déblocage');$('[data-a=dem]').disabled=true;$('#vmsg').textContent='Demande envoyée à votre formateur.'}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bloque('sortie de la page');else if(S?.st==='play')veille()});
+addEventListener('pagehide',()=>bloque('sortie de la page'));
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='vcode')A.deb()});
+const reprise=()=>{if(S?.st==='play'){if(!S.sid){S=null;home();return}if(S.lock)verrou();else bloque('rechargement de la page')}else if(S?.fin&&!S.fin.ok)envoi()};
+const boot=d=>{let s=d&&d.cfg?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.cfg){S=s.S;B=s.B||[];cfg=s.cfg}last=Date.now();if(S&&S.st==='play'&&s.at){S.ms-=last-s.at;S.used+=last-s.at}if(S&&S.st!=='late'&&s.cur>=0){cur=s.cur;job()}else home()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,B,cfg,cur,at:Date.now()}));const go=d=>{boot(d);reprise()};hot?.ready?hot.ready(go):go(hot?.data??{});
+}</script>
+</body></html>
