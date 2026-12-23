@@ -2,7 +2,7 @@
  "id": "w71g1kig",
  "titre": "Enedis ",
  "semaine": 5,
- "updatedAt": "2026-12-23T10:02:29.706Z",
+ "updatedAt": "2026-12-23T10:12:01.752Z",
  "els": [
   {
    "id": "r0ftobcj",
@@ -101,6 +101,49 @@
    "w": 40,
    "rot": 0,
    "label": "D5",
+   "showLabel": true
+  },
+  {
+   "id": "vvuled1g",
+   "k": "wire",
+   "color": "phase",
+   "style": "line",
+   "pts": [
+    [
+     250,
+     285
+    ],
+    [
+     250,
+     345
+    ],
+    [
+     350,
+     345
+    ],
+    [
+     350,
+     65
+    ],
+    [
+     450,
+     65
+    ],
+    [
+     450,
+     140
+    ]
+   ]
+  },
+  {
+   "id": "adg0g8e2",
+   "k": "comp",
+   "type": "D2",
+   "cx": 345,
+   "cy": 210,
+   "w": 40,
+   "rot": 0,
+   "label": "D6",
    "showLabel": true
   }
  ],
