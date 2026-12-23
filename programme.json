@@ -930,7 +930,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-21T22:44:33.917Z",
+ "updatedAt": "2026-12-23T06:53:23.591Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -1074,6 +1074,14 @@
    "desc": "Examen blanc BR : connexion avec prénom et nom, 20 questions, 30 minutes, réussite à 75 % et aucune faute éliminatoire. L’examen se bloque si l’élève quitte la page (code de déblocage donné par le formateur). Seul l’examen est accessible.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/examen-habilitation.html#BR",
    "vis": true
+  },
+  {
+   "id": "app_maison",
+   "titre": "Escape game « Maison sans courant » – électricité",
+   "type": "Autre",
+   "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à résoudre en 30 minutes (consignation, câblage, calculs, protections, coupure, différentiel). Bilan par pièce à montrer au formateur.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/maison-sans-courant.html",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -1094,7 +1102,8 @@
   "app_habexbs",
   "app_habexbr",
   "app_hexidbs",
-  "app_hexidbr"
+  "app_hexidbr",
+  "app_maison"
  ],
  "appRes": {
   "app_habrevbs": {
