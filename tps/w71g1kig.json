@@ -2,7 +2,7 @@
  "id": "w71g1kig",
  "titre": "Enedis ",
  "semaine": 5,
- "updatedAt": "2026-12-23T10:12:01.752Z",
+ "updatedAt": "2026-12-23T10:15:55.134Z",
  "els": [
   {
    "id": "r0ftobcj",
@@ -136,14 +136,25 @@
    ]
   },
   {
-   "id": "adg0g8e2",
+   "id": "pmf1x1xz",
    "k": "comp",
-   "type": "D2",
-   "cx": 345,
-   "cy": 210,
-   "w": 40,
+   "type": "I2",
+   "cx": 455,
+   "cy": 405,
+   "w": 80,
    "rot": 0,
-   "label": "D6",
+   "label": "I2",
+   "showLabel": true
+  },
+  {
+   "id": "1y0vscs2",
+   "k": "comp",
+   "type": "I2",
+   "cx": 350,
+   "cy": 465,
+   "w": 80,
+   "rot": 0,
+   "label": "I3",
    "showLabel": true
   }
  ],
