@@ -2,7 +2,7 @@
  "id": "w71g1kig",
  "titre": "Enedis ",
  "semaine": 5,
- "updatedAt": "2026-12-23T09:57:59.891Z",
+ "updatedAt": "2026-12-23T09:59:14.885Z",
  "els": [
   {
    "id": "r0ftobcj",
@@ -30,7 +30,7 @@
    "id": "7zdadwop",
    "k": "comp",
    "type": "DB",
-   "cx": 217,
+   "cx": 232,
    "cy": 201.1436293436293,
    "w": 62,
    "rot": 0,
