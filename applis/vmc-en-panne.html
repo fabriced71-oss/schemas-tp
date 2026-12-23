@@ -110,9 +110,103 @@ function create(){const j=[0,1,2].flatMap(y=>shuf([0,1,2,3,4,5]).slice(0,2).map(
  S={who:cfg.pre.trim()+' '+cfg.nom.trim(),ms:18e5,used:0,st:'play',j,d:new Date().toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}}
 const read=(j,i)=>Y[j.y].f[j.f].m[i]||Y[j.y].p[i][2];
 /* rue */
-const HC=[['#e9694f','#7e2b1d'],['#f6f1e4','#27514b'],['#4aa3a2','#5b3a1f']];
-function street(){$('#street').innerHTML=`<path d="M0 0h600v350H0z" fill="#9adbf2"/><circle cx="60" cy="52" r="26" fill="#fff3b0"/><path d="M0 250Q150 200 300 240T600 220V350H0z" fill="#8cc06d"/><path d="M0 296h600v54H0z" fill="#5a5f63"/><path d="M20 324h60M130 324h60M240 324h60M350 324h60M460 324h60" stroke="#fff" stroke-width="5"/>`+[0,1,2].map(y=>{const x=16+y*196,[w,r]=HC[y],J=S?S.j.filter(j=>j.y===y):[];const wd=(k,a,b)=>`<rect x="${a}" y="${b}" width="46" height="40" rx="3" fill="${J[k]?.ok?'#ffe06b':'#33474b'}" stroke="#fff" stroke-width="5"/>`;
- return `<g transform="translate(${x})"><path d="M10 150h156v146H10z" fill="${w}"/><path d="M128 150h38v146h-38z" fill="#000" opacity=".12"/><path d="M-4 154L88 74l92 80z" fill="${r}"/><rect x="118" y="70" width="20" height="38" fill="#c9cfd1"/><path d="M112 66h32v8h-32z" fill="#8b9599"/>${wd(0,26,172)}${wd(1,102,172)}<rect x="70" y="236" width="38" height="60" rx="3" fill="${r}"/><circle cx="101" cy="268" r="3" fill="#ffd84d"/><text x="88" y="146" text-anchor="middle" font-family="Lexend,Arial" font-weight="600" font-size="19" fill="#fff">${T[y]}</text></g>`}).join('')+`<g transform="translate(392 276)"><path d="M0 14Q0 4 10 4H96q8 0 14 8l16 20q6 2 6 10v16H0z" fill="#fff"/><path d="M92 12h6q6 0 9 5l11 15H92z" fill="#9adbf2"/><path d="M0 40h132v9H0z" fill="#e23d28"/><circle cx="28" cy="58" r="13" fill="#1c2317"/><circle cx="104" cy="58" r="13" fill="#1c2317"/><circle cx="28" cy="58" r="5" fill="#c9cfd1"/><circle cx="104" cy="58" r="5" fill="#c9cfd1"/><text x="44" y="32" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="20" fill="#0b5a50">VMC</text></g>`}
+const ART=(()=>{/* ---------- illustrations ---------- */
+let Q='a';const CO='#2f86d6',HO='#d93a2b',IN='#07202f';
+const lg=(id,h,...c)=>`<linearGradient id="${id}${Q}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}">${c.map((x,i)=>`<stop offset="${c.length>1?i/(c.length-1):0}" stop-color="${x}"/>`).join('')}</linearGradient>`;
+const DF=()=>`<defs>${lg('tk',1,'#cfd9de','#ffffff','#ffffff','#e6edf0','#aebcc4')}${lg('br',0,'#f6d68a','#d9a441','#9c6a1c')}${lg('bh',1,'#b57d2c','#f3cf80','#d9a441','#8f5f18')}${lg('st',1,'#8b9aa3','#f4f8fa','#c3ced4','#75858e')}${lg('sv',0,'#f4f8fa','#b4c1c8','#75858e')}${lg('wa',0,'#ef6a55','#f59d7c','#f3cdb4','#8fcdf0','#4fa3e0')}${lg('md',1,'#dfe6e9','#ffffff','#ffffff','#c6d0d5')}${lg('wl',0,'#f2eadd','#dccbb2')}${lg('sc',0,'#d9f2b4','#a8d27a')}${lg('re',0,'#f0604f','#b81f16')}${lg('bl',0,'#5aa9ee','#1c5fa6')}</defs>`;
+const u=n=>`url(#${n}${Q})`,P=(d,f,s,w)=>`<path d="${d}" fill="${f||'none'}"${s?` stroke="${s}" stroke-width="${w||2}" stroke-linejoin="round" stroke-linecap="round"`:''}/>`,
+ Rc=(x,y,w,h,r,f,s,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="${k||2}"`:''}/>`,
+ C=(x,y,r,f,s,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="${k||2}"`:''}/>`,
+ tx=(x,y,t,a,z)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${z||20}">${t}</text>`,
+ L=(d)=>P(d,'','#07202f',2.5)+'';
+const pipe=(d,c,w=14)=>{const k={[CO]:['#1b5790','#9fd0f7'],[HO]:['#8f1d13','#ffb0a4'],'#e8958a':['#a85a50','#ffd9d3']}[c]||['#4f5c63','#eef3f5'];return `<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="${k[0]}" stroke-width="${w+4}"/><path d="${d}" stroke="${c}" stroke-width="${w}"/><path d="${d}" stroke="${k[1]}" stroke-width="${w/4.5}" opacity=".85"/></g>`};
+const cable=(d,c,w=6)=>P(d,'','#00000055',w+2.5)+P(d,'',c,w);
+const vj=(d,w=6)=>P(d,'','#00000055',w+2.5)+P(d,'','#2e9e4c',w)+`<path d="${d}" fill="none" stroke="#f7d51d" stroke-width="${w}" stroke-dasharray="9 9"/>`;
+const screw=(x,y,r=7)=>C(x,y,r,u('sv'),'#5b6a70',1.5)+P(`M${x-r*.6} ${y-r*.35}L${x+r*.6} ${y+r*.35}`,'','#33474b',2);
+const nut=(x,y,w,h)=>Rc(x-w/2,y,w,h,3,u('bh'),'#7a5216',1.5)+P(`M${x-w/6} ${y+1}v${h-2}M${x+w/6} ${y+1}v${h-2}`,'','#7a5216',1.2);
+/* chauffe-eau fermé */
+const tank=(x,y,w,h)=>Rc(x+8,y+8,w,h,w*.28,'#00000022')+Rc(x,y,w,h,w*.28,u('tk'),'#7f9099',2.5)+P(`M${x+3} ${y+h*.2}Q${x+w/2} ${y+h*.2+12} ${x+w-3} ${y+h*.2}M${x+3} ${y+h*.82}Q${x+w/2} ${y+h*.82+12} ${x+w-3} ${y+h*.82}`,'','#b3c0c7',2)+P(`M${x+w*.2} ${y+h*.27}V${y+h*.74}`,'','#ffffff',w*.05);
+/* groupe de sécurité centré en x,y : entrée à gauche, ballon en haut, siphon en bas */
+const gs=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">`+Rc(-11,-52,22,34,3,u('bh'),'#7a5216')+nut(0,-60,34,16)+Rc(-50,-10,34,22,3,u('br'),'#7a5216')+Rc(-30,-26,60,54,12,u('br'),'#7a5216',2.5)+C(0,1,16,u('br'),'#9c6a1c')+Rc(28,-12,24,24,3,u('br'),'#7a5216')+Rc(50,-23,20,46,8,u('re'),'#7d120b')+P('M56 -17v34M64 -17v34','','#7d120b',1.5)+Rc(-39,-24,12,14,2,u('br'),'#7a5216')+Rc(-58,-34,46,12,5,u('bl'),'#143f70')+Rc(-9,26,18,20,3,u('br'),'#7a5216')+'</g>';
+const drop=(x,y,c,k=1)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 0q9 13 0 18q-9-5 0-18z" fill="${c}"/>`;
+const siph=(x,y)=>P(`M${x-26} ${y}h52l-10 24h-32z`,'#fff','#75858e',2.5)+P(`M${x-19} ${y+5}h38`,'','#b4c1c8',3);
+/* module de tableau */
+const modu=(x,y,w,t,c,on=1)=>Rc(x+3,y+4,w,150,4,'#00000022')+Rc(x,y,w,150,4,u('md'),'#8b9aa3',2)+Rc(x+3,y+34,w-6,82,3,'#ffffff','#c6d0d5',1.5)+(w>50?screw(x+w*.27,y+17)+screw(x+w*.73,y+17)+screw(x+w*.27,y+134)+screw(x+w*.73,y+134):screw(x+w/2,y+17)+screw(x+w/2,y+134))+(t?tx(x+w/2,y+56,t,0,w>50?17:15):'')+(c?Rc(x+w/2-9,y+66,18,42,4,'#33474b')+Rc(x+w/2-7,y+(on?68:88),14,18,3,c):'');
+const conta=(x,y)=>Rc(x+4,y+5,96,150,5,'#00000022')+Rc(x,y,96,150,5,u('md'),'#8b9aa3',2)+[18,48,78].map(i=>screw(x+i,y+15)+screw(x+i,y+136)).join('')+Rc(x+5,y+32,86,88,4,'#fff','#c6d0d5',1.5)+Rc(x+10,y+38,36,38,3,'#ffd84d')+C(x+28,y+57,8,'#fff')+P(`M${x+28} ${y+43}v4M${x+28} ${y+67}v4M${x+14} ${y+57}h4M${x+38} ${y+57}h4`,'','#fff',3)+Rc(x+50,y+38,36,38,3,'#123c66')+P(`M${x+71} ${y+47}a11 11 0 1 0 6 17a10 10 0 0 1-6-17z`,'#fff')+Rc(x+12,y+88,18,26,3,'#33474b')+Rc(x+14,y+97,14,9,2,u('re'))+tx(x+40,y+98,'I','start',12)+tx(x+52,y+98,'Auto','start',12)+tx(x+40,y+112,'O','start',12);
+const scene=(h)=>Rc(0,0,600,h,0,'#f4f8fa')+P(Array.from({length:Math.ceil(h/56)},(_,i)=>`M0 ${i*56}H600`).join('')+Array.from({length:11},(_,i)=>`M${i*60} 0V${h}`).join(''),'','#e3ebef',2);
+const duct=(d,c,w=26)=>P(d,'','#4a565c',w+4)+P(d,'',c,w).replace('round" stroke-linecap="round','round" stroke-linecap="butt')+`<path d="${d}" fill="none" stroke="#00000038" stroke-width="${w}" stroke-dasharray="2.5 6.5" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w/5}" opacity=".35" stroke-linejoin="round"/>`;
+const NF='#7fc0f2',VI='#f2a266',ar=(x,y,r,c,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-22 -6H4V-15L24 0 4 15V6h-26z" fill="${c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+const bouche=(x,y,c)=>Rc(x-26,y,52,8,3,u('sv'),'#5b6a70')+P(`M${x-18} ${y+8}h36l-7 10h-22z`,'#fff','#75858e')+P(`M${x-10} ${y+12}h20`,'',c,3);
+const fan=(x,y,r)=>C(x,y,r,'#33474b','#1d2c30',2.5)+[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}q${-r*.5} ${-r*.35} ${-r*.1} ${-r*.86}q${r*.5} ${r*.1} ${r*.1} ${r*.86}z" fill="#b9c8cf"/>`).join('')+C(x,y,r*.24,u('br'),'#7a5216',1.5);
+const cap=(x,y)=>Rc(x-15,y,30,34,2,u('st'),'#4a565c')+P(`M${x-28} ${y+2}L${x} ${y-14}L${x+28} ${y+2}z`,u('sv'),'#4a565c');
+const winS=(x,s)=>Rc(x-9,330,18,96,2,'#fff','#75858e')+Rc(x-4,338,8,80,1,'#a9dcf5','#5b9dc0',1.5)+Rc(x-11,314,22,16,3,u('sv'),'#5b6a70');
+const sofa=(x,c,d)=>Rc(x,430,120,44,12,c,d,2.5)+Rc(x-12,444,26,46,10,c,d,2.5)+Rc(x+106,444,26,46,10,c,d,2.5)+Rc(x+12,452,48,24,7,'#ffffff40')+Rc(x+62,452,48,24,7,'#ffffff40')+Rc(x+2,474,116,16,4,c,d,2);
+const home=(R)=>`<defs>${lg('sk',0,'#8fd0f2','#dff3fc')}${lg('wd',0,'#e7c08d','#c99a62')}</defs>`+Rc(0,0,600,560,0,u('sk'))+P('M60 74q4-22 26-18 12-18 32-6 24-4 22 18 18 4 10 18H56q-14-8 4-12z','#ffffffcc')+P('M470 60q4-16 20-14 10-14 26-4 18-2 18 14 12 4 6 12h-76q-8-6 6-8z','#ffffffcc')
+ +P('M0 512q150-14 300-6t300-4v58H0z','#86bf63')+P('M0 528h600v32H0z','#6fa651')
+ +P('M34 254L300 38 566 254z','#f3dfbd')+P('M300 60V250M190 128V250M410 128V250M190 140L300 250 410 140','','#b98a55',9)+P('M300 60V250M190 128V250M410 128V250M190 140L300 250 410 140','','#dcb27a',5)
+ +P('M8 262L300 26 592 262','','#5d2317',26)+P('M8 258L300 22 592 258','','#a8442c',17)+`<path d="M8 252L300 16 592 252" fill="none" stroke="#d2694c" stroke-width="5" stroke-dasharray="14 5"/>`
+ +Rc(40,250,520,254,0,'#fbf7ef')+P('M40 252q13-16 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0V262H40z','#f7d774','#d3a93a',1.5)+Rc(40,260,520,8,0,'#e6e0d4','#b3a78f',1.5)
+ +R+Rc(40,494,520,14,0,u('wd'),'#8d6538')+Rc(28,250,14,258,0,'#d9a184','#8a4a33')+Rc(558,250,14,258,0,'#d9a184','#8a4a33')+P('M28 276h14M28 302h14M28 328h14M28 354h14M28 380h14M28 406h14M28 432h14M28 458h14M28 484h14M558 276h14M558 302h14M558 328h14M558 354h14M558 380h14M558 406h14M558 432h14M558 458h14M558 484h14','','#8a4a33',1.5);
+const mur=(x)=>Rc(x-5,268,10,226,0,'#e6e0d4','#8d8471',1.5);
+const bain=Rc(218,268,164,226,0,'#d9f0f5')+P('M218 306H382M218 344H382M218 382H382M218 420H382M218 458H382M259 268V494M300 268V494M341 268V494','','#bfe0e8',1.5)+Rc(330,350,34,48,4,'#f4fbfd','#75858e')+P('M250 436h122v22q0 30-30 30h-62q-30 0-30-30z','#fff','#75858e',2.5)+P('M362 436v-24h-14v8','','#8b9aa3',5)+P('M256 448h110','','#cfe3ea',4);
+const cuis=(b)=>Rc(392,268,166,226,0,'#fdf0dd')+Rc(396,430,160,64,2,'#5f9c94','#2f5f59',2.5)+Rc(392,422,166,10,2,'#6b5138','#3f2d1c')+Rc(460,436,56,56,4,u('st'),'#33474b')+Rc(467,450,42,30,3,'#26383b')+P('M414 440v46','','#d9efec',4)+P('M544 440v46','','#d9efec',4)+Rc(472,400,34,20,4,u('sv'),'#33474b')+P('M506 408h14','','#33474b',5)+P('M480 392q-6-8 0-16t0-16M496 392q-6-8 0-16t0-16','','#ffffff',4);
+const sej=Rc(44,268,164,226,0,'#eef4e2')+Rc(76,352,64,44,3,'#fff','#8a5a34',4)+P('M80 392l18-22 14 14 10-10 14 18z','#8cc06d')+sofa(70,'#d9654a','#8a3322');
+const tabl=(x,y)=>Rc(x-26,y-32,52,64,5,'#fff','#75858e',2.5)+[-18,-6,6].map(i=>Rc(x+i,y-22,11,20,2,u('md'),'#75858e',1)+Rc(x+i+3,y-17,5,9,1,'#2e9e4c')).join('')+[-18,-6,6].map(i=>Rc(x+i,y+4,11,20,2,u('md'),'#75858e',1)+Rc(x+i+3,y+9,5,9,1,'#2e9e4c')).join('');
+const noms=(l)=>l.map((t,i)=>tx([126,300,474][i],520+20,t,0,19).replace('<text','<text stroke="#fff" stroke-width="5" paint-order="stroke"')).join('');
+const caiss=(x,y,w,h)=>Rc(x+6,y+6,w,h,8,'#00000025')+Rc(x,y,w,h,8,u('sv'),'#33474b',3)+Rc(x+8,y+8,w-16,h-16,4,'#e9f0f2','#8b9aa3',1.5);
+const NET=[
+ ()=>home(sej+bain+cuis()+mur(213)+mur(387))
+  +cable('M350 196V240H424V340M424 372V384H500V376','#33474b',5)
+  +P('M262 140L262 96M338 140V96','','#5b6a70',3)
+  +duct('M272 140V44',VI,24)+cap(272,26)+duct('M300 200V258',VI)+duct('M356 170H474V258',VI)+caiss(240,134,118,76)+fan(292,172,28)+Rc(322,150,28,46,3,'#33474b')+screw(336,164,6)+screw(336,184,6)
+  +bouche(300,266,VI)+bouche(474,266,VI)+winS(35)+ar(84,322,0,'#2f86d6',.9)
+  +Rc(206,330,14,150,1,'#a9713f','#5f3a1c')+C(222,410,4,'#d9a441')+ar(218,487,0,'#2f86d6',.62)+ar(300,312,-90,'#e0702c',.8)+ar(474,312,-90,'#e0702c',.8)
+  +Rc(408,340,32,34,5,'#fff','#75858e',2.5)+P('M415 346h18v11h-18zM415 359h18v11h-18z',u('md'),'#75858e',1.5)+tabl(524,344)
+  +L('M94 296L52 318M178 462L208 486M344 296L318 278M520 292L498 278M424 402V376M556 402L542 372M404 214L344 184M188 172H266M430 118V156')+noms(['Séjour','Salle de bains','Cuisine']),
+ ()=>home(sej+bain+cuis()+mur(213)+mur(387))
+  +duct('M104 146H200',NF,24)+duct('M200 194H126V258',NF)+duct('M400 194H474V258',VI)+duct('M352 116V56',VI,24)+cap(352,34)
+  +Rc(84,126,20,40,3,u('sv'),'#33474b')+P('M86 134h16M86 142h16M86 150h16M86 158h16','','#33474b',2)+ar(58,146,0,'#2f86d6',.9)
+  +caiss(192,108,216,110)
+  +`<g transform="rotate(45 300 163)">${Rc(268,131,64,64,3,'#ffe28a','#8a6a10',2.5)}${P('M276 131v64M284 131v64M292 131v64M300 131v64M308 131v64M316 131v64M324 131v64','','#c79a1e',1.5)}</g>`
+  +P('M206 146H258L342 188H394','','#2f86d6',5).replace('/>',' opacity=".0"/>')
+  +Rc(212,120,14,40,2,'#fff','#75858e')+P('M212 126l14 6-14 6 14 6-14 6 14 6','','#75858e',2)+Rc(374,168,14,40,2,'#fff','#75858e')+P('M374 174l14 6-14 6 14 6-14 6 14 6','','#75858e',2)
+  +fan(232,190,19)+fan(368,138,19)+P('M276 212L300 204','','#c2182b',6)+C(276,212,5,'#33474b')
+  +P('M330 218v14q0 8 8 8t8-8v-4H372','','#5b6a70',9)+P('M330 218v14q0 8 8 8t8-8v-4H372','','#fff',5)
+  +Rc(402,138,18,30,3,'#33474b')+screw(411,146,5)+screw(411,160,5)
+  +C(126,228,9,'#fff','#33474b')+P('M126 228V206','','#fff',7)+P('M126 228V212','','#d93a2b',4)
+  +bouche(126,266,NF)+bouche(474,266,VI)+ar(126,312,90,'#2f86d6',.8)+ar(474,312,-90,'#e0702c',.8)
+  +L('M172 298L146 280M430 300L452 280M176 240L134 230M240 288L234 206M300 86V122M286 288L280 214M332 288L336 236M377 288L381 210M60 106L88 130M446 158H416')+noms(['Séjour','Salle de bains','Cuisine']),
+ ()=>home(sej+Rc(218,268,164,226,0,'#f6ecd9')+Rc(262,340,76,154,3,'#a9713f','#5f3a1c',2.5)+Rc(272,352,56,54,2,'#c08a55','#7a4d28')+Rc(272,418,56,64,2,'#c08a55','#7a4d28')+C(328,414,4,'#ffd84d')
+   +Rc(392,268,166,226,0,'#e6e9f7')+Rc(404,398,16,94,4,'#8a5a34','#5f3a1c')+Rc(414,444,136,40,8,'#4c7fb8','#254a74',2.5)+Rc(420,430,44,22,9,'#fff','#8b9aa3')+Rc(470,440,80,18,7,'#6fa3da')+Rc(540,452,10,40,3,'#8a5a34','#5f3a1c')+mur(213)+mur(387))
+  +duct('M176 106V166H240',NF,24)+cap(176,84)+duct('M300 206V258',NF,34)+caiss(232,126,136,86)
+  +Rc(244,140,14,58,2,'#fff','#75858e')+P('M244 146l14 7-14 7 14 7-14 7 14 7-14 7','','#75858e',2)+P('M270 184l8-32 8 32 8-32 8 32','','#e0502f',4.5)+fan(334,168,24)
+  +Rc(362,170,18,30,3,'#33474b')+screw(371,178,5)+screw(371,192,5)
+  +bouche(300,266,NF)+ar(300,318,90,'#2f86d6',1)+ar(256,374,180,'#2f86d6',.8)+ar(344,374,0,'#2f86d6',.8)
+  +winS(35)+winS(565)+ar(18,322,180,'#e0702c',.62)+ar(582,322,0,'#e0702c',.62)
+  +P('M112 420l-22-34','','#8a5a34',6)+P('M88 382q-14-10-6-22t-10-24','','#8b9aa3',4)
+  +Rc(356,326,12,40,6,'#fff','#33474b')+C(362,366,9,'#d93a2b','#33474b')+P('M362 364V342','','#d93a2b',4)
+  +L('M352 294L322 278M98 296L52 318M146 398L108 404M262 104L252 138M300 98L286 150M340 104L336 142M362 402V378M136 78L156 90M420 184H382')+noms(['Séjour','Couloir','Chambre'])];
+const POS=[[[104,290],[166,452],[356,304],[532,298],[424,414],[552,414],[416,220],[176,172],[430,106]],
+ [[182,306],[420,308],[164,242],[378,302],[300,76],[286,302],[332,302],[240,302],[52,96],[456,158]],
+ [[364,300],[108,290],[158,396],[264,94],[300,86],[362,416],[126,72],[340,94],[432,184]]];
+const LG='';
+const street=()=>{Q='s';const T=['Simple flux','Double flux','VMI'],W=[['#f0806a','#cf5640'],['#fbf5e6','#dccfae'],['#5bb3b1','#36807f']],Rf=[['#a8442c','#7e2b1d'],['#3c6d66','#234a45'],['#8a5a34','#5b3a1f']];
+ $('#street').innerHTML=DF()+`<defs>${lg('sk',0,'#7cc6ef','#e3f5fd')}</defs>`+Rc(0,0,600,350,0,u('sk'))+C(62,50,38,'#fff3b066')+C(62,50,25,'#ffe27a')
+ +P('M150 46q4-18 22-15 10-15 28-5 20-3 19 15 15 3 8 15h-80q-11-6 3-10zM420 34q3-13 17-11 8-11 21-4 15-2 15 11 11 3 6 11h-62q-8-5 3-7z','#ffffffdd')
+ +P('M0 214q90-52 190-22t190-14 220 20V320H0z','#a9d58a')+P('M0 250q150-34 300-12t300-12V320H0z','#86bf63')
+ +[4,206,404,592].map((x,i)=>Rc(x-4,222,8,60,2,'#7a5533')+C(x,206,25,'#5d9a48')+C(x-9,198,16,'#74b35b')+C(x+10,214,14,'#4f8a3c')).join('')
+ +[0,1,2].map(y=>{const x=16+y*196,J=S?S.j.filter(j=>j.y===y):[],[a,b]=W[y],[c,d]=Rf[y];
+  const wd=(k,X)=>{const o=J[k]?.ok;return (o?Rc(X-7,163,58,54,8,'#ffe06b55'):'')+Rc(X,170,44,42,2,o?'#ffe06b':'#3a5966','#fff',4.5)+P(`M${X+22} 170v42M${X} 191h44`,'','#fff',3)+(o?'':P(`M${X+6} 186l10-12`,'','#ffffff66',3))+Rc(X-5,213,54,6,2,'#e9e4d8','#a69c86',1)};
+  return `<g transform="translate(${x})">`+Rc(16,288,160,8,4,'#00000022')+Rc(10,146,156,148,0,a)+Rc(130,146,36,148,0,b)+P('M10 166H166M10 186H166M10 206H166M10 226H166M10 246H166M10 266H166','','#00000012',2)+Rc(10,282,156,12,0,'#8d8f90')
+  +Rc(114,70,18,40,2,u('st'),'#4a565c')+P('M106 72l17-11 17 11z',u('sv'),'#4a565c')
+  +P('M-6 156L88 74l94 82z',c,d,3)+P('M6 146H170M20 134H156M34 122H142M48 110H128M62 98H114','',d,2)+P('M-8 158L88 73l96 85','','#ffffff55',3)
+  +Rc(26,122,124,24,5,'#0b5a50','#fff',2)+`<text x="88" y="140" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="17" fill="#fff">${T[y]}</text>`
+  +wd(0,24)+wd(1,106)+Rc(70,230,36,64,3,d,'#fff',3)+Rc(76,238,24,20,2,'#cfe9f5')+C(100,266,3,'#ffd84d')+'</g>'}).join('')
+ +Rc(0,294,600,56,0,'#5a6268')+Rc(0,290,600,8,0,'#c4c9cb')+P('M10 330h50M110 330h50M210 330h50M310 330h50M510 330h50','','#fff',5)
+ +`<g transform="translate(396 262)">`+C(70,62,0,'')+P('M4 66h128','','#00000040',7)+P('M0 16Q0 4 12 4H94q9 0 15 8l17 21q8 2 8 12v13H0z','#fff','#4a565c',2.5)+P('M88 12h8q6 0 9 4l12 16H88z','#a9dcf5','#4a565c',2)+Rc(0,42,134,9,0,'#e23d28')+C(28,60,13,'#22303a')+C(106,60,13,'#22303a')+C(28,60,6,u('sv'))+C(106,60,6,u('sv'))+`<text x="42" y="33" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="21" fill="#0b5a50">VMC</text></g>`};
+const VH=[560,560,560];
+const plan=j=>{Q='p';const y=Y[j.y];return `<svg viewBox="0 0 600 ${VH[j.y]}" aria-label="Schéma de l’installation, points de contrôle numérotés" style="border-radius:12px">${DF()}<g font-family="Lexend,Arial" font-weight="600" fill="#07202f">${NET[j.y]()}</g>${y.p.map((p,i)=>{const [a,b]=POS[j.y][i];return `<g role="button" tabindex="${j.ok?-1:0}" data-a="see" data-v="${i}" aria-label="${p[0]}">${C(a,b,27,'transparent')}${C(a,b,18,j.log.includes(i)?'#1b7f4d':'#07202f','#fff',3)}<text x="${a}" y="${b+7}" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="20" fill="#fff">${i+1}</text></g>`}).join('')}</svg>`};
+return{street,plan}})(),{street,plan}=ART;
 const mmss=s=>Math.floor(s/60)+' min '+String(Math.floor(s%60)).padStart(2,'0');
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 const best=()=>B.length?`<div><h3>Mes meilleurs temps</h3><table><tbody>${[...B].sort((a,b)=>a.s-b.s).slice(0,5).map(x=>`<tr><td>${esc(x.d)}</td><td>${mmss(x.s)}</td></tr>`).join('')}</tbody></table></div>`:'';
@@ -125,13 +219,6 @@ function home(){
  else h=`<h2>${ok} sur 6 réparées</h2><p>Choisissez un appel. L’ordre est libre.</p><div class="calls">${S.j.map((j,i)=>`<button data-a="open" data-v="${i}" class="${j.ok?'ok':''}"><span>${Y[j.y].n}, client ${i%2+1}</span><span>${j.ok?'Réparée':j.log.length?'En cours':'En attente'}</span></button>`).join('')}</div><button data-a="${quit?'new':'ask'}">${quit?'Confirmer l’abandon':'Abandonner la partie'}</button>`;
  $('#side').innerHTML=h;time();save()}
 /* schémas */
-const A1='#2f86d6',A2='#e0642c',arr=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-16 -5H4V-13L20 0 4 13V5h-20z" fill="${c}"/>`;
-const tube=(d,c,w=18)=>`<path d="${d}" fill="none" stroke="#5b6568" stroke-width="${w+4}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-const NET=[
- ()=>tube('M300 158V110',A2)+tube('M330 98H466V158',A2)+tube('M300 80V22',A2)+arr(300,20,-90,A2)+arr(36,248,0,A1)+arr(176,345,0,A1)+'<rect x="262" y="74" width="76" height="50" rx="7" fill="#dfe5e4" stroke="#33474b" stroke-width="3"/><rect x="214" y="282" width="7" height="66" fill="#8a5a34"/><rect x="404" y="244" width="32" height="42" rx="4" fill="#fff" stroke="#33474b" stroke-width="3"/><rect x="494" y="296" width="42" height="44" rx="4" fill="#fff" stroke="#33474b" stroke-width="3"/>',
- ()=>tube('M92 92H215',A1)+tube('M215 122H130V158',A1)+tube('M385 104H466V158',A2)+tube('M345 70V24',A2)+arr(345,20,-90,A2)+arr(56,92,0,A1)+arr(130,212,90,A1)+arr(466,212,-90,A2)+'<path d="M300 140v26q0 14 14 14t14-14v-8" fill="none" stroke="#5b6568" stroke-width="6"/><rect x="208" y="64" width="184" height="78" rx="8" fill="#dfe5e4" stroke="#33474b" stroke-width="3"/><path d="M300 66l36 36-36 36-36-36z" fill="#ffd84d" stroke="#33474b" stroke-width="3"/>',
- ()=>tube('M158 76V100H216',A1)+tube('M300 158V120',A1,26)+arr(140,60,40,A1)+arr(300,208,90,A1)+arr(34,248,180,A2)+arr(566,248,0,A2)+arr(210,335,180,A1)+arr(390,335,0,A1)+'<rect x="208" y="72" width="184" height="56" rx="8" fill="#dfe5e4" stroke="#33474b" stroke-width="3"/><rect x="544" y="196" width="12" height="40" fill="#fff" stroke="#33474b" stroke-width="2"/>'];
-function plan(j){const y=Y[j.y],R=j.y===2?['Séjour','Couloir','Chambre']:['Séjour','Salle de bains','Cuisine'];return `<svg viewBox="0 0 600 375" aria-label="Schéma de l’installation, points de contrôle numérotés"><path d="M0 0h600v375H0z" fill="#d6f0fa"/><path d="M8 152L300 8l292 144z" fill="#fbe3c0" stroke="#7e2b1d" stroke-width="8" stroke-linejoin="round"/><path d="M50 156h500v200H50z" fill="#fff" stroke="#33474b" stroke-width="7"/><path d="M217 156v200M383 156v200" stroke="#33474b" stroke-width="5"/><path d="M0 358h600v17H0z" fill="#8cc06d"/><rect x="44" y="196" width="12" height="40" fill="#fff" stroke="#33474b" stroke-width="2"/>${NET[j.y]()}<g font-family="Lexend,Arial" font-size="19" font-weight="600" fill="#33474b" text-anchor="middle">${R.map((t,i)=>`<text x="${[133,300,466][i]}" y="${j.y===0&&i===2?232:j.y===2&&i===0?242:j.y===2&&i===1?292:262}">${t}</text>`).join('')}</g>${y.p.map((p,i)=>`<g role="button" tabindex="${j.ok?-1:0}" data-a="see" data-v="${i}" aria-label="${p[0]}"><circle cx="${p[3]}" cy="${p[4]}" r="28" fill="transparent"/><circle cx="${p[3]}" cy="${p[4]}" r="17" fill="${j.log.includes(i)?'#0b5a50':'#1c2317'}" stroke="#fff" stroke-width="3"/><text x="${p[3]}" y="${p[4]+7}" text-anchor="middle" font-family="Lexend,Arial" font-weight="800" font-size="19" fill="#fff">${i+1}</text></g>`).join('')}</svg>`}
 function job(){const j=S.j[cur],y=Y[j.y],f=y.f[j.f];$('#home').hidden=true;const e=$('#job');e.hidden=false;const nx=S.j.findIndex(x=>!x.ok);
  e.innerHTML=`<div class="row"><button data-a="back">Retour</button><b>${y.n}</b></div><div class="box"><p class="small">Le client</p><p class="say">«\u00a0${f.c}\u00a0»</p></div><div class="cols"><div class="box plan">${plan(j)}<p class="small">Bleu : air neuf. Orange : air vicié.</p></div><div class="box"><h3>1. Contrôler</h3><div class="pow ${j.on?'':'off'}"><b>${j.on?'Installation en service':'Installation consignée'}</b>${j.ok?'':`<button data-a="pow">${j.on?'Consigner':'Remettre en service'}</button>`}</div><ul class="pts" ${j.ok?'inert':''}>${y.p.map((p,i)=>`<li><button data-a="see" data-v="${i}" class="${j.log.includes(i)?'vu':''}"><b>${i+1}</b><span>${p[0]}${j.log.includes(i)?`<i>${read(j,i)}</i>`:''}</span></button></li>`).join('')}</ul></div></div><p id="fb" role="status" class="${bad?'bad':''}">${fb}</p><div class="box"><h3>2. Conclure</h3><div ${j.ok?'inert':''} style="display:grid;gap:12px"><fieldset><legend>Cause de la panne</legend>${y.f.map((x,i)=>`<label><input type="radio" name="c" id="c${i}" data-f="c" value="${i}" ${j.c===String(i)?'checked':''}>${x.n}</label>`).join('')}</fieldset><fieldset><legend>Réparation</legend>${j.ro.map(i=>`<label><input type="radio" name="r" id="r${i}" data-f="r" value="${i}" ${j.r===String(i)?'checked':''}>${f.r[i]}</label>`).join('')}</fieldset></div>${j.ok?`<div class="good"><b>Panne réparée</b><p>${f.e}</p></div><button class="go" data-a="${S.st==='end'?'back':nx<0?'back':'open'}" data-v="${nx}">${nx<0?'Voir mon bilan':'Client suivant'}</button>`:`${j.hint?`<p><b>Indice :</b> contrôlez de près « ${y.p[f.k][0]} ».</p>`:''}<div class="row"><button class="go" data-a="check">Valider</button>${j.hint?'':'<button data-a="hint">Indice (1 minute)</button>'}</div>`}</div>`;time();save()}
 const pen=s=>{if(S.st==='play'){S.ms-=s*1e3;S.used+=s*1e3}},say=(m,b)=>{fb=m;bad=!!b};
