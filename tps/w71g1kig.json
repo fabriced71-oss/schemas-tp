@@ -2,17 +2,39 @@
  "id": "w71g1kig",
  "titre": "Enedis ",
  "semaine": 5,
- "updatedAt": "2026-12-23T09:54:14.621Z",
+ "updatedAt": "2026-12-23T09:57:59.891Z",
  "els": [
+  {
+   "id": "r0ftobcj",
+   "k": "comp",
+   "type": "GTL",
+   "cx": 165,
+   "cy": 200.8301158301158,
+   "w": 220,
+   "rot": 0,
+   "label": "GTL1",
+   "showLabel": true
+  },
   {
    "id": "gybl3i54",
    "k": "comp",
    "type": "linky",
-   "cx": 270,
-   "cy": 195,
-   "w": 150,
+   "cx": 130,
+   "cy": 200.8301158301158,
+   "w": 112,
    "rot": 0,
    "label": "CPT1",
+   "showLabel": true
+  },
+  {
+   "id": "7zdadwop",
+   "k": "comp",
+   "type": "DB",
+   "cx": 217,
+   "cy": 201.1436293436293,
+   "w": 62,
+   "rot": 0,
+   "label": "DB1",
    "showLabel": true
   }
  ],
