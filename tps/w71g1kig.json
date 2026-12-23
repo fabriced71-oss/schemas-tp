@@ -1,0 +1,36 @@
+{
+ "id": "w71g1kig",
+ "titre": "Enedis ",
+ "semaine": 5,
+ "updatedAt": "2026-12-23T09:54:14.621Z",
+ "els": [
+  {
+   "id": "gybl3i54",
+   "k": "comp",
+   "type": "linky",
+   "cx": 270,
+   "cy": 195,
+   "w": 150,
+   "rot": 0,
+   "label": "CPT1",
+   "showLabel": true
+  }
+ ],
+ "tab": [],
+ "fond": true,
+ "tp": null,
+ "uni": [],
+ "multi": [],
+ "cart": true,
+ "formateur": "DUPIN",
+ "consigne": "",
+ "orient": {},
+ "binomes": null,
+ "binomesAt": null,
+ "absents": [],
+ "defis": null,
+ "defisAt": null,
+ "challenge": null,
+ "animCfg": null,
+ "sx": null
+}
