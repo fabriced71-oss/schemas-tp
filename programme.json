@@ -684,19 +684,15 @@
    ]
   },
   {
-   "theme": "Le tableau de répartition, Schémas unifilaire et multifilaire roulants et automatismes",
+   "theme": "L'incendie CMSI et BAES",
    "items": [
     {
      "type": "Cours",
      "titre": "Le contacteur jour / nuit"
     },
     {
-     "type": "Cours",
-     "titre": "Commande d’un chauffe-eau (ECS) en heures creuses"
-    },
-    {
      "type": "TP",
-     "titre": "Chauffe-eau commandé par contacteur et horloge"
+     "titre": "Remise a état des boites atelier "
     }
    ],
    "days": [
@@ -930,7 +926,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T07:10:06.538Z",
+ "updatedAt": "2026-12-23T08:16:56.751Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
