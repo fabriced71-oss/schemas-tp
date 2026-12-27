@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-27T15:35:11.408Z",
+ "updatedAt": "2026-12-27T15:36:10.896Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -101,6 +101,28 @@
    "w": 150,
    "rot": 0,
    "label": "BAES1",
+   "showLabel": true
+  },
+  {
+   "id": "eu7xsdud",
+   "k": "comp",
+   "type": "DMI",
+   "cx": 410,
+   "cy": 500,
+   "w": 80,
+   "rot": 0,
+   "label": "DM1",
+   "showLabel": true
+  },
+  {
+   "id": "ts88kp1h",
+   "k": "comp",
+   "type": "DMI",
+   "cx": 565,
+   "cy": 500,
+   "w": 80,
+   "rot": 0,
+   "label": "DM2",
    "showLabel": true
   }
  ],
