@@ -693,11 +693,22 @@
     {
      "type": "TP",
      "titre": "Remise a état des boites atelier "
+    },
+    {
+     "type": "Cours",
+     "titre": "L’alarme incendie expliquée",
+     "cours": "c_incendie_s8"
     }
    ],
    "days": [
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_incendie_s8",
+       "titre": "L’alarme incendie expliquée : SSI, types 1 à 4, câblage (cours animé)",
+       "link": "https://claude.ai/artifact/VosYe9k1ZNjeastLdDqhCd"
+      }
+     ],
      "fiches": []
     },
     {
@@ -926,7 +937,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T08:16:56.751Z",
+ "updatedAt": "2026-12-27T15:25:50.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
