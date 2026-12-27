@@ -937,7 +937,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-27T19:39:32.042Z",
+ "updatedAt": "2026-12-27T21:18:09.347Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -1113,6 +1113,14 @@
    "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à trouver en 30 minutes (2 sur le chauffe-eau, 2 sur le groupe de sécurité et le réseau ECS, 2 sur le contacteur jour/nuit). Pannes tirées au hasard. Le jeu se bloque si l’élève le quitte (code dans « Suivi des élèves »). Classement des 10 meilleurs à la fin.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/chauffe-eau-en-panne.html",
    "vis": true
+  },
+  {
+   "id": "app_qcmivmc",
+   "titre": "QCM Incendie, chauffage et VMC – contrôle anti-fraude",
+   "type": "QCM",
+   "desc": "30 questions (sécurité incendie SSI, chauffage électrique, ventilation VMC). Identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur.",
+   "url": "https://qcm-incendie-vmc-antifraude.netlify.app/",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -1137,7 +1145,8 @@
   "app_maison",
   "app_vmcpanne",
   "app_tabpanne",
-  "app_cepanne"
+  "app_cepanne",
+  "app_qcmivmc"
  ],
  "appRes": {
   "app_habrevbs": {
