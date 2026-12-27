@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-27T15:38:05.622Z",
+ "updatedAt": "2026-12-27T19:29:53.366Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -53,7 +53,52 @@
  "fond": true,
  "tp": null,
  "uni": [],
- "multi": [],
+ "multi": [
+  {
+   "id": "vkzje2w6",
+   "k": "comp",
+   "type": "M_au_nc",
+   "cx": 375,
+   "cy": 405,
+   "w": 43,
+   "rot": 0,
+   "label": "AU1",
+   "showLabel": true
+  },
+  {
+   "id": "yy1hldxp",
+   "k": "comp",
+   "type": "M_au_nc",
+   "cx": 510,
+   "cy": 405,
+   "w": 43,
+   "rot": 0,
+   "label": "AU2",
+   "showLabel": true
+  },
+  {
+   "id": "yxzbefjb",
+   "k": "comp",
+   "type": "M_au_nc",
+   "cx": 675,
+   "cy": 405,
+   "w": 43,
+   "rot": 0,
+   "label": "AU3",
+   "showLabel": true
+  },
+  {
+   "id": "j3xmv0j5",
+   "k": "comp",
+   "type": "M_au_nc",
+   "cx": 850,
+   "cy": 405,
+   "w": 43,
+   "rot": 0,
+   "label": "AU4",
+   "showLabel": true
+  }
+ ],
  "cart": true,
  "formateur": "DUPIN",
  "consigne": "",
