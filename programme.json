@@ -698,11 +698,6 @@
      "type": "Cours",
      "titre": "L’alarme incendie expliquée",
      "cours": "c_incendie_s8"
-    },
-    {
-     "type": "Cours",
-     "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1",
-     "cours": "c_schemas_incendie_s8"
     }
    ],
    "days": [
@@ -717,13 +712,7 @@
      "fiches": []
     },
     {
-     "cours": [
-      {
-       "id": "c_schemas_incendie_s8",
-       "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1 (principe et multifilaire)",
-       "link": "https://claude.ai/artifact/8wjgYmj5fbyW6McoqhzaiF"
-      }
-     ],
+     "cours": [],
      "fiches": []
     },
     {
@@ -948,7 +937,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-27T15:53:03.000Z",
+ "updatedAt": "2026-12-27T19:38:23.178Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -1116,6 +1105,14 @@
    "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à trouver en 30 minutes (2 sur télérupteur, 2 sur minuterie, 2 sur contacteur jour/nuit), avec consignation. Pannes tirées au hasard. Bilan à montrer au formateur.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/tableau-en-panne.html",
    "vis": true
+  },
+  {
+   "id": "app_cepanne",
+   "titre": "Jeu de dépannage « Chauffe-eau en panne » – plombiers",
+   "type": "Autre",
+   "desc": "Jeu individuel sur téléphone : prénom et nom, 6 pannes à trouver en 30 minutes (2 sur le chauffe-eau, 2 sur le groupe de sécurité et le réseau ECS, 2 sur le contacteur jour/nuit). Pannes tirées au hasard. Le jeu se bloque si l’élève le quitte (code dans « Suivi des élèves »). Classement des 10 meilleurs à la fin.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/chauffe-eau-en-panne.html",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -1139,7 +1136,8 @@
   "app_hexidbr",
   "app_maison",
   "app_vmcpanne",
-  "app_tabpanne"
+  "app_tabpanne",
+  "app_cepanne"
  ],
  "appRes": {
   "app_habrevbs": {
