@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-27T15:33:54.409Z",
+ "updatedAt": "2026-12-27T15:35:11.408Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -96,8 +96,8 @@
    "id": "ijelxypq",
    "k": "comp",
    "type": "BAES",
-   "cx": 695,
-   "cy": 330,
+   "cx": 750,
+   "cy": 287.39393939393943,
    "w": 150,
    "rot": 0,
    "label": "BAES1",
