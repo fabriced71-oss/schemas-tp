@@ -1336,8 +1336,8 @@ const xsave=()=>{try{localStorage.setItem(EX.K,JSON.stringify(XS));}catch(e){}};
 const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("");
 function exPost(e,extra){
   if(!XS.id)return;const o=Object.assign({v:1,e,sid:XS.id.sid,prenom:XS.id.prenom,nom:XS.id.nom,classe:XS.id.classe||"",app:"Examen blanc "+(EX.lvl||""),t:Date.now()},extra||{});
-  try{fetch("https://ntfy.sh/"+EX.topic,{method:"POST",body:JSON.stringify(o)}).catch(()=>{});}catch(x){}
-  if(e==="fraude"||e==="demande"){try{fetch("https://ntfy.sh/"+EX.topic+"-alerte",{method:"POST",body:`${o.prenom} ${o.nom} (${o.app}) : ${e==="fraude"?"a quitté l'examen":"demande le code de déblocage"}${o.q?" · question "+o.q:""}. Ouvrez le suivi des élèves.`}).catch(()=>{});}catch(x){}}
+  try{fetch("https://eidf-suivi.netlify.app/r/"+EX.topic,{method:"POST",body:JSON.stringify(o)}).catch(()=>{});}catch(x){}
+  if(e==="fraude"||e==="demande"){try{fetch("https://eidf-suivi.netlify.app/r/"+EX.topic+"-alerte",{method:"POST",body:`${o.prenom} ${o.nom} (${o.app}) : ${e==="fraude"?"a quitté l'examen":"demande le code de déblocage"}${o.q?" · question "+o.q:""}. Ouvrez le suivi des élèves.`}).catch(()=>{});}catch(x){}}
 }
 function exOverlay(html){let o=document.getElementById("exlock");if(!o){o=document.createElement("div");o.id="exlock";document.body.appendChild(o);}o.innerHTML=`<div class="exbox">${html}</div>`;o.hidden=false;return o;}
 function exClose(){const o=document.getElementById("exlock");if(o)o.remove();}
@@ -1372,7 +1372,7 @@ let exFinTimer=null;
 async function exSendFin(){
   if(!XS.fin||XS.fin.sent)return;
   const o=Object.assign({v:1,e:"fin",sid:XS.id.sid,prenom:XS.id.prenom,nom:XS.id.nom,classe:XS.id.classe||"",app:"Examen blanc "+(XS.lvl||""),t:Date.now()},{score:XS.fin.score,total:XS.fin.total,pct:XS.fin.pct,res:XS.fin.res,fa:XS.fin.fa});
-  let ok=false;try{ok=(await fetch("https://ntfy.sh/"+EX.topic,{method:"POST",body:JSON.stringify(o)})).ok;}catch(e){}
+  let ok=false;try{ok=(await fetch("https://eidf-suivi.netlify.app/r/"+EX.topic,{method:"POST",body:JSON.stringify(o)})).ok;}catch(e){}
   if(ok){XS.fin.sent=true;xsave();clearTimeout(exFinTimer);}else{clearTimeout(exFinTimer);exFinTimer=setTimeout(exSendFin,8000);}
   const z=document.getElementById("exsent");if(z)z.textContent=ok?"✔ Résultat transmis au formateur.":"Transmission en cours… gardez cette page ouverte avec du réseau.";
 }
@@ -1398,7 +1398,7 @@ function exStart(){
 /* remise à zéro à distance par le formateur (bouton ↺ Reset du suivi des élèves) */
 let exES=null;
 function exListen(){if(exES||!XS.id||!window.EventSource)return;
-  try{exES=new EventSource("https://ntfy.sh/"+EX.topic+"/sse?since=2h");
+  try{exES=new EventSource("https://eidf-suivi.netlify.app/r/"+EX.topic+"/sse?since=2h");
     exES.onmessage=ev=>{try{const m=JSON.parse(ev.data);const d=JSON.parse(m.message);
       if(d&&d.e==="cmd_reset"&&XS.id&&d.to===XS.id.sid&&d.k===exCode(d.to,"reset"+d.t)){exPost("reinit",{par:"formateur"});try{exES.close()}catch(e){}
         setTimeout(()=>{try{localStorage.removeItem(EX.K)}catch(e){}location.reload();},900);}}catch(e){}};}catch(e){}}

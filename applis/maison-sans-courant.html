@@ -166,7 +166,7 @@ addEventListener('input',e=>{const t=e.target;if(t.id==='pre')cfg.pre=t.value;if
 const mesure=()=>({ok:S.ok.length,err:S.err,ind:S.hint.length,secu:0});
 /* ---------- suivi formateur, blocage à la sortie, classement ----------
    Même protocole que « Suivi des élèves » de l'Atelier Schémas (messages ntfy gardés 12 h). */
-const GA='Jeu Maison sans courant',TP='eidf-jeux-4b9e17c2d60a83f5',NT='https://ntfy.sh/';
+const GA='Jeu Maison sans courant',TP='eidf-jeux-4b9e17c2d60a83f5',NT='https://eidf-suivi.netlify.app/r/';
 const h53=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
 const codeDe=(sid,lk)=>String(1000+h53('deb|eidf-deb-7c41b9|'+sid+'|'+lk)%9000);
 const alea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
