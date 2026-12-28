@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-28T14:20:09.095Z",
+ "updatedAt": "2026-12-28T14:21:54.010Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -114,12 +114,129 @@
  "formateur": "DUPIN",
  "consigne": "",
  "orient": {},
- "binomes": null,
- "binomesAt": null,
+ "binomes": [
+  [
+   "lyz74ymn",
+   "fu4p2hsi"
+  ],
+  [
+   "9c14r03q",
+   "4wksj1km"
+  ],
+  [
+   "s3dk4zyb",
+   "uxin4zqx"
+  ],
+  [
+   "02lba9t5",
+   "0059pcjo"
+  ],
+  [
+   "qoguj9ly",
+   "y3oh8f93"
+  ],
+  [
+   "hzzonox3",
+   "t2ffd34e"
+  ],
+  [
+   "s5bas3jo",
+   "368ocbqw"
+  ],
+  [
+   "oddzc9v7",
+   "nqqsciba"
+  ],
+  [
+   "bdbw7d8a",
+   "wp1yz0j8"
+  ],
+  [
+   "568xt5xk",
+   "3peivxaw"
+  ],
+  [
+   "k07b6fxi",
+   "fkbv2aoa"
+  ],
+  [
+   "hlkx9j5w"
+  ]
+ ],
+ "binomesAt": "2026-12-28T14:21:34.007Z",
  "absents": [],
- "defis": null,
- "defisAt": null,
- "challenge": null,
+ "defis": [
+  [
+   [
+    "s3dk4zyb",
+    "uxin4zqx"
+   ],
+   [
+    "bdbw7d8a",
+    "wp1yz0j8"
+   ]
+  ],
+  [
+   [
+    "qoguj9ly",
+    "y3oh8f93"
+   ],
+   [
+    "oddzc9v7",
+    "nqqsciba"
+   ]
+  ],
+  [
+   [
+    "s5bas3jo",
+    "368ocbqw"
+   ],
+   [
+    "hlkx9j5w"
+   ]
+  ],
+  [
+   [
+    "k07b6fxi",
+    "fkbv2aoa"
+   ],
+   [
+    "02lba9t5",
+    "0059pcjo"
+   ]
+  ],
+  [
+   [
+    "lyz74ymn",
+    "fu4p2hsi"
+   ],
+   [
+    "9c14r03q",
+    "4wksj1km"
+   ]
+  ],
+  [
+   [
+    "568xt5xk",
+    "3peivxaw"
+   ],
+   [
+    "hzzonox3",
+    "t2ffd34e"
+   ]
+  ]
+ ],
+ "defisAt": "2026-12-28T14:21:34.007Z",
+ "challenge": {
+  "cfg": {
+   "p": 6,
+   "e": 0,
+   "t": 14,
+   "dur": 20
+  },
+  "res": {},
+  "start": {}
+ },
  "animCfg": null,
  "sx": null
 }
