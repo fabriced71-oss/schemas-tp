@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-28T14:21:54.010Z",
+ "updatedAt": "2026-12-28T16:37:53.976Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -57,6 +57,72 @@
    "w": 80,
    "rot": 0,
    "label": "DM1",
+   "showLabel": true
+  },
+  {
+   "id": "5ayno5rf",
+   "k": "comp",
+   "type": "AL4",
+   "cx": 545,
+   "cy": 226.3075,
+   "w": 139,
+   "rot": 0,
+   "label": "AL1",
+   "showLabel": true
+  },
+  {
+   "id": "f6o9jwyb",
+   "k": "comp",
+   "type": "DOF",
+   "cx": 745,
+   "cy": 135,
+   "w": 75,
+   "rot": 0,
+   "label": "DF1",
+   "showLabel": true
+  },
+  {
+   "id": "gq3g9zgh",
+   "k": "comp",
+   "type": "DS",
+   "cx": 920,
+   "cy": 140,
+   "w": 75,
+   "rot": 0,
+   "label": "DS1",
+   "showLabel": true
+  },
+  {
+   "id": "lxo8lso7",
+   "k": "comp",
+   "type": "DAAF",
+   "cx": 800,
+   "cy": 315,
+   "w": 70,
+   "rot": 0,
+   "label": "DF2",
+   "showLabel": true
+  },
+  {
+   "id": "z8fbnizs",
+   "k": "comp",
+   "type": "DOF",
+   "cx": 990,
+   "cy": 325,
+   "w": 75,
+   "rot": 0,
+   "label": "DF3",
+   "showLabel": true
+  },
+  {
+   "id": "rv0nm0q3",
+   "k": "comp",
+   "type": "DSF",
+   "cx": 660,
+   "cy": 440,
+   "w": 75,
+   "rot": 0,
+   "label": "DS2",
    "showLabel": true
   }
  ],
