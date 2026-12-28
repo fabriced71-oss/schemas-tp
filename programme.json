@@ -698,6 +698,11 @@
      "type": "Cours",
      "titre": "L’alarme incendie expliquée",
      "cours": "c_incendie_s8"
+    },
+    {
+     "type": "Cours",
+     "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1",
+     "cours": "c_schemas_incendie_s8"
     }
    ],
    "days": [
@@ -712,7 +717,13 @@
      "fiches": []
     },
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "c_schemas_incendie_s8",
+       "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1 (principe et multifilaire)",
+       "link": "https://claude.ai/artifact/8wjgYmj5fbyW6McoqhzaiF"
+      }
+     ],
      "fiches": []
     },
     {
@@ -937,7 +948,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-27T21:18:09.347Z",
+ "updatedAt": "2026-12-28T08:58:15.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
