@@ -2,7 +2,7 @@
  "id": "58z99cc6",
  "titre": "alarme incendie avec base ",
  "semaine": 5,
- "updatedAt": "2026-12-28T14:11:38.118Z",
+ "updatedAt": "2026-12-28T14:20:09.095Z",
  "els": [
   {
    "id": "6p27gxfb",
@@ -52,8 +52,8 @@
    "id": "rfhdv1lp",
    "k": "comp",
    "type": "DMI",
-   "cx": 865,
-   "cy": 525,
+   "cx": 815,
+   "cy": 620,
    "w": 80,
    "rot": 0,
    "label": "DM1",
