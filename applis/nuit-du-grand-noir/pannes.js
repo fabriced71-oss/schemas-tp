@@ -93,11 +93,12 @@ class Armoire{
    else if(c.ty=='nf'){if(!hs&&!c.app)L.push([n('11'),n('12'),RF])}
    else if(c.ty=='no'){if(!hs&&c.app)L.push([n('13'),n('14'),RF])}
    else if(c.ty=='km'){if(!this.a('bob',id))L.push([n('A1'),n('A2'),c.R]);if(c.col&&!this.a('aux',id))L.push([n('13'),n('14'),RF])}
-   else if(c.ty=='kmp'){if(!this.a('bob',id))L.push([n('A1'),n('A2'),c.R]);if(c.col)L.push([n('1'),n('2'),RF])}
+   else if(c.ty=='kmp'){if(!this.a('bob',id))L.push([n('A1'),n('A2'),c.R]);if(c.col&&!this.a('aux',id))L.push([n('1'),n('2'),RF])}
    else if(c.ty=='rt'){if(!this.a('decl',id))L.push([n('95'),n('96'),RF])}
    else if(c.ty=='cre'){if(!hs)L.push([n('1'),n('2'),RF])}
    else if(c.ty=='bat')L.push([n('+'),n('-'),hs?.4:.03,hs?1.4:12.6]);
-   else if(c.ty=='ond')L.push([n('+'),n('-'),c.R])}
+   else if(c.ty=='ond')L.push([n('+'),n('-'),c.R]);
+   else if(EL2[c.ty])EL2[c.ty](this,c,n,hs,L)}
   return L}
  src(){const g=this.m.genre,s=Math.sqrt(3)/2;if(g=='dc')return{};if(g=='tri')return{'Q0.1':[230.9,0],'Q0.3':[-115.5,-230.9*s],'Q0.5':[-115.5,230.9*s]};return{'Q0.1':[230,0],'Q0.N':[0,0],'PE.T':[0,0]}}
  res(ex=[],mort=false,inj){const L=[...this.el(),...ex],N={};let n=0;const id=k=>k in N?N[k]:N[k]=n++;Object.keys(this.pos).forEach(id);L.forEach(e=>{id(e[0]);id(e[1])});
@@ -111,7 +112,7 @@ class Armoire{
  volt(a,b,ex){const v=this.res([[a,b,1e7],...(ex||[])]),x=v(a),y=v(b);return Math.hypot(x[0]-y[0],x[1]-y[1])}
  vdc(a,b){const v=this.res([[a,b,1e7]]);return v(a)[0]-v(b)[0]}
  ohm(a,b){const v=this.res([],true,[a,b]);return Math.abs(v(a)[0]-v(b)[0])/1e-3}
- regle(){this.saut=false;for(let i=0;i<4;i++){const v=this.res();let ch=false;for(const id in this.c){const c=this.c[id];
+ regle(){this.saut=false;for(let i=0;i<7;i++){const v=this.res();let ch=false;for(const id in this.c){const c=this.c[id];if(RG2(this,c,(a,b)=>{const x=v(id+'.'+a),y=v(id+'.'+b);return Math.hypot(x[0]-y[0],x[1]-y[1])}))ch=true;
    if(c.ty=='km'||c.ty=='kmp'){const n=this.a('bob',id)?0:Math.abs(v(id+'.A1')[0]-v(id+'.A2')[0])>150?1:0;if(n!=c.col){c.col=n;ch=true}}
    if(c.ddr&&c.on){const f=(a,b)=>(v(id+'.'+a)[0]-v(id+'.'+b)[0])/RF;if(Math.abs(f('1','2')+f('N','N2'))>.025){c.on=0;this.saut=true;ch=true}}}if(!ch)break}}
  gagne(){return this.m.ok(this)}
@@ -145,5 +146,6 @@ function dessine(p,v,t){const c=p,out=[];
   else if(k.ty=='cre')s=bx(88,84)+'<circle cx="26" cy="42" r="13" fill="#1d2b4f"/><path d="M29 33a9 9 0 100 18a11 11 0 010-18z" fill="#ffe48a"/>'+tx('Nuit',68,46,11.5,'#33434a');
   else if(k.ty=='pha'){const on=W(n('L'),n('N'))>200&&!p.a('hs',id);s=bx(150,92,'#24333b')+(on?'<circle cx="75" cy="54" r="95" fill="url(#gl)"/>':'')+`<ellipse cx="75" cy="56" rx="27" ry="29" fill="${on?'#fff3b8':'#aebfc4'}" stroke="#18242b" stroke-width="2"/><path d="M52 42h46M49 50h52M49 60h52M52 69h46" stroke="${on?'#e9b93b':'#7b8c92'}" stroke-width="2"/>`}
   else if(k.ty=='bar')s=bx(70,34,'#c98a3c')+'<path d="M12 20h12M46 20h12" stroke="#7a4d17" stroke-width="5" stroke-dasharray="4 3"/>';
+  if(DS2[k.ty])s=DS2[k.ty](p,k,(a,b)=>W(n(a),n(b)));
   out.push(`<g transform="translate(${k.x},${k.y})">${s}</g>`)}
  return out.join('')}
