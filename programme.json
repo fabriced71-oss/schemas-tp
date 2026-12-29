@@ -711,7 +711,15 @@
       {
        "id": "c_incendie_s8",
        "titre": "L’alarme incendie expliquée : SSI, types 1 à 4, câblage (cours animé)",
-       "link": "https://claude.ai/artifact/VosYe9k1ZNjeastLdDqhCd"
+       "link": "https://claude.ai/artifact/N5criaJ7sZXxsKRTGXFeyd"
+      },
+      {
+       "id": "c_incendie_s8_pptx",
+       "titre": "L’alarme incendie expliquée – version PowerPoint (45 diapositives)",
+       "fname": "Lundi - L’alarme incendie expliquée.pptx",
+       "ftype": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+       "size": 14647902,
+       "bundled": "inc8lundi"
       }
      ],
      "fiches": []
@@ -722,6 +730,14 @@
        "id": "c_schemas_incendie_s8",
        "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1 (principe et multifilaire)",
        "link": "https://claude.ai/artifact/8wjgYmj5fbyW6McoqhzaiF"
+      },
+      {
+       "id": "c_schemas_incendie_s8_pptx",
+       "titre": "Alarme incendie : schémas des types 4, 3, 2 et 1 – version PowerPoint (14 diapositives)",
+       "fname": "Mardi - Alarme incendie schémas types 4-3-2-1.pptx",
+       "ftype": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+       "size": 1891770,
+       "bundled": "inc8mardi"
       }
      ],
      "fiches": []
@@ -948,7 +964,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-28T20:54:43.233Z",
+ "updatedAt": "2026-12-29T11:49:24.502Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -975,7 +991,10 @@
   "c_habbsdiapo",
   "c_habbrdiapo",
   "c_hab_appli_bs",
-  "c_hab_appli_br"
+  "c_hab_appli_br",
+  "c_incendie_s8",
+  "c_incendie_s8_pptx",
+  "c_schemas_incendie_s8_pptx"
  ],
  "tpInstalled": [
   "tp_s4_espace1",
@@ -1140,6 +1159,14 @@
    "desc": "Jeu individuel en 3D sur téléphone ou ordinateur : rallumer un village en trouvant de vraies pannes au multimètre (différentiel, va-et-vient, triphasé, contacteur, batteries, phare). Consignation obligatoire, pannes tirées au hasard. Classement des 10 meilleurs et remise à zéro dans « Suivi des élèves ». Le jeu se bloque si l’élève le quitte.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/nuit-du-grand-noir/index.html",
    "vis": true
+  },
+  {
+   "id": "app_maisonneuve",
+   "titre": "Challenge « La maison à brancher » – installation neuve en 3D",
+   "type": "Autre",
+   "desc": "Jeu individuel en 3D sur téléphone ou ordinateur : équiper une maison en construction avant la visite de contrôle (prise de terre, séjour, cuisine, chambre, volumes de la salle de bains, tableau). Plans tirés au hasard, remarques expliquées. Classement des 10 meilleurs et remise à zéro dans « Suivi des élèves ». Le jeu se bloque si l’élève le quitte.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/maison-a-brancher/index.html",
+   "vis": true
   }
  ],
  "appsInstalled": [
@@ -1166,7 +1193,8 @@
   "app_tabpanne",
   "app_cepanne",
   "app_qcmivmc",
-  "app_nuit"
+  "app_nuit",
+  "app_maisonneuve"
  ],
  "appRes": {
   "app_habrevbs": {
