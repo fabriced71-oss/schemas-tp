@@ -302,24 +302,57 @@ const FDEFS=`<defs><linearGradient id="gEnc" x1="0" y1="0" x2="0" y2="1"><stop o
 <linearGradient id="gSlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2226"/><stop offset="1" stop-color="#3a4047"/></linearGradient>
 <linearGradient id="gInd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e6e5"/><stop offset=".5" stop-color="#d3d6d5"/><stop offset="1" stop-color="#bfc3c2"/></linearGradient>
 <pattern id="pPerf" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e2e5e1"/><circle cx="7" cy="7" r="1.1" fill="#c4c9c3"/></pattern>
+<linearGradient id="gNose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f6f7f8"/><stop offset="1" stop-color="#e9ebee"/></linearGradient>
+<linearGradient id="gRec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9afb7"/><stop offset=".15" stop-color="#cdd2d8"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+<linearGradient id="gLevB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f3f8f"/><stop offset=".5" stop-color="#3a63c4"/><stop offset="1" stop-color="#173276"/></linearGradient>
+<radialGradient id="gTest" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#f1c84b"/><stop offset="1" stop-color="#b8921f"/></radialGradient>
 <filter id="fSh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".22"/></filter>
 <filter id="fDev" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#000" flood-opacity=".35"/></filter></defs>`;
-function devFace(it,x,y,w,mh){const cx=x+w/2,S='stroke="none"';let s=`<rect x="${x+.6}" y="${y}" width="${w-1.2}" height="${mh}" rx="2.5" fill="url(#gBody)" stroke="#a9aeb5" stroke-width=".8" filter="url(#fDev)"/>`
- +`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="${mh-6}" rx="1.5" fill="none" stroke="#e1e4e8" stroke-width=".7"/>`;
- const big=(t,yy)=>`<text x="${cx}" y="${yy}" text-anchor="middle" style="font-size:10.5px;font-weight:700;font-family:Arial,sans-serif">${esc(t)}</text>`,
- small=(t,yy)=>`<text x="${cx}" y="${yy}" text-anchor="middle" style="font-size:6.5px;fill:#555;font-family:Arial,sans-serif">${esc(t)}</text>`;
- const lever=(lx,on=true)=>`<rect x="${lx-7.5}" y="${y+30}" width="15" height="36" rx="3" fill="#c9cdd3" stroke="#9fa5ad" stroke-width=".6" ${''}/><rect x="${lx-5.5}" y="${y+(on?32:46)}" width="11" height="18" rx="2" fill="url(#gLev)" ${S}/><rect x="${lx-4.5}" y="${y+(on?33:47)}" width="9" height="2.2" rx="1" fill="#7b828c" ${S}/><rect x="${lx-4}" y="${y+70}" width="8" height="4.5" rx="1" fill="${on?'#d9362b':'#3aa356'}" ${S}/>`;
- if(it.t==='q'){s+=big(it.top,y+15)+small(it.c&&it.c.poles||'1P+N',y+24)+lever(cx)+`<rect x="${cx-11}" y="${y+77}" width="22" height="9" fill="#fff" stroke="#333" stroke-width=".6"/><text x="${cx}" y="${y+84}" text-anchor="middle" style="font-size:6.3px;font-weight:700;font-family:Arial,sans-serif">${pdcA(pdcOf(it.c||{}))}</text>`}
- else if(it.t==='id'){s+=big(it.top,y+15)+small(it.sub,y+24)+lever(cx-8)+`<circle cx="${x+w-12}" cy="${y+44}" r="5.5" fill="#f1c84b" stroke="#b28f22" stroke-width=".7"/><text x="${x+w-12}" y="${y+46.5}" text-anchor="middle" style="font-size:7px;font-weight:700;font-family:Arial,sans-serif">T</text>`
-  +`<path d="M${x+w-17} ${y+60} h10 M${x+w-12} ${y+56} v8" stroke="#666" stroke-width=".8"/>`+small('ΔI',y+84)}
- else if(it.t==='km'){s+=big('KM',y+15)+small('20A',y+24)+`<rect x="${cx-9}" y="${y+32}" width="18" height="30" rx="2" fill="#d4d7dc" stroke="#9fa5ad" stroke-width=".6"/><rect x="${cx-3}" y="${y+40}" width="6" height="13" rx="1.5" fill="url(#gLev)" ${S}/>`
-  +`<text x="${cx}" y="${y+38}" text-anchor="middle" style="font-size:5px;font-family:Arial,sans-serif">I</text><text x="${cx}" y="${y+60}" text-anchor="middle" style="font-size:5px;font-family:Arial,sans-serif">0</text><circle cx="${cx}" cy="${y+72}" r="2.6" fill="#3fbf5f" ${S}/>`+small('AUTO',y+84)}
- else if(it.t==='tl'){s+=big('TL',y+15)+small('16A',y+24)+`<circle cx="${cx}" cy="${y+48}" r="9" fill="#d4d7dc" stroke="#9fa5ad" stroke-width=".6"/><circle cx="${cx}" cy="${y+48}" r="6" fill="url(#gLev)" ${S}/>`+small('I / 0',y+72)+small('230V~',y+84)}
- else if(it.t==='mn'){s+=big('MN',y+15)+small('1-7 min',y+24)+`<circle cx="${cx}" cy="${y+47}" r="10" fill="#f4f5f6" stroke="#9fa5ad" stroke-width=".7"/><path d="M${cx} ${y+47} L${cx+6} ${y+41}" stroke="#222" stroke-width="1.6"/>`
-  +[0,1,2,3,4,5,6].map(i=>{const a=Math.PI*(0.75+i*0.25),r1=10,r2=12.5;return `<path d="M${cx+Math.cos(a)*r1} ${y+47+Math.sin(a)*r1} L${cx+Math.cos(a)*r2} ${y+47+Math.sin(a)*r2}" stroke="#777" stroke-width=".6"/>`}).join('')+`<rect x="${cx-4}" y="${y+64}" width="8" height="6" rx="1.5" fill="url(#gLev)" ${S}/>`+small('230V~',y+84)}
- else if(it.t==='pf'){s+=big('SPD',y+15)+small(tri()?'3P+N':'1P+N',y+24)+[0,1].map(k=>{const xx=x+4+k*(w-8)/2;return `<rect x="${xx}" y="${y+30}" width="${(w-8)/2-2}" height="40" rx="2" fill="#eceef1" stroke="#9fa5ad" stroke-width=".6"/><rect x="${xx+4}" y="${y+36}" width="${(w-8)/2-10}" height="8" rx="1" fill="#39a957" ${S}/>`}).join('')+small('Type 2',y+84)}
- return s+`<text x="${cx}" y="${y+mh-4}" text-anchor="middle" style="font-size:7px;font-weight:700;fill:#1546c9;font-family:Arial,sans-serif">${esc(it.rep)}</text>`}
-function drawFac(){reps();const L=layoutRows(),mw=36,mh=96,lab=32,rh=lab+mh+52,px=60,top=110,W=Math.max(L.R*mw+px*2,520),ox=(W-(L.R*mw+px*2))/2+px,
+function devFace(it,x,y,w,mh){const cx=x+w/2,N='stroke="none"',A='font-family:Arial,Helvetica,sans-serif';
+ const T=(tx,ty,t,sz,o='')=>`<text x="${tx}" y="${ty}" text-anchor="middle" style="font-size:${sz}px;${A};${o}">${esc(t)}</text>`;
+ // boîtier : flancs ombrés, nez en relief, liseré
+ let s=`<rect x="${x+.5}" y="${y}" width="${w-1}" height="${mh}" rx="2" fill="url(#gBody)" stroke="#9aa0a8" stroke-width=".7" filter="url(#fDev)"/>`
+  +`<rect x="${x+2.5}" y="${y+3}" width="${w-5}" height="${mh-6}" rx="2.5" fill="url(#gNose)" stroke="#d3d7dc" stroke-width=".6"/>`
+  +`<path d="M${x+3} ${y+4} h${w-6}" stroke="#fff" stroke-width="1"/>`;
+ const rocker=(lx,lw,on=true,col='lev')=>{const top=y+33,h=46,ly=on?top+2:top+h-26;return `<rect x="${lx-lw/2-2}" y="${top}" width="${lw+4}" height="${h}" rx="4" fill="url(#gRec)" stroke="#8e959e" stroke-width=".6"/>`
+  +`<rect x="${lx-lw/2+.5}" y="${ly+24}" width="${lw-1}" height="3" rx="1.5" fill="#000" opacity=".22" ${N}/>`
+  +`<rect x="${lx-lw/2}" y="${ly}" width="${lw}" height="24" rx="3" fill="url(#g${col==='blue'?'LevB':'Lev'})" ${N}/>`
+  +`<rect x="${lx-lw/2+1.5}" y="${ly+1.2}" width="${lw-3}" height="2" rx="1" fill="#fff" opacity=".35" ${N}/>`
+  +[0,1,2].map(i=>`<rect x="${lx-lw/2+3}" y="${ly+12+i*3.2}" width="${lw-6}" height="1.1" rx=".5" fill="#000" opacity=".35" ${N}/>`).join('')
+  +T(lx,ly+9.5,on?'I':'O',6.5,'fill:#fff;font-weight:700')};
+ const win=(wx,wy,on=true,ww=10)=>`<rect x="${wx-ww/2-1}" y="${wy-1}" width="${ww+2}" height="7" rx="1.5" fill="#2b2f35" ${N}/><rect x="${wx-ww/2}" y="${wy}" width="${ww}" height="5" rx="1" fill="${on?'#d93a2b':'#2fa14a'}" ${N}/>`;
+ const brkSym=(sx,sy)=>`<g stroke="#444" stroke-width=".6" fill="none"><path d="M${sx} ${sy} v3 M${sx} ${sy+9} v3 M${sx} ${sy+9} l-3 -5.5"/><path d="M${sx-1.5} ${sy+1.5} l3 3 M${sx+1.5} ${sy+1.5} l-3 3"/></g>`;
+ const clip=`<rect x="${x+4}" y="${y+mh-14}" width="${w-8}" height="10" rx="1.5" fill="#fff" stroke="#b7bcc3" stroke-width=".6"/>`+T(cx,y+mh-6.5,it.rep,7,'font-weight:700;fill:#1546c9');
+ if(it.t==='q'){const c=it.c||{},v=pdcOf(c);
+  s+=T(cx,y+15,it.top,11.5,'font-weight:700')+T(cx,y+23.5,(c.poles||'1P+N')+'  '+(c.courbe||'C'),5.2,'fill:#555')+T(cx,y+30.5,'I ON',4.6,'fill:#b03027;font-weight:700')
+   +rocker(cx,w-16)+win(cx,y+82)
+   +`<rect x="${cx-12}" y="${y+91}" width="17" height="8" fill="#fff" stroke="#333" stroke-width=".55"/>`+T(cx-3.5,y+97.2,pdcA(v),5.4,'font-weight:700')
+   +`<rect x="${cx+6}" y="${y+91}" width="7" height="8" fill="#fff" stroke="#333" stroke-width=".55"/>`+T(cx+9.5,y+97.2,'3',5.4,'font-weight:700')}
+ else if(it.t==='id'){const g=it.g||{},cl=g.classe||'AC',lx=x+15;
+  s+=T(cx,y+14,(g.cal||40)+' A',11.5,'font-weight:700')+T(cx,y+23,'IΔn '+(g.sens||30)+' mA · 230V~',5.2,'fill:#555')
+   +rocker(lx,18)+win(lx,y+82)
+   +`<circle cx="${x+w-15}" cy="${y+44}" r="6.5" fill="#d7dbe0" stroke="#8e959e" stroke-width=".6"/><circle cx="${x+w-15}" cy="${y+44}" r="4.8" fill="url(#gTest)" ${N}/>`+T(x+w-15,y+46.4,'T',6.5,'font-weight:700')
+   +`<rect x="${x+w-27}" y="${y+56}" width="24" height="14" rx="1.5" fill="#fff" stroke="#555" stroke-width=".55"/>`
+   +(cl==='AC'?`<path d="M${x+w-24} ${y+63} q3 -7 6 0 t6 0" stroke="#222" stroke-width=".9" fill="none"/>`
+    :cl==='A'?`<path d="M${x+w-25} ${y+61} q2.5 -5 5 0 t5 0" stroke="#222" stroke-width=".8" fill="none"/><path d="M${x+w-25} ${y+67} q2.5 -4 5 0 h5" stroke="#222" stroke-width=".8" fill="none"/>`
+    :T(x+w-15,y+65.5,cl,7,'font-weight:700'))+T(x+w-15,y+77,'Type '+cl,5.2,'font-weight:700')
+   +`<rect x="${x+w-27}" y="${y+86}" width="24" height="8" fill="#fff" stroke="#333" stroke-width=".55"/>`+T(x+w-15,y+92.3,'ΔI  RCCB',5,'font-weight:700')}
+ else if(it.t==='km'){s+=T(cx,y+15,'KM',11,'font-weight:700')+T(cx,y+23.5,'20A · 2NO',5.2,'fill:#555')
+   +`<rect x="${cx-7}" y="${y+33}" width="14" height="40" rx="3" fill="url(#gRec)" stroke="#8e959e" stroke-width=".6"/><rect x="${cx-4.5}" y="${y+46}" width="9" height="12" rx="2" fill="url(#gLev)" ${N}/><rect x="${cx-3}" y="${y+47}" width="6" height="1.5" fill="#fff" opacity=".35" ${N}/>`
+   +T(cx+10.5,y+39,'I',5,'font-weight:700')+T(cx+11,y+54,'A',5,'font-weight:700')+T(cx+10.5,y+70,'0',5,'font-weight:700')
+   +`<circle cx="${cx}" cy="${y+81}" r="2.8" fill="#3fbf5f" stroke="#1f7a37" stroke-width=".5"/><circle cx="${cx-.8}" cy="${y+80.2}" r=".9" fill="#d8ffe3" ${N}/>`+T(cx,y+93,'230V~',5,'fill:#555')}
+ else if(it.t==='tl'){s+=T(cx,y+15,'TL',11,'font-weight:700')+T(cx,y+23.5,'16A · 1NO',5.2,'fill:#555')+rocker(cx,w-18)
+   +`<rect x="${cx-6}" y="${y+82}" width="12" height="8" rx="2" fill="#d7dbe0" stroke="#8e959e" stroke-width=".5"/>`+T(cx,y+88,'I/O',4.8,'font-weight:700')}
+ else if(it.t==='mn'){const dy=y+50;s+=T(cx,y+15,'MN',11,'font-weight:700')+T(cx,y+23.5,'0,5-7 min',5.2,'fill:#555')
+   +`<circle cx="${cx}" cy="${dy}" r="12.5" fill="#eef0f2" stroke="#8e959e" stroke-width=".7"/><circle cx="${cx}" cy="${dy}" r="8" fill="url(#gLev)" ${N}/><path d="M${cx} ${dy} L${cx+5.2} ${dy-5.2}" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`
+   +[1,2,3,4,5,6,7].map((n,i)=>{const a=Math.PI*(0.8+i*0.233);return `<path d="M${cx+Math.cos(a)*10} ${dy+Math.sin(a)*10} L${cx+Math.cos(a)*12.5} ${dy+Math.sin(a)*12.5}" stroke="#555" stroke-width=".6"/>`}).join('')
+   +`<rect x="${cx-6}" y="${y+69}" width="12" height="9" rx="2" fill="url(#gLev)" ${N}/>`+T(cx,y+75.5,'▶',5,'fill:#fff')+`<circle cx="${cx}" cy="${y+84}" r="2.2" fill="#f2a33a" ${N}/>`+T(cx,y+95,'230V~',5,'fill:#555')}
+ else if(it.t==='pf'){const n=tri()?4:2,cw=(w-8)/n;s+=T(cx,y+14,'Parafoudre',8,'font-weight:700')+T(cx,y+22.5,'Type 2 · '+(tri()?'3P+N':'1P+N'),5.2,'fill:#555');
+  for(let k=0;k<n;k++){const xx=x+4+k*cw;s+=`<rect x="${xx+.5}" y="${y+28}" width="${cw-1}" height="52" rx="2" fill="url(#gNose)" stroke="#8e959e" stroke-width=".6"/><rect x="${xx+3}" y="${y+33}" width="${cw-6}" height="7" rx="1" fill="#2b2f35" ${N}/><rect x="${xx+4}" y="${y+34}" width="${cw-8}" height="5" rx="1" fill="#39a957" ${N}/>`
+   +`<path d="M${xx+cw/2-3} ${y+48} h6 l-3 5 z" fill="#555" ${N}/>`+[0,1,2].map(i=>`<rect x="${xx+4}" y="${y+60+i*4}" width="${cw-8}" height="1.2" fill="#9aa0a8" ${N}/>`).join('')}
+  s+=T(cx,y+88,'Imax 40 kA · Up 1,5 kV',4.8,'fill:#555')+T(cx,y+96,'Cartouches débrochables',4.6,'fill:#555')}
+ return s+clip}
+function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,px=60,top=110,W=Math.max(L.R*mw+px*2,520),ox=(W-(L.R*mw+px*2))/2+px,
  ind=P.coffret==='ind',pl=ind&&P.platine,PW=L.R*mw,pk=2,pit=[];let plH=0;
  if(pl){let cx=0,cy=0,rH=0;(P.platineItems||[]).forEach(o=>{const w=Math.min(PW-20,Math.max(30,o.l*pk)),h=Math.max(30,o.h*pk);if(cx&&cx+w>PW-20){cx=0;cy+=rH+14;rH=0}pit.push({o,x:cx,y:cy,w,h});cx+=w+14;rH=Math.max(rH,h)});plH=Math.max(150,cy+rH+44)}
  const plOff=pl?plH+20:0,H=top-lab-46+L.nb*rh+36+plOff+(L.over?L.over*rh+20:0)+120;let b=FDEFS;const ex=ox-30,ew=L.R*mw+60;
