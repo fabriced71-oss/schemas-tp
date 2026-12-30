@@ -764,7 +764,7 @@
      "type": "Cours",
      "titre": "Câblage réseau RJ45 : normes et installations",
      "cours": [
-      "rj45slid"
+      "rj45sld2"
      ]
     },
     {
@@ -784,12 +784,12 @@
     {
      "cours": [
       {
-       "id": "rj45slid",
+       "id": "rj45sld2",
        "titre": "Câblage réseau RJ45 – diaporama",
        "fname": "Câblage réseau RJ45 – diaporama.pdf",
        "ftype": "application/pdf",
-       "size": 4776465,
-       "gpath": "cours/S9/rj45slid-Cablage_reseau_RJ45_diaporama.pdf"
+       "size": 5619453,
+       "gpath": "cours/S9/rj45sld2-Cablage_reseau_RJ45_diaporama.pdf"
       }
      ],
      "fiches": []
@@ -980,7 +980,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-30T08:48:32.000Z",
+ "updatedAt": "2026-12-30T12:45:01.000Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
