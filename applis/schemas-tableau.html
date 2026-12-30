@@ -156,6 +156,19 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pl .d{flex:1}
 .msg{margin-top:10px;font-size:14px;color:var(--mut)}
 </style>
+<style>
+#afo{position:fixed;inset:0;z-index:60;background:rgba(14,20,30,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#afo>div{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(480px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#afo h2{font:600 24px/1.15 "IBM Plex Sans Condensed",sans-serif;margin:0 0 8px}#afo p{margin:8px 0}
+#afo label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);margin-top:10px}
+#afo input{min-height:46px;font-size:17px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#afo .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#afo .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#afo button{min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}#afo button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+#afo .warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+#afb{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#0f2a6b;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px max(2vw,12px) calc(8px + env(safe-area-inset-bottom));font-size:14px}
+#afb b{font-weight:600}#afb span{flex:1;min-width:180px}#afb button{min-height:40px;border-radius:8px;border:0;padding:0 14px;font-weight:600;background:#fff;color:#0f2a6b}
+body.af{padding-bottom:64px}body.af #bProj{display:none}
+</style>
 <div id="sheetHost"></div><div id="ghost" hidden></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
@@ -602,7 +615,7 @@ const base0=()=>(P.nom||'tableau').normalize('NFD').replace(/[̀-ͯ]/g,'').repla
 async function sharePDF(blob,name,msg){const f=new File([blob],name,{type:'application/pdf'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:P.nom,text:'Schémas du tableau électrique : '+P.nom});msg.textContent='PDF partagé.'}catch(e){msg.textContent=e&&e.name==='AbortError'?'Partage annulé.':'Le partage n’est pas disponible ici : téléchargez le PDF puis joignez-le à votre mail.'}}
  else msg.textContent='Le partage direct n’est pas disponible sur cet appareil : téléchargez le PDF puis joignez-le à votre mail.'}
-$('#bExp').onclick=()=>{const v0=view,lab=LAB[v0],canSh=!!navigator.canShare;
+$('#bExp').onclick=()=>{const v0=view,lab=LAB[v0],canSh=!!navigator.canShare&&!AF_ON;
  openSheet('Exporter',`<p class="msg" style="margin-top:0"><b>PDF</b> : à envoyer par mail ou à garder. Le dossier complet contient la façade, l’unifilaire, le multifilaire et la liste du matériel, une page A4 chacun.</p>
  <div class="acts" style="flex-direction:column;align-items:stretch"><button class="pri" style="margin-left:0" id="xPdf">PDF du dossier complet (4 pages)</button>${canSh?'<button id="xShare">Envoyer le PDF par mail ou message…</button>':''}<button id="xPdf1">PDF de ${esc(lab)} seulement</button></div>
  <p class="msg">Autres formats (folio affiché : ${esc(lab)}) :</p>
@@ -687,9 +700,48 @@ st.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd){e.preventDefaul
 st.addEventListener('touchend',()=>{pd=0});
 const ro=new ResizeObserver(()=>{});ro.observe(st);
 
+/* ---------- mode contrôle anti-fraude (lien ?af=1) : même protocole que les jeux et QCM de l’Atelier ---------- */
+const AF_ON=/[?&]af=1\b/.test(location.search)||location.hash==='#antifraude';
+const AFK='schemas-af-v1',AF_APP='Schémas de tableau (contrôle)',AF_TP='eidf-applis-5c8e21a7f04d',AF_NT='https://eidf-suivi.netlify.app/r/';
+const afH=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const afCode=(sid,lk)=>String(1000+afH('deb|eidf-deb-7c41b9|'+sid+'|'+lk)%9000);
+const afAlea=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+let AF=null;if(AF_ON){try{AF=JSON.parse(lsGet(AFK)||'null')}catch(e){AF=null}}
+const afSave=()=>lsSet(AFK,JSON.stringify(AF));
+const afPost=(e,x)=>fetch(AF_NT+AF_TP,{method:'POST',keepalive:true,body:JSON.stringify({v:1,e,sid:AF.sid,prenom:AF.pre,nom:AF.ini,classe:AF.classe||'',app:AF_APP,t:Date.now(),...x})}).then(r=>r.ok,()=>false);
+const afAlerte=m=>fetch(AF_NT+AF_TP+'-alerte',{method:'POST',keepalive:true,body:`${AF.pre} ${AF.ini} (${AF_APP}) : ${m}. Ouvrez le suivi des élèves.`}).catch(()=>{});
+let afWl=null;const afVeille=async()=>{try{afWl=await navigator.wakeLock?.request('screen')}catch(e){}};
+function afOverlay(html,mount){let o=$('#afo');if(!o){o=document.createElement('div');o.id='afo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.innerHTML=`<div>${html}</div>`;$('main').inert=true;mount&&mount(o);const f=o.querySelector('input');if(f)f.focus()}
+function afClose(){$('#afo')?.remove();$('main').inert=false}
+function afBanner(){let b=$('#afb');if(!AF||!AF.sid){b?.remove();document.body.classList.remove('af');return}if(!b){b=document.createElement('div');b.id='afb';document.body.appendChild(b)}document.body.classList.add('af');
+ b.innerHTML=AF.done?`<span><b>Travail rendu</b> · ${esc(AF.pre)} ${esc(AF.ini)} — vous pouvez encore exporter le PDF.</span><button id="afNew">Nouveau contrôle</button>`:`<span><b>Mode contrôle</b> · ${esc(AF.pre)} ${esc(AF.ini)} — ne quittez pas l’appli, sinon elle se bloque.</span><button id="afRend">Rendre mon travail</button>`;
+ const r=b.querySelector('#afRend');if(r)r.onclick=afRendre;const n=b.querySelector('#afNew');if(n)n.onclick=()=>{AF=null;afSave();afLogin()}}
+function afLogin(){afOverlay(`<h2>Schémas de tableau — contrôle</h2><p>Identification obligatoire avant de commencer.</p>
+ <div class="row2"><label>Prénom<input id="afP" maxlength="24" autocomplete="off"></label><label>Nom<input id="afN" maxlength="24" autocomplete="off"></label></div><label>Classe (facultatif)<input id="afC" maxlength="20" autocomplete="off"></label>
+ <p class="warn"><b>Si vous quittez l’appli</b> (autre onglet, autre appli, rechargement de la page), elle se bloque et votre formateur est prévenu. Lui seul peut vous donner le code de déblocage.</p>
+ <div class="bt"><button class="pri" id="afGo">Commencer le contrôle</button></div><p id="afM" role="status" class="mut"></p>`,o=>{
+  const go=()=>{const p=o.querySelector('#afP').value.trim(),n=o.querySelector('#afN').value.trim();if(!p||!n){o.querySelector('#afM').textContent='Indiquez votre prénom et votre nom.';return}
+   AF={sid:afAlea(10),pre:p,nomc:n,ini:n[0].toUpperCase()+'.',classe:o.querySelector('#afC').value.trim(),start:Date.now(),out:0,lock:null,done:false,pid:null};
+   const pr=blank();pr.groupes=[];pr.nom='Contrôle — '+p+' '+n;pr.installateur=p+' '+n;pr.client='';AF.pid=pr.id;afSave();openProject(pr);afClose();afBanner();afPost('debut');afVeille();toast('Bon travail ! Commencez par « Choisir le matériel ».')};
+  o.querySelector('#afGo').onclick=go;o.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
+function afBlock(r){if(!AF||!AF.sid||AF.done||AF.lock)return;AF.lock={lk:afAlea(6),r};AF.out=(AF.out||0)+1;afSave();afPost('fraude',{r,lk:AF.lock.lk});afAlerte('a quitté l’appli');afLockUI()}
+function afLockUI(){if(!AF||!AF.lock)return;afOverlay(`<h2>Appli bloquée</h2><p>Vous avez quitté l’appli (${esc(AF.lock.r)}). Votre formateur est prévenu : demandez-lui le code de déblocage.</p>
+ <label>Code du formateur<input id="afK" inputmode="numeric" maxlength="4" autocomplete="off"></label><p id="afM" role="status"></p>
+ <div class="bt"><button class="pri" id="afD">Débloquer</button><button id="afQ">Demander le code</button></div>`,o=>{
+  const deb=()=>{if(o.querySelector('#afK').value.trim()===afCode(AF.sid,AF.lock.lk)){AF.lock=null;afSave();afPost('deblocage');afClose();afVeille()}else o.querySelector('#afM').textContent='Code incorrect.'};
+  o.querySelector('#afD').onclick=deb;o.querySelector('#afK').addEventListener('keydown',e=>{if(e.key==='Enter')deb()});
+  o.querySelector('#afQ').onclick=e=>{afPost('demande',{lk:AF.lock.lk});afAlerte('demande le code de déblocage');e.target.disabled=true;o.querySelector('#afM').textContent='Demande envoyée à votre formateur.'}})}
+function afRendre(){reps();const nC=P.groupes.reduce((a,g)=>a+g.circuits.length,0),nA=alerts().length;
+ afOverlay(`<h2>Rendre votre travail ?</h2><p>${nC} circuit${nC>1?'s':''} · ${P.groupes.length} différentiel${P.groupes.length>1?'s':''} · ${P.stock.length?P.stock.length+' appareil(s) encore dans le bac · ':''}${nA} point${nA>1?'s':''} à vérifier.</p><p>Après l’envoi, votre formateur reçoit le résultat. Vous pourrez encore exporter le PDF.</p>
+ <div class="bt"><button class="pri" id="afOk">Oui, rendre</button><button id="afNo">Continuer le travail</button></div><p id="afM" role="status"></p>`,o=>{
+  o.querySelector('#afNo').onclick=afClose;
+  o.querySelector('#afOk').onclick=async e=>{e.target.disabled=true;o.querySelector('#afM').textContent='Envoi…';const ok=await afPost('score',{score:nA?nA+' point(s) à vérifier':'aucun point à vérifier',total:nC+' circuits',res:'travail rendu en '+Math.round((Date.now()-AF.start)/60000)+' min'+(AF.out?' · '+AF.out+' sortie(s)':'')});
+   AF.done=true;afSave();try{afWl?.release()}catch(_){}afBanner();afClose();toast(ok?'Travail rendu à votre formateur.':'Travail enregistré ; l’envoi au formateur a échoué (pas de réseau).');$('#bExp').click()}})}
+if(AF_ON){document.addEventListener('visibilitychange',()=>{if(document.hidden)afBlock('sortie de l’appli');else if(AF&&!AF.done&&!AF.lock)afVeille()});addEventListener('pagehide',()=>afBlock('sortie de la page'))}
+function afBoot(){if(!AF_ON)return;if(!AF||!AF.sid){afLogin();return}if(!AF.done&&AF.pid&&projects[AF.pid]&&P.id!==AF.pid){P=norm(structuredClone(projects[AF.pid]));isSample=false}afBanner();if(AF.done)return;if(AF.lock)afLockUI();else afBlock('rechargement de la page')}
 $('#steps').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const n=b.dataset.st;
  if(n==='1')catSheet();else if(n==='2'){view='fac';syncTabs();renderBoard();renderBac()}else if(n==='3'){view='uni';syncTabs();renderBoard();renderBac()}else $('#bExp').click()};
-render();
+render();afBoot();if(AF_ON&&AF&&AF.sid)render();
 
 /* ---------- compte et téléchargement (si disponibles) ---------- */
 (async()=>{try{DL=await window.claude?.use('downloads')}catch(e){}})();

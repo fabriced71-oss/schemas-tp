@@ -1052,10 +1052,18 @@
   },
   {
    "id": "app_schemas_tableau",
-   "titre": "Schémas de tableau – unifilaire et multifilaire",
+   "titre": "Schémas de tableau – libre (sans contrôle)",
    "type": "Schéma",
    "desc": "Composer un tableau électrique (différentiels, disjoncteurs, contacteurs) : façade du coffret, schéma unifilaire, schéma multifilaire et liste du matériel. Fonctionne sur téléphone, tablette et ordinateur.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/schemas-tableau.html",
+   "vis": true
+  },
+  {
+   "id": "app_schemas_tableau_af",
+   "titre": "Schémas de tableau – contrôle anti-fraude",
+   "type": "Schéma",
+   "desc": "Même appli que « Schémas de tableau », en mode contrôle : identification obligatoire, blocage si l’élève quitte l’appli, déblocage par le code formateur, travail rendu visible dans le suivi des élèves.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/schemas-tableau.html?af=1",
    "vis": true
   },
   {
@@ -1194,7 +1202,8 @@
   "app_cepanne",
   "app_qcmivmc",
   "app_nuit",
-  "app_maisonneuve"
+  "app_maisonneuve",
+  "app_schemas_tableau_af"
  ],
  "appRes": {
   "app_habrevbs": {
