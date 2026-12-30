@@ -116,6 +116,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <button class="chip" data-new="km"><i style="background:#e0a100"></i>Contacteur</button>
     <button class="chip" data-new="tl"><i style="background:#e0a100"></i>Télérupteur</button>
     <button class="chip" data-new="mn"><i style="background:#e0a100"></i>Minuterie</button>
+    <button class="chip" id="palPg" type="button"><i style="background:#c9b98a"></i>Peignes</button>
     <span class="hint">Glissez un appareil dans le coffret. Pour déplacer un appareil : appui long puis glisser.</span>
   </div>
   <div class="bac" id="bac" hidden></div>
@@ -213,7 +214,7 @@ let projects={};try{projects=JSON.parse(lsGet(LSK)||'{}')||{}}catch(e){projects=
 let P,isSample=false,view='fac',scale=1,hist=[],DB=null,dbPath='',saveT=0;
 function pickStart(){const cur=lsGet(LSK+'-cur');const list=Object.values(projects).sort((a,b)=>(b.maj||0)-(a.maj||0));
  if(cur&&projects[cur])return structuredClone(projects[cur]);if(list[0])return structuredClone(list[0]);isSample=true;return sample()}
-const norm=p=>{p.pdc=p.pdc||'6';p.pose=p.pose||'saillie';p.pc=!!p.pc;p.linky=p.linky!==false;p.agcpOn=p.agcpOn!==false;p.coffret=p.coffret||'res';p.stock=Array.isArray(p.stock)?p.stock:[];p.platineItems=Array.isArray(p.platineItems)?p.platineItems:[];return p};
+const norm=p=>{p.pdc=p.pdc||'6';p.peigneH=p.peigneH||'auto';p.peigneV=!!p.peigneV;p.combPh=p.combPh!==false;p.pose=p.pose||'saillie';p.pc=!!p.pc;p.linky=p.linky!==false;p.agcpOn=p.agcpOn!==false;p.coffret=p.coffret||'res';p.stock=Array.isArray(p.stock)?p.stock:[];p.platineItems=Array.isArray(p.platineItems)?p.platineItems:[];return p};
 P=norm(pickStart());
 function setStatus(){$('#status').textContent=isSample?'Exemple — modifiez-le pour l’enregistrer':DB?'Enregistré dans votre compte':'Enregistré sur cet appareil'}
 function persist(){clearTimeout(saveT);saveT=setTimeout(async()=>{P.maj=Date.now();const j=clean(P);projects[P.id]=JSON.parse(j);lsSet(LSK,JSON.stringify(projects));lsSet(LSK+'-cur',P.id);
@@ -226,13 +227,21 @@ $('#bUndo').onclick=()=>{if(!hist.length)return;if(PANEL){base=null;PANEL=null;S
 function reps(){let q=0;const c={km:0,tl:0,mn:0};P.groupes.forEach((g,i)=>{g._r='ID'+(i+1);g.circuits.forEach(ci=>{ci._r='Q'+(++q);ci._a=ci.aux?ci.aux.toUpperCase()+(++c[ci.aux]):''})})}
 const tri=()=>P.alim==='tri';
 const CONDS=()=>tri()?['L1','L2','L3','N']:['L','N'];
-const ccOf=ci=>ci.poles==='3P+N'?['L1','L2','L3','N']:[tri()?ci.ph:'L','N'];
+const POLES=['1P+N','2P','3P','3P+N'],isTriP=p=>p==='3P'||p==='3P+N';
+const ccOf=ci=>ci.poles==='3P+N'?['L1','L2','L3','N']:ci.poles==='3P'?['L1','L2','L3']:[tri()?ci.ph:'L','N'];
+const defPoles=()=>{const v=P.polesDef||'1P+N';return !tri()&&isTriP(v)?'1P+N':v};
 const PDCS=['4.5','6','10'],fPdc=v=>String(v).replace('.',',')+' kA',pdcOf=c=>c.pdc||P.pdc||'6',pdcA=v=>({'4.5':'4500','6':'6000','10':'10000'})[v]||'6000';
-const cable=ci=>(ci.poles==='3P+N'?'5G':'3G')+ci.sec;
-const modC=ci=>ci.poles==='3P+N'?4:1, modG=()=>tri()?4:2, modPF=()=>tri()?4:2;
+const cable=ci=>(ci.poles==='3P+N'?'5G':ci.poles==='3P'?'4G':'3G')+ci.sec;
+const modC=ci=>({'2P':2,'3P':3,'3P+N':4})[ci.poles]||1, modG=()=>tri()?4:2, modPF=()=>tri()?4:2;
 function facItems(){const it=[];let t=0;if(P.parafoudre)it.push({grp:-1,t:'pf',m:modPF(),rep:'F1',top:'Parafoudre',des:'Parafoudre',bf:0,af:0});
  P.groupes.forEach((g,gi)=>{it.push({grp:gi,t:'id',g,m:modG(),rep:g._r,top:g.cal+' A',sub:g.sens+' mA '+g.classe,des:'Diff. '+g.sens+' mA type '+g.classe,bf:t,af:t+1});t++;
   g.circuits.forEach(ci=>{it.push({grp:gi,t:'q',c:ci,g,m:modC(ci),rep:ci._r,top:ci.courbe+ci.cal,des:ci.nom,bf:t,af:t+1});if(ci.aux)it.push({grp:gi,t:ci.aux,c:ci,m:1,rep:ci._a,top:ci.aux.toUpperCase(),des:ci.nom,bf:t+1,af:t+1});t++})});it.forEach((x,i)=>x.ix=i);return it}
+const PGLAB={'1P+N':'phase + neutre (1P+N)','2P':'bipolaire (2P)','3P':'triphasé (3P)','3P+N':'tétrapolaire (3P+N)'};
+function runType(run){const h=P.peigneH||'auto';if(h==='none')return null;if(h!=='auto')return h;if(tri())return run.some(i=>i.c&&i.c.poles==='3P')&&run.every(i=>!i.c||i.c.poles==='3P')?'3P':'3P+N';return run.some(i=>i.c&&i.c.poles==='2P')?'2P':'1P+N'}
+function combRuns(L){const out=[];L.rows.forEach((row,ri)=>{let cur=null;row.forEach(it=>{if(it.grp<0||it.t==='pf'){cur=null;return}if(!cur||cur.grp!==it.grp){cur={grp:it.grp,row:ri,items:[]};out.push(cur)}cur.items.push(it)})});
+ return out.map(r=>{const q=r.items.filter(i=>i.t==='q');if(!q.length)return null;const last=r.items.lastIndexOf(q.at(-1)),its=r.items.slice(0,last+1);return{...r,items:its,qs:q,mods:its.reduce((a,i)=>a+i.m,0),type:runType(q)}}).filter(r=>r&&r.type)}
+const combAutoPh=()=>tri()&&P.combPh!==false&&(P.peigneH==='auto'||P.peigneH==='3P+N');
+function applyCombPhases(){if(!combAutoPh())return;let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(!isTriP(c.poles))c.ph=['L1','L2','L3'][n++%3]}))}
 function layoutRows(){const R=+P.rangee,it=facItems(),rows=[[]];let free=R;const gsz={};it.forEach(x=>gsz[x.grp]=(gsz[x.grp]||0)+x.m);let last=null;
  let nBl=0;const cur=()=>rows.at(-1),fresh=()=>{if(cur().length||cur().blank){rows.push([]);free=R}};
  it.forEach(x=>{if(x.grp!==last&&x.grp>=0){const g=P.groupes[x.grp],k0=Math.max(0,+(g.blankBefore||0));if(g.nr||k0)fresh();for(let k=0;k<k0;k++){fresh();cur().blank={g:x.grp,id:g.id};nBl++}if(k0)fresh()}
@@ -251,7 +260,7 @@ function alerts(){const a=[];reps();
    if(NEEDA.includes(c.kind)&&g.classe==='AC')a.push(`${c._r} ${c.nom} : à placer sous un différentiel type A (ou F).`);
    if(c.kind==='eclairage'&&c.pts>8)a.push(`${c._r} ${c.nom} : ${c.pts} points lumineux (8 maximum).`);
    if((c.kind==='prises'||c.kind==='prises16')&&c.pts>(c.sec==='1.5'?8:12))a.push(`${c._r} ${c.nom} : ${c.pts} prises (${c.sec==='1.5'?8:12} maximum en ${c.sec} mm²).`);
-   if(c.poles==='3P+N'&&!tri())a.push(`${c._r} ${c.nom} : circuit triphasé sur une alimentation monophasée.`)})});
+   if(isTriP(c.poles)&&!tri())a.push(`${c._r} ${c.nom} : circuit triphasé sur une alimentation monophasée.`)})});
  const L=layoutRows(),pc=Math.round(L.free/L.total*100),tp=L.thr*100,more=L.sug>4?` (ou des rangées de ${L.R<18?18:24} modules)`:'';
  if(L.over)a.push(`Coffret trop petit : ${L.used} modules à loger pour ${L.total} disponibles, il manque ${L.over} rangée(s). Choisissez au moins ${L.sug} rangées${more}.`);
  else if(L.free/L.total<L.thr)a.push(`Réserve de ${L.free} module(s) sur ${L.total} (${pc} %) : ${tp} % minimum ${P.locatif?'en logement locatif':'demandés (20 % en logement locatif)'}. Passez à ${L.sug} rangées${more}.`);
@@ -287,7 +296,7 @@ function drawUni(){reps();const cw=54,ax=56,pfx=118;let x=P.parafoudre?160:104,b
   const cx=k=>o.x0+cw/2+k*cw;if(g.circuits.length)b+=Ln(cx(0),GB,cx(g.circuits.length-1),GB,'stroke-width="2"')+dot(gx,GB);
   g.circuits.forEach((c,k)=>{const X=cx(k);b+=Ln(X,GB,X,318)+contact(X,318,348,'q')+Tx(X+8,326,c._r,'class="rp"')+Tx(X+8,339,c.courbe+c.cal+' A')+Tx(X+8,351,fPdc(pdcOf(c)),'class="sm"');let y=348;
    if(c.aux){b+=Ln(X,348,X,382)+contact(X,382,410,c.aux==='km'?'k':'i')+`<rect x="${X+10}" y="387" width="16" height="16"/>`+Tx(X+12,399,c.aux==='km'?'':c.aux.toUpperCase(),'class="sm"')+`<path d="M${X-6} 396 h16" stroke-dasharray="2 2"/>`+Tx(X+8,421,c._a,'class="rp"');y=410}
-   b+=Ln(X,y,X,470)+ticks(X,446,c.poles==='3P+N'?4:2)+Vt(X+4,478,cable(c)+' mm²','class="sm"')+Vt(X+4,546,trunc(c.nom,24),'class="tb"')})});
+   b+=Ln(X,y,X,470)+ticks(X,446,({'3P':3,'3P+N':4})[c.poles]||2)+Vt(X+4,478,cable(c)+' mm²','class="sm"')+Vt(X+4,546,trunc(c.nom,24),'class="tb"')})});
  b+=Tx(24,H-60,'SCHÉMA UNIFILAIRE','class="ti"')+Tx(24,H-42,(tri()?'Triphasé 400 V 3P+N':'Monophasé 230 V')+' · régime TT')+cartouche(W,H,'Unifilaire 1/1');return sheet(W,H,b)}
 
 /* ---------- multifilaire ---------- */
@@ -307,7 +316,7 @@ function drawMul(){reps();const C=CONDS(),ps=10,BY0=150,GB0=300,TY=560,PEY=530;c
    +Tx(gx+C.length*ps+4,238,g._r,'class="rp"')+Tx(gx+C.length*ps+4,251,g.cal+' A '+g.sens+' mA')+Tx(gx+C.length*ps+4,264,'type '+g.classe,'class="sm"');
   const ge=o.x0+o.w-20;C.forEach(c=>b+=Ln(gx+C.indexOf(c)*ps,yG(c),ge,yG(c),`stroke="${COL[c]}" stroke-width="1.8"`));
   let cx=o.x0+14;g.circuits.forEach((ci,k)=>{const cc=ccOf(ci).sort((a,b2)=>C.indexOf(a)-C.indexOf(b2));
-   cc.forEach((c,j)=>{const X=cx+j*ps;b+=dot(X,yG(c),COL[c])+seg(X,yG(c),372,c)+contact(X,372,392,c==='N'?'i':'q');
+   cc.forEach((c,j)=>{const X=cx+j*ps;b+=dot(X,yG(c),COL[c])+seg(X,yG(c),372,c)+contact(X,372,392,c==='N'&&ci.poles!=='2P'?'i':'q');
     if(ci.aux){b+=seg(X,392,432,c)+contact(X,432,452,ci.aux==='km'?'k':'i')+seg(X,452,TY,c)}else b+=seg(X,392,TY,c);b+=`<circle cx="${X}" cy="${TY+3}" r="3" fill="#fff"/>`});
    const lx=cx+(cc.length-1)*ps;b+=`<path d="M${cx-6} 384 H${lx-2}" stroke-dasharray="3 3" stroke-width="1"/>`+Tx(lx+6,370,ci._r,'class="rp"')+Tx(lx+6,383,ci.courbe+ci.cal,'class="sm"');
    if(ci.aux)b+=`<path d="M${cx-6} 444 H${lx+6}" stroke-dasharray="3 3" stroke-width="1"/><rect x="${lx+6}" y="436" width="18" height="16"/>`+Tx(lx+8,448,ci.aux.toUpperCase(),'class="sm"')+Tx(lx+6,466,ci._a,'class="rp"');
@@ -381,6 +390,7 @@ function devFace(it,x,y,w,mh){const cx=x+w/2,N='stroke="none"',A='font-family:Ar
  const brkSym=(sx,sy)=>`<g stroke="#444" stroke-width=".6" fill="none"><path d="M${sx} ${sy} v3 M${sx} ${sy+9} v3 M${sx} ${sy+9} l-3 -5.5"/><path d="M${sx-1.5} ${sy+1.5} l3 3 M${sx+1.5} ${sy+1.5} l-3 3"/></g>`;
  const clip=`<rect x="${x+4}" y="${y+mh-14}" width="${w-8}" height="10" rx="1.5" fill="#fff" stroke="#b7bcc3" stroke-width=".6"/>`+T(cx,y+mh-6.5,it.rep,7,'font-weight:700;fill:#1546c9');
  if(it.t==='q'){const c=it.c||{},v=pdcOf(c);
+  for(let k=1;k<it.m;k++)s+=`<path d="M${x+k*w/it.m} ${y+4} v${mh-8}" stroke="#d2d6db" stroke-width=".8"/>`;
   s+=T(cx,y+15,it.top,11.5,'font-weight:700')+T(cx,y+23.5,(c.poles||'1P+N')+'  '+(c.courbe||'C'),5.2,'fill:#555')+T(cx,y+30.5,'I ON',4.6,'fill:#b03027;font-weight:700')
    +rocker(cx,w-16)+win(cx,y+82)
    +`<rect x="${cx-12}" y="${y+91}" width="17" height="8" fill="#fff" stroke="#333" stroke-width=".55"/>`+T(cx-3.5,y+97.2,pdcA(v),5.4,'font-weight:700')
@@ -436,10 +446,17 @@ function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,
    b+=`<g class="dev" data-i="${it.ix}"><rect x="${x}" y="${hy}" width="${w}" height="${lab}" fill="transparent" stroke="none"/>`+(x>ox?`<path d="M${x} ${hy+3} v${lab-6}" stroke="#d6d9de" stroke-width=".7"/>`:'')
     +`<text x="${x+w/2}" y="${hy+10}" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#1546c9">${esc(it.rep)}</text>`+ln.map((l,k)=>`<text x="${x+w/2}" y="${hy+19+k*8}" text-anchor="middle" style="font-size:6.4px">${esc(l)}</text>`).join('')
     +devFace(it,x,y,w,mh)+(!EXP&&SEL&&((SEL.t==='c'&&it.t==='q'&&it.c&&it.c.id===SEL.id)||(SEL.t==='g'&&it.t==='id'&&it.g&&it.g.id===SEL.id))?`<rect x="${x-1.5}" y="${hy-3}" width="${w+3}" height="${y+mh-hy+6}" rx="4" fill="rgba(21,70,201,.08)" stroke="#1546c9" stroke-width="3"/>`:'')+'</g>';x+=w;used+=it.m});
+  combRuns({rows:[row]}).forEach(r=>{const a=FG.items[r.items[0].ix],z=FG.items[r.items.at(-1).ix];if(!a||!z)return;const x0=a.x+2,x1=z.x+z.w-2,cs=r.type==='3P+N'?['L1','L2','L3','N']:r.type==='3P'?['L1','L2','L3']:['L','N'];
+   b+=`<g class="comb"><rect x="${x0}" y="${y-4}" width="${x1-x0}" height="10" rx="2" fill="#efe9d6" stroke="#8d8160" stroke-width=".8"/>`+cs.map((c,k)=>`<path d="M${x0+3} ${y-2+k*(6/(cs.length-1||1))} H${x1-3}" stroke="${COL[c==='L'?'L1':c]}" stroke-width="1.1"/>`).join('')
+    +r.qs.map(q=>{const f=FG.items[q.ix];if(!f)return'';const cc=ccOf(q.c);return cc.map((c,k)=>`<rect x="${f.x+f.w/(cc.length+1)*(k+1)-1.6}" y="${y+4}" width="3.2" height="4" fill="${COL[c==='L'?'L1':c]}" stroke="#333" stroke-width=".3"/>`).join('')}).join('')
+    +`<text x="${x0+4}" y="${y-6}" style="font-size:6.2px;font-weight:700;fill:#6b5f3a">Peigne ${esc(r.type)}</text></g>`});
   if(row.blank){const hy2=y-lab-6;b+=`<text x="${ox+L.R*mw/2}" y="${hy2+19}" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:#1d6b31">RANGÉE LIBRE — réserve</text>`;
    if(!EXP)b+=`<g class="rowx" data-bl="${row.blank.end?'end':'g:'+row.blank.id}" style="cursor:pointer"><rect x="${ox+L.R*mw-78}" y="${hy2+6}" width="74" height="20" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width=".8"/><text x="${ox+L.R*mw-41}" y="${hy2+19.5}" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#a12a1f">✕ Retirer</text></g>`}
   for(let k=used;k<L.R;k++){const X=ox+k*mw;b+=`<rect x="${X+.6}" y="${y}" width="${mw-1.2}" height="${mh}" rx="2" fill="url(#gBlank)" stroke="#bfc4ca" stroke-width=".7"/><path d="M${X+mw/2-5} ${y+mh/2} h10" stroke="#c9cdd2" stroke-width="1.2"/>`}});
  const pct=Math.round(L.free/L.total*100),ty=top+L.nb*rh+(L.over?L.over*rh+40:0)+20;
+ if(P.peigneV){const rr=FG.rows.slice(0,L.nb).filter((r,i)=>L.rows[i]&&L.rows[i].some(it=>it.grp>=0));if(rr.length>1){const vx=ox+L.R*mw+11,y0=rr[0].y-2,y1=rr.at(-1).y+4;
+  b+=`<rect x="${vx}" y="${y0}" width="9" height="${y1-y0+6}" rx="2" fill="#efe9d6" stroke="#8d8160" stroke-width=".8"/>`+['L1','N'].map((c,k)=>`<path d="M${vx+3+k*3} ${y0+3} V${y1+3}" stroke="${COL[c]}" stroke-width="1.1"/>`).join('')
+   +rr.map(r=>`<path d="M${vx} ${r.y+1} H${ox+L.R*mw+2}" stroke="#8d8160" stroke-width="2.2"/>`).join('')+`<text transform="translate(${vx+18} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" style="font-size:7px;font-weight:700;fill:#6b5f3a">PEIGNE VERTICAL</text>`}}
  b+=Tx(24,H-62,ENV(L).toUpperCase(),'class="ti"')+Tx(24,H-44,L.over?`${L.used} modules à loger pour ${L.total} : coffret trop petit`:`${L.used} modules occupés · ${L.free} disponibles (${pct} %, minimum ${L.thr*100} %${P.locatif?' en locatif':''}) · ${P.pc&&P.agcpOn!==false?'AGCP sur le panneau de contrôle':'AGCP en GTL'}`);
  return sheet(W,H,b)}
 
@@ -447,7 +464,7 @@ function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,
 const ENV=L=>P.coffret==='ind'?`Armoire industrielle ${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules${P.platine?' avec platine':''}`:`Coffret ${P.pose==='encastre'?'encastré ':''}${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules`;
 function matData(){reps();const L=layoutRows(),m=new Map(),add=k=>m.set(k,(m.get(k)||0)+1);
  add(ENV(L));if(P.pose==='gtl')add('GTL – gaine technique logement 600 mm (avec goulottes)');if(P.pc)add('Panneau de contrôle (comptage)');if(P.pc&&P.linky!==false)add('Compteur Linky (fourni par le distributeur)');if(P.coffret==='ind'&&P.platine)P.platineItems.forEach(x=>add(`Sur platine : ${x.nom} (${x.l}×${x.h} mm)`));if(!P.pc||P.agcpOn!==false)add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
- if(P.parafoudre)add(`Parafoudre ${tri()?'3P+N':'1P+N'}`);
+ if(P.parafoudre)add(`Parafoudre ${tri()?'3P+N':'1P+N'}`);combRuns(L).forEach(r=>add(`Peigne horizontal ${PGLAB[r.type]} ${r.mods} modules (à recouper)`));if(P.peigneV&&L.nb>1)add('Peigne vertical de répartition entre rangées');
  P.groupes.forEach(g=>{add(`Interrupteur différentiel ${tri()?'4P':'2P'} ${g.cal} A ${g.sens} mA type ${g.classe}`);g.circuits.forEach(c=>{add(`Disjoncteur ${c.poles} courbe ${c.courbe} ${c.cal} A ${fPdc(pdcOf(c))}`);if(c.aux)add(AUXN[c.aux])})});
  const cab=new Map();P.groupes.forEach(g=>g.circuits.forEach(c=>{const k='Câble R2V / conducteurs '+cable(c)+' mm²';cab.set(k,(cab.get(k)||0)+1)}));
  const items=[...m].map(([k,v])=>[k,String(v)]).concat([...cab].map(([k,v])=>[k,v+' circuit'+(v>1?'s':'')]));
@@ -477,7 +494,7 @@ function renderEd(){if(PANEL&&SEL){const ok=SEL.t==='c'?P.groupes.some(g=>g.circ
  const al=alerts(),gl=P.groupes.map((g,gi)=>`<div class="card"><div class="gh"><b>${esc(g._r)}</b><span>${g.cal} A · ${g.sens} mA · type ${esc(g.classe)} · ${g.circuits.length} circuit${g.circuits.length>1?'s':''}</span><button class="lnk" data-eg="${gi}">Régler</button></div>
  ${g.circuits.map((c,ci)=>`<button class="row" data-ec="${gi}:${ci}"><span class="r">${esc(c._r)}</span><span class="d">${esc(c.nom)}${c.aux?` <span class="mut">+ ${esc(c._a)}</span>`:''}</span><span class="p">${esc(c.courbe+c.cal)} · ${esc(c.sec)} mm²</span></button>`).join('')}
  <button class="add" data-ac="${gi}">+ Ajouter un circuit</button></div>`).join('');
- const ph=tri()?(()=>{const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')n[c.ph]++}));return `<div class="mut" style="margin-top:6px">Répartition monophasée : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3}</div>`})():'';
+ const ph=tri()?(()=>{const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(c=>{if(!isTriP(c.poles))n[c.ph]++}));return `<div class="mut" style="margin-top:6px">Répartition monophasée : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3}</div>`})():'';
  $('#ed').innerHTML=`<div class="card"><div class="gh"><h2 style="flex:1">${esc(P.nom)}</h2><button class="lnk" id="eP">Modifier</button></div>
  <div class="acts" style="margin:6px 0 10px"><button class="pri" style="margin-left:0" id="eCat">Choisir le matériel dans la liste</button>${P.coffret==='ind'&&P.platine?`<button id="ePl">Platine (${P.platineItems.length})</button>`:''}</div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · ${({saillie:'pose en saillie',gtl:'en GTL',encastre:'encastré'})[P.pose]||'pose en saillie'}${P.pc?' · panneau de contrôle'+(P.linky!==false?' + Linky':'')+(P.agcpOn!==false?' + AGCP':''):''} · ${P.coffret==='ind'?'armoire industrielle':'coffret'} ${P.nbRangees&&P.nbRangees!=='auto'?P.nbRangees+' rangée'+(P.nbRangees>1?'s':''):'automatique'} de ${P.rangee} modules${P.coffret==='ind'&&P.platine?' + platine':''}${P.locatif?' · logement locatif':''}</div>${ph}<div style="margin-top:8px">${freeBadge()}</div></div>
  ${gl}<button class="add" id="aG" style="background:var(--card)">+ Ajouter un interrupteur différentiel</button>
@@ -486,7 +503,7 @@ function renderEd(){if(PANEL&&SEL){const ok=SEL.t==='c'?P.groupes.some(g=>g.circ
  $('#ed').querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>grpSheet(+b.dataset.eg));
  $('#ed').querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{const[g,c]=b.dataset.ec.split(':').map(Number);circSheet(g,c)});
  $('#ed').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>kindSheet(+b.dataset.ac))}
-function render(){norm(P);reps();renderBac();renderCat();$('#fmz').innerHTML=freeBadge();$('#pname').textContent=P.nom;renderBoard();renderEd();setStatus()}
+function render(){norm(P);applyCombPhases();reps();renderBac();renderCat();$('#fmz').innerHTML=freeBadge();$('#pname').textContent=P.nom;renderBoard();renderEd();setStatus()}
 
 /* ---------- fenêtres ---------- */
 let base=null;
@@ -523,8 +540,8 @@ function circSheet(gi,ci){const c=P.groupes[gi].circuits[ci];reps();SEL={t:'c',i
  <label>Courbe<select data-k="courbe">${opt(['B','C','D'],c.courbe)}</select></label>
  <label>Section<select data-k="sec">${opt(SEC,c.sec,v=>v+' mm²')}</select></label>
  <label>Pouvoir de coupure<select data-k="pdc">${opt(['',...PDCS],c.pdc||'',v=>v===''?'Celui du projet ('+fPdc(P.pdc)+')':fPdc(v))}</select></label>
- <label>Pôles<select data-k="poles">${opt(tri()?['1P+N','3P+N']:['1P+N'],c.poles)}</select></label>
- ${tri()&&c.poles!=='3P+N'?`<label>Phase<select data-k="ph">${opt(['L1','L2','L3'],c.ph)}</select></label>`:''}
+ <label>Pôles<select data-k="poles">${opt(tri()?POLES:['1P+N','2P'],c.poles,v=>({'1P+N':'1P+N (phase + neutre)','2P':'2P (bipolaire)','3P':'3P (tripolaire)','3P+N':'3P+N (tétrapolaire)'})[v])}</select></label>
+ ${tri()&&!isTriP(c.poles)?(combAutoPh()?`<label>Phase<input type="text" value="${esc(c.ph)} — imposée par le peigne" disabled></label>`:`<label>Phase<select data-k="ph">${opt(['L1','L2','L3'],c.ph)}</select></label>`):''}
  <label>Nombre de points<input type="number" inputmode="numeric" min="0" max="40" data-k="pts" data-n="1" value="${c.pts||0}"></label>
  <label class="w">Différentiel<select id="mvG">${opt(P.groupes.map((g,i)=>i),gi,i=>P.groupes[i]._r+' — '+P.groupes[i].cal+' A type '+P.groupes[i].classe)}</select></label></div>
  <div class="acts"><button id="cU">↑ Monter</button><button id="cD">↓ Descendre</button><button id="cDup">Dupliquer</button><button class="del" id="cX">Supprimer</button><button class="pri" id="cOk">Terminé</button></div>`,s=>{
@@ -569,7 +586,7 @@ function projSheet(){openSheet('Informations du tableau',`<div class="f">
  <label>Pouvoir de coupure des disjoncteurs<select data-k="pdc">${opt(PDCS,P.pdc,fPdc)}</select></label>
  <label class="chk w"><input type="checkbox" data-k="locatif"${P.locatif?' checked':''}> Logement locatif (réserve 20 % au lieu de 30 %)</label>
  <label class="chk"><input type="checkbox" data-k="parafoudre"${P.parafoudre?' checked':''}> Parafoudre</label></div>
- <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='coffret'){if(P.coffret==='ind'){if(![24,36].includes(+P.rangee))P.rangee=24}else{if(![13,18,24].includes(+P.rangee))P.rangee=13;if(+P.nbRangees>4)P.nbRangees='4'}changed();setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='platine'||k==='pc'){setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>c.poles='1P+N'));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
+ <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='coffret'){if(P.coffret==='ind'){if(![24,36].includes(+P.rangee))P.rangee=24}else{if(![13,18,24].includes(+P.rangee))P.rangee=13;if(+P.nbRangees>4)P.nbRangees='4'}changed();setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='platine'||k==='pc'){setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(!isTriP(c.poles))c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>{if(isTriP(c.poles))c.poles='1P+N'}));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
 
 /* ---------- liste du matériel → conception ---------- */
 const IDCAT=[['40-30-AC','Interrupteur diff. 40 A 30 mA type AC'],['40-30-A','Interrupteur diff. 40 A 30 mA type A'],['63-30-AC','Interrupteur diff. 63 A 30 mA type AC'],['63-30-A','Interrupteur diff. 63 A 30 mA type A'],['40-30-F','Interrupteur diff. 40 A 30 mA type F'],['40-30-Hpi','Interrupteur diff. 40 A 30 mA type Hpi']];
@@ -615,7 +632,8 @@ function autoDesign(spec){const ord=k=>Object.keys(KINDS).indexOf(k),isA=g=>g.cl
 const stockLab=o=>o.t==='id'?`ID ${o.g.cal} A ${o.g.classe}`:o.c.nom+(o.c.aux?' + '+o.c.aux.toUpperCase():'');
 function renderCat(){const c=$('#cat');if(!c)return;const it=(attrs,t,lab,sub)=>`<button class="ci" ${attrs}>${chipSvg(t)}<span><b>${esc(lab)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;
  c.innerHTML=`<div class="ch"><h3>Appareillage</h3><p class="mut">Glissez un appareil dans le coffret, ou cliquez pour l’ajouter.</p>
- <label class="cpdc">Pouvoir de coupure<select id="catPdc">${opt(PDCS,P.pdc,fPdc)}</select></label></div>
+ <label class="cpdc">Pouvoir de coupure<select id="catPdc">${opt(PDCS,P.pdc,fPdc)}</select></label>
+ <label class="cpdc" style="margin-top:6px">Pôles des disjoncteurs ajoutés<select id="catPol">${opt(tri()?POLES:['1P+N','2P'],defPoles(),v=>({'1P+N':'1P+N (phase + neutre)','2P':'2P bipolaire','3P':'3P tripolaire','3P+N':'3P+N tétrapolaire'})[v])}</select></label></div>
  <h4>Interrupteurs différentiels</h4>${IDCAT.map(([k,l])=>it(`data-new="id" data-cfg="${k}"`,'id',l.replace('Interrupteur diff. ',''),'Interrupteur différentiel')).join('')}
  <h4>Disjoncteurs (${esc(fPdc(P.pdc))})</h4>${Object.entries(KINDS).map(([k,v])=>it(`data-new="q" data-k="${k}"`,'q',v[0],'C'+v[1]+' A · '+v[2].replace('.',',')+' mm²')).join('')}
  <h4>Auxiliaires</h4>${AUXCAT.map(([k,l])=>it(`data-new="${k}"`,k,l,'À déposer sur un disjoncteur')).join('')}
@@ -624,9 +642,10 @@ function renderCat(){const c=$('#cat');if(!c)return;const it=(attrs,t,lab,sub)=>
  <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catLky"${P.linky!==false?' checked':''}> Compteur Linky</label>
  <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catAg"${P.agcpOn!==false?' checked':''}> AGCP (disjoncteur de branchement)</label>
  <button class="ci" id="catRow" style="margin-top:6px">${chipSvg('q')}<span><b>Ajouter une rangée libre</b><small>Réserve vide en bas du coffret</small></span></button>
+ <h4>Peignes de raccordement</h4><button class="ci" id="catPg">${combSvg()}<span><b>Peignes : ${esc(P.peigneH==='auto'?'automatique':P.peigneH==='none'?'aucun':P.peigneH)}</b><small>${P.peigneV?'avec peigne vertical':'horizontaux seulement'}${combAutoPh()?' · phases auto':''}</small></span></button>
  <h4>Protection</h4><button class="ci" id="catPf">${chipSvg('id')}<span><b>${P.parafoudre?'Retirer':'Ajouter'} le parafoudre</b><small>Type 2</small></span></button>`;
  c.querySelector('#catPdc').onchange=e=>{snap();P.pdc=e.target.value;changed()};
- c.querySelector('#catRow').onclick=addFreeRow;c.querySelector('#catPose').onchange=e=>{snap();P.pose=e.target.value;lastView='';changed()};
+ c.querySelector('#catRow').onclick=addFreeRow;c.querySelector('#catPg').onclick=peigneSheet;c.querySelector('#catPol').onchange=e=>{P.polesDef=e.target.value;persist()};c.querySelector('#catPose').onchange=e=>{snap();P.pose=e.target.value;lastView='';changed()};
  [['#catPc','pc'],['#catLky','linky'],['#catAg','agcpOn']].forEach(([id,k])=>c.querySelector(id).onchange=e=>{snap();P[k]=e.target.checked;lastView='';changed()});c.querySelector('#catPf').onclick=()=>{snap();P.parafoudre=!P.parafoudre;changed()}}
 function renderBac(){const b=$('#bac');if(!b)return;const n=P.stock.length;b.hidden=view!=='fac'||!n;if(!n){b.innerHTML='';return}
  b.innerHTML=`<div class="bh"><b>Bac : ${n} appareil${n>1?'s':''} à placer</b><button class="lnk" id="bAll">Tout placer automatiquement</button><button class="lnk" id="bClr">Vider le bac</button></div><div class="bl">${P.stock.map(o=>`<button class="chip" data-stock="${esc(o.sid)}">${chipSvg(o.t)}${esc(stockLab(o))}</button>`).join('')}</div>`;
@@ -635,6 +654,13 @@ function renderBac(){const b=$('#bac');if(!b)return;const n=P.stock.length;b.hid
 function quickStock(sid){const o=P.stock.find(x=>x.sid===sid);if(!o)return;snap();if(o.t==='id')P.groupes.push(o.g);else{if(!P.groupes.length)P.groupes.push(grp());P.groupes.at(-1).circuits.push(o.c)}P.stock=P.stock.filter(x=>x!==o);changed()}
 /* ---------- platine ---------- */
 const PLAT={bornier:['Borniers de raccordement',120,60],transfo:['Transformateur de commande',100,110],alim:['Alimentation 24 V',90,110],automate:['Automate / relais programmable',110,95],variateur:['Variateur de vitesse',130,220],puissance:['Contacteur de puissance',60,90],relais:['Relais d’interface',80,80],autre:['Autre équipement',100,100]};
+function peigneSheet(){openSheet('Peignes de raccordement',`<div class="f">
+ <label class="w">Peignes horizontaux (dans chaque rangée)<select data-k="peigneH">${opt(['auto','none','1P+N','2P','3P','3P+N'],P.peigneH,v=>v==='auto'?'Automatique selon l’alimentation et les appareils':v==='none'?'Aucun (pontage par fils)':'Peigne '+PGLAB[v])}</select></label>
+ <label class="chk w"><input type="checkbox" data-k="peigneV"${P.peigneV?' checked':''}> Peigne vertical de répartition entre les rangées</label>
+ ${tri()?`<label class="chk w"><input type="checkbox" data-k="combPh"${P.combPh!==false?' checked':''}> Répartition automatique des phases L1 / L2 / L3 par le peigne tétrapolaire</label>`:''}
+ <label class="w">Pôles des disjoncteurs ajoutés depuis le catalogue<select data-k="polesDef">${opt(tri()?POLES:['1P+N','2P'],defPoles(),v=>({'1P+N':'1P+N (phase + neutre)','2P':'2P bipolaire','3P':'3P tripolaire','3P+N':'3P+N tétrapolaire'})[v])}</select></label></div>
+ <p class="msg">En automatique : peigne phase + neutre (ou bipolaire si la rangée a des disjoncteurs 2P) en monophasé, peigne tétrapolaire 3P+N en triphasé. Avec la répartition automatique, chaque disjoncteur 1P+N reçoit la phase suivante (L1, L2, L3…) : les phases sont équilibrées et le multifilaire suit.</p>
+ <div class="acts"><button class="pri" id="pgOk">Terminé</button></div>`,sh=>{bind(sh,P,()=>{setTimeout(()=>{const b0=base;peigneSheet();base=b0})});sh.querySelector('#pgOk').onclick=closeSheet})}
 function platSheet(){const L=P.platineItems;openSheet('Platine de montage',`<p class="msg" style="margin-top:0">Équipements fixés sur la platine, sous les rails. Dimensions en millimètres.</p>
  ${L.length?L.map((x,i)=>`<div class="f" style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><label class="w">Équipement<input type="text" data-pi="${i}" data-f="nom" value="${esc(x.nom)}" maxlength="40"></label><label>Largeur (mm)<input type="number" inputmode="numeric" data-pi="${i}" data-f="l" value="${x.l}" min="20" max="800"></label><label>Hauteur (mm)<input type="number" inputmode="numeric" data-pi="${i}" data-f="h" value="${x.h}" min="20" max="800"></label><div class="acts" style="grid-column:1/-1;margin-top:0"><button class="del" data-pd="${i}">Retirer</button></div></div>`).join(''):'<p class="msg">Aucun équipement pour l’instant.</p>'}
  <h4 style="margin:16px 0 6px">Ajouter</h4><div class="kinds">${Object.entries(PLAT).map(([k,v])=>`<button data-pa="${k}">${esc(v[0])}<small>${v[1]} × ${v[2]} mm</small></button>`).join('')}</div>
@@ -693,6 +719,7 @@ $('#bExp').onclick=()=>{const v0=view,lab=LAB[v0],canSh=!!navigator.canShare&&!A
 
 /* ---------- glisser-déposer sur la façade ---------- */
 const st=$('#stage');
+function combSvg(){return `<svg viewBox="0 0 30 34" width="27" height="31" aria-hidden="true"><rect x="1" y="12" width="28" height="9" rx="2" fill="#efe9d6" stroke="#8d8160"/><path d="M3 14.5h24" stroke="#8a4a1f"/><path d="M3 16.5h24" stroke="#1a1a1a"/><path d="M3 18.5h24" stroke="#1f63d6"/>${[5,11,17,23].map(x=>`<rect x="${x}" y="21" width="2.4" height="6" fill="#8a4a1f"/>`).join('')}<rect x="11" y="2" width="8" height="10" rx="1" fill="#efe9d6" stroke="#8d8160"/></svg>`}
 function chipSvg(t){const lev=x=>`<rect x="${x-3.5}" y="12" width="7" height="13" rx="1.5" fill="#c9cdd3"/><rect x="${x-2.5}" y="13" width="5" height="6" rx="1" fill="#2b2f35"/>`,w=t==='id'?30:16;
  let s=`<svg viewBox="0 0 ${w} 34" width="${w*0.9}" height="31" aria-hidden="true"><rect x=".5" y=".5" width="${w-1}" height="33" rx="2" fill="#fff" stroke="#9aa1ab"/>`;
  if(t==='id')s+=lev(10)+`<circle cx="22" cy="17" r="3" fill="#f1c84b" stroke="#b28f22" stroke-width=".5"/>`;else if(t==='q')s+=lev(8);
@@ -700,6 +727,7 @@ function chipSvg(t){const lev=x=>`<rect x="${x-3.5}" y="12" width="7" height="13
  else if(t==='tl')s+=`<circle cx="8" cy="17" r="4.5" fill="#2b2f35" stroke="#c9cdd3" stroke-width="1.5"/>`;else s+=`<circle cx="8" cy="16" r="5" fill="#f4f5f6" stroke="#777" stroke-width=".7"/><path d="M8 16 l3 -3" stroke="#222" stroke-width="1"/>`;
  return s+`<rect x="2" y="2" width="${w-4}" height="5" fill="${t==='id'?'#1546c9':t==='q'?'#b7bdc6':'#e0a100'}" opacity=".9"/></svg>`}
 document.querySelectorAll('#pal [data-new]').forEach(b=>{const i=b.querySelector('i');if(i)i.outerHTML=chipSvg(b.dataset.new)});
+{const pg=$('#palPg');if(pg){pg.querySelector('i').outerHTML=combSvg();pg.onclick=()=>peigneSheet()}}
 const NEWLAB={id:'Interrupteur diff.',q:'Disjoncteur',km:'Contacteur',tl:'Télérupteur',mn:'Minuterie'};
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
 const seqOf=()=>{const q=[];P.groupes.forEach(g=>{q.push({t:'id',g});g.circuits.forEach(c=>q.push({t:'q',c}))});return q};
@@ -730,7 +758,7 @@ function doDrop(src,t){const before=clean(P),q=seqOf();let open=null;const T=src
  else if(src.kind==='item'&&T==='q'){const a=q.findIndex(k=>k.c===src.it.c);let b=t.bf;const [tok]=q.splice(a,1);if(b>a)b--;if(b===0&&q[0]&&q[0].t==='id')b=1;q.splice(b,0,tok);fromSeq(q)}
  else if(src.kind==='item'&&T==='id'){const a=q.findIndex(k=>k.g===src.it.g);let n=1;while(a+n<q.length&&q[a+n].t!=='id')n++;let b=t.bf;if(b>a&&b<=a+n){renderBoard();return}const blk=q.splice(a,n);if(b>a)b-=n;while(b<q.length&&q[b].t!=='id')b++;q.splice(b,0,...blk);fromSeq(q)}
  else if(src.kind==='new'&&T==='id'){q.splice(t.bf,0,{t:'id',g:src.cfg?cfgGrp(src.cfg):grp()});fromSeq(q)}
- else if(src.kind==='new'&&T==='q'){let b=t.bf;if(b===0&&q[0]&&q[0].t==='id')b=1;const c=circ(src.k||'autre');if(tri())c.ph=['L1','L2','L3'][FG.tokN%3];q.splice(b,0,{t:'q',c});fromSeq(q);open=src.k?null:c}
+ else if(src.kind==='new'&&T==='q'){let b=t.bf;if(b===0&&q[0]&&q[0].t==='id')b=1;const c=circ(src.k||'autre');c.poles=defPoles();if(tri())c.ph=['L1','L2','L3'][FG.tokN%3];q.splice(b,0,{t:'q',c});fromSeq(q);open=src.k?null:c}
  else{renderBoard();return}
  if(clean(P)===before){renderBoard();return}hist.push(before);if(hist.length>60)hist.shift();$('#bUndo').disabled=false;changed();
  if(open){const gi=P.groupes.findIndex(g=>g.circuits.includes(open));kindSheet(gi,P.groupes[gi].circuits.indexOf(open))}}
@@ -746,7 +774,7 @@ window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')return;if(DR)
 function palSrc(el){const b=el.closest&&el.closest('[data-new],[data-stock]');if(!b)return null;if(b.dataset.new){const t=b.dataset.new,k=b.dataset.k,cfg=b.dataset.cfg;return{src:{kind:'new',t,k,cfg},label:k?KINDS[k][0]:cfg?'ID '+cfg.split('-')[0]+' A type '+cfg.split('-')[2]:NEWLAB[t]}}const o=P.stock.find(x=>x.sid===b.dataset.stock);return o?{src:{kind:'stock',t:o.t,sid:o.sid},label:stockLab(o)}:null}
 function quickAny(src){if(src.kind==='stock')return quickStock(src.sid);
  if(src.t==='id'&&src.cfg){snap();P.groupes.push(cfgGrp(src.cfg));changed();toast('Différentiel ajouté en fin de coffret.');return}
- if(src.t==='q'&&src.k){snap();let g=null;if(SEL)g=SEL.t==='g'?P.groupes.find(x=>x.id===SEL.id):P.groupes.find(x=>x.circuits.some(c=>c.id===SEL.id));if(!g){if(!P.groupes.length)P.groupes.push(grp());g=P.groupes.at(-1)}const c=circ(src.k);if(tri())c.ph=['L1','L2','L3'][P.groupes.reduce((a,x)=>a+x.circuits.length,0)%3];g.circuits.push(c);changed();toast(c.nom+' ajouté sous '+g._r+'.');return}
+ if(src.t==='q'&&src.k){snap();let g=null;if(SEL)g=SEL.t==='g'?P.groupes.find(x=>x.id===SEL.id):P.groupes.find(x=>x.circuits.some(c=>c.id===SEL.id));if(!g){if(!P.groupes.length)P.groupes.push(grp());g=P.groupes.at(-1)}const c=circ(src.k);c.poles=defPoles();if(tri())c.ph=['L1','L2','L3'][P.groupes.reduce((a,x)=>a+x.circuits.length,0)%3];g.circuits.push(c);changed();toast(c.nom+' ajouté sous '+g._r+'.');return}
  quickAdd(src.t)}
 const cfgGrp=k=>{const[cal,sens,classe]=k.split('-');return grp({cal:+cal,sens:+sens,classe})};
 [pal,$('#bac'),$('#cat')].forEach(el=>{
@@ -792,7 +820,7 @@ function ctlRun(){reps();const C={sec:[],int:[],pdc:[],amo:[],reg:[]},rows=[],ad
   if(c.kind==='cumulus'&&c.aux!=='km')W('reg',`${id} : chauffe-eau sans contacteur jour/nuit — recommandé pour la commande heures creuses.`);
   if(NEEDA.includes(c.kind)&&g.classe==='AC')E('amo',`${id} : placé sous ${g._r} type AC — un différentiel type A (ou F) est exigé pour ce circuit.`);
   if(c.cal>g.cal)E('amo',`${id} : disjoncteur ${c.cal} A en aval de ${g._r} ${g.cal} A — calibre du différentiel insuffisant.`);
-  if(c.poles==='3P+N'&&!tri())E('reg',`${id} : circuit triphasé sur une alimentation monophasée.`);
+  if(isTriP(c.poles)&&!tri())E('reg',`${id} : circuit triphasé sur une alimentation monophasée.`);
   rows.push({r:c._r,n:c.nom,p:c.courbe+c.cal+' A',s:c.sec.replace('.',',')+' mm²',k:fPdc(pv),g:g._r+' '+g.cal+' A '+g.classe,v:v.includes('err')?'err':v.includes('warn')?'warn':'ok'})});
  const nSec=all.filter(({c})=>MAXCAL[c.sec]>=c.cal).length;if(all.length)add('sec','ok',`${nSec} circuit${nSec>1?'s':''} sur ${all.length} : section du câble compatible avec le calibre du disjoncteur (1,5 mm² ≤ 16 A · 2,5 mm² ≤ 20 A · 4 mm² ≤ 25 A · 6 mm² ≤ 32 A · 10 mm² ≤ 50 A).`);
  if(!ind&&all.length){const low=all.filter(({c})=>+pdcOf(c)<4.5);add('pdc',low.length?'warn':'ok',low.length?`${low.length} disjoncteur(s) sous 4,5 kA.`:`Disjoncteurs ${[...new Set(all.map(({c})=>fPdc(pdcOf(c))))].join(' / ')} : supérieur aux 3 kA exigés en aval d’un AGCP en logement (4,5 kA ou plus conseillés).`);
@@ -805,9 +833,14 @@ function ctlRun(){reps();const C={sec:[],int:[],pdc:[],amo:[],reg:[]},rows=[],ad
  const spread=k=>{const L=all.filter(x=>x.c.kind===k||(k==='prises'&&x.c.kind==='prises16'));if(L.length>=2&&new Set(L.map(x=>x.g)).size<2)add('amo','warn',`Tous les circuits ${k==='prises'?'de prises':'d’éclairage'} sont sur le même différentiel — les répartir sur au moins 2 ID pour garder du courant en cas de défaut.`)};spread('eclairage');spread('prises');
  add('amo','ok',`Sélectivité différentielle : AGCP 500 mA (type S) en amont des différentiels 30 mA.`);
  if(!ind&&P.groupes.length)add('amo','info',`Calibre des interrupteurs différentiels (40 A ou 63 A) : à choisir selon la surface du logement et le type de chauffage (tableau de la NF C 15-100).`);
+ {const runs=combRuns(layoutRows());if(P.peigneH==='none')add('reg','info','Sans peigne : raccordement par fils de pontage, de section au moins égale à celle du circuit le plus chargé.');
+  runs.forEach(r=>{const g=P.groupes[r.grp];r.qs.forEach(q=>{const c=q.c,need=ccOf(c);const ok=({'3P+N':['1P+N','2P','3P','3P+N'],'3P':['3P'],'2P':['1P+N','2P'],'1P+N':['1P+N']})[r.type].includes(c.poles);if(!ok)add('amo','err',`${c._r} ${c.nom} (${c.poles}) ne peut pas être alimenté par le peigne ${PGLAB[r.type]} de la rangée ${r.row+1}.`)});
+   if(g&&g.cal>63)add('amo','warn',`${g._r} ${g.cal} A : vérifier l’intensité admissible du peigne (63 A usuels).`)});
+  if(runs.length)add('amo','ok',`Peignes horizontaux : ${[...new Set(runs.map(r=>PGLAB[r.type]))].join(', ')}${combAutoPh()?' — répartition automatique des phases L1 / L2 / L3':''}.`);
+  if(P.peigneV)add('amo','info','Peigne vertical : son intensité admissible doit être au moins égale au réglage de l’AGCP (ou au calibre de la protection amont).')}
  const L=layoutRows(),pct=Math.round(L.free/L.total*100);if(L.over)add('reg','err',`Coffret trop petit : il manque ${L.over} rangée(s).`);else add('reg',L.free/L.total>=L.thr?'ok':'err',`Réserve : ${L.free} module(s) libres sur ${L.total} (${pct} %) — ${L.thr*100} % minimum${P.locatif?' en logement locatif':''}.`);
  if(P.stock.length)add('reg','err',`${P.stock.length} appareil(s) encore dans le bac, non placés dans le coffret.`);
- if(tri()){const n={L1:0,L2:0,L3:0};all.forEach(({c})=>{if(c.poles!=='3P+N')n[c.ph]++});const d=Math.max(...Object.values(n))-Math.min(...Object.values(n));add('reg',d>2?'warn':'ok',`Répartition sur les phases : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3} circuits${d>2?' — à équilibrer':''}.`)}
+ if(tri()){const n={L1:0,L2:0,L3:0};all.forEach(({c})=>{if(!isTriP(c.poles))n[c.ph]++});const d=Math.max(...Object.values(n))-Math.min(...Object.values(n));add('reg',d>2?'warn':'ok',`Répartition sur les phases : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3} circuits${d>2?' — à équilibrer':''}.`)}
  const ded=DEDIE.filter(k=>all.some(x=>x.c.kind===k));if(!ind&&all.length)add('reg','info',ded.length?`Circuits spécialisés présents : ${ded.map(k=>KINDS[k][0].toLowerCase()).join(', ')}. Vérifier qu’aucun autre appareil ne partage ces circuits.`:'Aucun circuit spécialisé : en logement, plaque, four, lave-linge, lave-vaisselle et chauffe-eau électrique ont chacun leur circuit.');
  if(!P.parafoudre)add('reg','info','Pas de parafoudre : obligatoire selon la zone (densité de foudroiement) et l’analyse du risque foudre — à vérifier.');
  if(P.pc&&P.pose!=='gtl'&&!ind)add('reg','info','En logement neuf, le tableau et le panneau de contrôle se placent dans une GTL (largeur 600 mm minimum).');
