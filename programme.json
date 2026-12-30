@@ -762,6 +762,13 @@
    "items": [
     {
      "type": "Cours",
+     "titre": "Câblage réseau RJ45 : normes et installations",
+     "cours": [
+      "rj45slid"
+     ]
+    },
+    {
+     "type": "Cours",
      "titre": "Commande de volets roulants"
     },
     {
@@ -775,7 +782,16 @@
    ],
    "days": [
     {
-     "cours": [],
+     "cours": [
+      {
+       "id": "rj45slid",
+       "titre": "Câblage réseau RJ45 – diaporama",
+       "fname": "Câblage réseau RJ45 – diaporama.pdf",
+       "ftype": "application/pdf",
+       "size": 4776465,
+       "gpath": "cours/S9/rj45slid-Cablage_reseau_RJ45_diaporama.pdf"
+      }
+     ],
      "fiches": []
     },
     {
