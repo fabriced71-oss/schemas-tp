@@ -45,7 +45,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 m
  .steps button:hover{border-color:var(--acc)}
  nav.tabs{padding-left:calc(max(2vw,10px) + 262px)}}
 .cat h3{font:600 18px "IBM Plex Sans Condensed",sans-serif;margin:0}.cat h4{font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
-.cat .mut{margin:2px 0 8px;font-size:13px}.cpdc{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}.cpdc select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-size:15px}
+.cat .mut{margin:2px 0 8px;font-size:13px}.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}.ck input{width:20px;height:20px}.ck[hidden]{display:none}
+.cpdc{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}.cpdc select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-size:15px}
 .ci{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:5px 8px;margin:0 0 4px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;cursor:grab;-webkit-user-select:none;user-select:none}
 .ci:hover{background:var(--accbg);border-color:var(--line)}.ci svg{flex:none}.ci b{display:block;font-size:14px;font-weight:600;line-height:1.2}.ci small{display:block;font-size:12px;color:var(--mut)}
 .pp .gh span{flex:1}
@@ -203,7 +204,7 @@ let projects={};try{projects=JSON.parse(lsGet(LSK)||'{}')||{}}catch(e){projects=
 let P,isSample=false,view='fac',scale=1,hist=[],DB=null,dbPath='',saveT=0;
 function pickStart(){const cur=lsGet(LSK+'-cur');const list=Object.values(projects).sort((a,b)=>(b.maj||0)-(a.maj||0));
  if(cur&&projects[cur])return structuredClone(projects[cur]);if(list[0])return structuredClone(list[0]);isSample=true;return sample()}
-const norm=p=>{p.pdc=p.pdc||'6';p.coffret=p.coffret||'res';p.stock=Array.isArray(p.stock)?p.stock:[];p.platineItems=Array.isArray(p.platineItems)?p.platineItems:[];return p};
+const norm=p=>{p.pdc=p.pdc||'6';p.pose=p.pose||'saillie';p.pc=!!p.pc;p.linky=p.linky!==false;p.agcpOn=p.agcpOn!==false;p.coffret=p.coffret||'res';p.stock=Array.isArray(p.stock)?p.stock:[];p.platineItems=Array.isArray(p.platineItems)?p.platineItems:[];return p};
 P=norm(pickStart());
 function setStatus(){$('#status').textContent=isSample?'Exemple — modifiez-le pour l’enregistrer':DB?'Enregistré dans votre compte':'Enregistré sur cet appareil'}
 function persist(){clearTimeout(saveT);saveT=setTimeout(async()=>{P.maj=Date.now();const j=clean(P);projects[P.id]=JSON.parse(j);lsSet(LSK,JSON.stringify(projects));lsSet(LSK+'-cur',P.id);
@@ -305,6 +306,34 @@ function drawMul(){reps();const C=CONDS(),ps=10,BY0=150,GB0=300,TY=560,PEY=530;c
 
 /* ---------- façade ---------- */
 let FG={items:[],rows:[],tokN:0,px:60,mh:96},EXP=false;
+const pcOn=()=>!!P.pc&&(P.linky!==false||P.agcpOn!==false);
+function pcSize(){if(!pcOn())return{w:0,h:0};const n=(P.linky!==false?1:0)+(P.agcpOn!==false?1:0);return{w:n===2?470:280,h:400}}
+function poseBg(W,H,ex,ew,ey,EH){const yb=H-112;
+ if(P.pose==='gtl'){const gx=ex-90,gw=ew+180;return `<rect x="${gx}" y="18" width="${gw}" height="${yb-18}" fill="#e6e9ec" stroke="#8f969d" stroke-width="1.4"/>`
+  +[gx+10,gx+gw-46].map(x=>`<rect x="${x}" y="18" width="36" height="${yb-18}" fill="#f6f7f8" stroke="#a9b0b7" stroke-width="1"/>`+Array.from({length:Math.floor((yb-30)/24)},(_,i)=>`<path d="M${x+4} ${30+i*24} h28" stroke="#d2d7dc" stroke-width="2"/>`).join('')).join('')
+  +`<text x="${gx+gw/2}" y="${yb-8}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#6b737b">GTL — gaine technique logement (largeur 600 mm mini)</text>`}
+ if(P.pose==='encastre')return `<rect x="9" y="9" width="${W-18}" height="${yb-9}" fill="url(#gWall)" stroke="none"/><rect x="${ex-10}" y="${ey-10}" width="${ew+20}" height="${EH+20}" rx="10" fill="#6b6257" opacity=".28"/><rect x="${ex-4}" y="${ey-4}" width="${ew+8}" height="${EH+8}" rx="8" fill="none" stroke="#b9ad9b" stroke-width="2"/>`
+  +`<text x="${W/2}" y="${yb-8}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#8a7f6e">Tableau encastré dans la cloison</text>`;
+ return ''}
+function drawLinky(x,y){const w=190,h=290;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="url(#gLky)" stroke="#7d9a2c" stroke-width="1.2" filter="url(#fDev)"/>`
+ +`<rect x="${x+14}" y="${y+16}" width="${w-28}" height="168" rx="10" fill="#e8f2b8" stroke="#8fae3a" stroke-width=".8"/>`
+ +`<rect x="${x+30}" y="${y+34}" width="${w-60}" height="44" rx="4" fill="#bfcdb4" stroke="#5f6b55" stroke-width="1"/><text x="${x+w/2}" y="${y+64}" text-anchor="middle" style="font-size:20px;font-family:'Courier New',monospace;font-weight:700;fill:#26301f">012345</text><text x="${x+w-36}" y="${y+74}" text-anchor="end" style="font-size:8px;fill:#26301f">kWh</text>`
+ +`<circle cx="${x+w/2-22}" cy="${y+102}" r="11" fill="#f4f7e6" stroke="#6f8a2a"/><text x="${x+w/2-22}" y="${y+106}" text-anchor="middle" style="font-size:12px;font-weight:700">−</text><circle cx="${x+w/2+22}" cy="${y+102}" r="11" fill="#f4f7e6" stroke="#6f8a2a"/><text x="${x+w/2+22}" y="${y+106}" text-anchor="middle" style="font-size:12px;font-weight:700">+</text>`
+ +`<circle cx="${x+w/2}" cy="${y+134}" r="4" fill="#3fbf5f" stroke="#1f7a37" stroke-width=".6"/><text x="${x+w/2}" y="${y+158}" text-anchor="middle" style="font-size:9px;fill:#4b5a2a">230 V · 50 Hz</text>`
+ +`<rect x="${x+10}" y="${y+196}" width="${w-20}" height="${h-208}" rx="8" fill="#9ebd3e" stroke="#6f8a2a" stroke-width="1"/>`+[0,1,2,3].map(i=>`<path d="M${x+28} ${y+214+i*14} h${w-56}" stroke="#87a52f" stroke-width="2"/>`).join('')
+ +`<circle cx="${x+w/2}" cy="${y+h-22}" r="5" fill="#c0392b" stroke="#7d2219" stroke-width=".6"/></g><text x="${x+w/2}" y="${y+h+18}" text-anchor="middle" style="font-size:12px;font-weight:700">Compteur Linky</text>`}
+function drawAgcp(x,y){const w=170,h=250,cx=x+w/2;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#gAg)" stroke="#9aa0a8" stroke-width="1.2" filter="url(#fDev)"/>`
+ +`<rect x="${x+10}" y="${y+12}" width="${w-20}" height="28" rx="4" fill="#fff" stroke="#c3c8ce"/><text x="${cx}" y="${y+24}" text-anchor="middle" style="font-size:8.5px;font-weight:700">DISJONCTEUR DE BRANCHEMENT</text><text x="${cx}" y="${y+35}" text-anchor="middle" style="font-size:8px;fill:#555">différentiel 500 mA · ${esc(tri()?'4P':'2P')}</text>`
+ +`<rect x="${cx-34}" y="${y+54}" width="68" height="82" rx="8" fill="url(#gRec)" stroke="#8e959e"/><rect x="${cx-28}" y="${y+58}" width="56" height="42" rx="5" fill="url(#gLev)"/>`+[0,1,2].map(i=>`<rect x="${cx-22}" y="${y+74+i*6}" width="44" height="2" rx="1" fill="#000" opacity=".35"/>`).join('')
+ +`<text x="${cx}" y="${y+70}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff">I</text><text x="${cx}" y="${y+128}" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#555">0</text>`
+ +`<circle cx="${cx-36}" cy="${y+172}" r="22" fill="#fff" stroke="#8e959e" stroke-width="1.2"/><path d="M${cx-36} ${y+172} L${cx-24} ${y+160}" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/><text x="${cx-36}" y="${y+204}" text-anchor="middle" style="font-size:8px;font-weight:700">Réglage ${esc(P.agcp)}</text>`
+ +[0,1,2,3,4].map(i=>{const a=Math.PI*(0.8+i*0.35);return `<path d="M${cx-36+Math.cos(a)*17} ${y+172+Math.sin(a)*17} L${cx-36+Math.cos(a)*21} ${y+172+Math.sin(a)*21}" stroke="#555" stroke-width="1"/>`}).join('')
+ +`<circle cx="${cx+38}" cy="${y+166}" r="10" fill="url(#gTest)" stroke="#8a6d16" stroke-width=".8"/><text x="${cx+38}" y="${y+170}" text-anchor="middle" style="font-size:10px;font-weight:700">T</text><text x="${cx+38}" y="${y+192}" text-anchor="middle" style="font-size:7.5px;fill:#555">Test 500 mA</text>`
+ +`<rect x="${x+12}" y="${y+h-30}" width="${w-24}" height="18" rx="3" fill="#2f353c"/><text x="${cx}" y="${y+h-17}" text-anchor="middle" style="font-size:8px;fill:#fff">Plombage distributeur</text></g><text x="${cx}" y="${y+h+18}" text-anchor="middle" style="font-size:12px;font-weight:700">AGCP ${esc(P.agcp)}</text>`}
+function drawPC(x,y,S){let s=`<rect x="${x}" y="${y}" width="${S.w}" height="${S.h}" rx="10" fill="#f1f2f0" stroke="#9aa09b" stroke-width="1.4" filter="url(#fSh)"/><rect x="${x+8}" y="${y+8}" width="${S.w-16}" height="${S.h-16}" rx="6" fill="none" stroke="#d3d7d3" stroke-dasharray="5 4"/>`
+ +`<text x="${x+S.w/2}" y="${y+24}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#6b716c">PANNEAU DE CONTRÔLE (COMPTAGE)</text>`;
+ const L=P.linky!==false,A=P.agcpOn!==false;let cx=x+(S.w-(L&&A?190+30+170:L?190:170))/2;
+ if(L){s+=drawLinky(cx,y+44);cx+=220}if(A)s+=drawAgcp(cx,y+64);return s}
 function wrapTxt(s,n,max){const w=String(s||'').split(/\s+/),out=[];let cur='';for(const x of w){if(!cur)cur=x;else if((cur+' '+x).length<=n)cur+=' '+x;else{out.push(cur);cur=x}}if(cur)out.push(cur);
  const r=out.slice(0,max).map(l=>l.length>n?l.slice(0,n-1)+'…':l);if(out.length>max)r[max-1]=r[max-1].slice(0,n-1)+'…';return r}
 const FDEFS=`<defs><linearGradient id="gEnc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset="1" stop-color="#dde0e4"/></linearGradient>
@@ -319,6 +348,9 @@ const FDEFS=`<defs><linearGradient id="gEnc" x1="0" y1="0" x2="0" y2="1"><stop o
 <linearGradient id="gRec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9afb7"/><stop offset=".15" stop-color="#cdd2d8"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
 <linearGradient id="gLevB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f3f8f"/><stop offset=".5" stop-color="#3a63c4"/><stop offset="1" stop-color="#173276"/></linearGradient>
 <radialGradient id="gTest" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#fff3b8"/><stop offset=".55" stop-color="#f1c84b"/><stop offset="1" stop-color="#b8921f"/></radialGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3eee4"/><stop offset="1" stop-color="#e6ddcf"/></linearGradient>
+<linearGradient id="gLky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4e87e"/><stop offset="1" stop-color="#a9c74a"/></linearGradient>
+<linearGradient id="gAg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8f9"/><stop offset="1" stop-color="#dadde1"/></linearGradient>
 <filter id="fSh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".22"/></filter>
 <filter id="fDev" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#000" flood-opacity=".35"/></filter></defs>`;
 function devFace(it,x,y,w,mh){const cx=x+w/2,N='stroke="none"',A='font-family:Arial,Helvetica,sans-serif';
@@ -365,12 +397,14 @@ function devFace(it,x,y,w,mh){const cx=x+w/2,N='stroke="none"',A='font-family:Ar
    +`<path d="M${xx+cw/2-3} ${y+48} h6 l-3 5 z" fill="#555" ${N}/>`+[0,1,2].map(i=>`<rect x="${xx+4}" y="${y+60+i*4}" width="${cw-8}" height="1.2" fill="#9aa0a8" ${N}/>`).join('')}
   s+=T(cx,y+88,'Imax 40 kA · Up 1,5 kV',4.8,'fill:#555')+T(cx,y+96,'Cartouches débrochables',4.6,'fill:#555')}
  return s+clip}
-function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,px=60,top=110,W=Math.max(L.R*mw+px*2,520),ox=(W-(L.R*mw+px*2))/2+px,
+function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,px=P.pose==='gtl'?120:P.pose==='encastre'?90:60,PCS=pcSize(),top=pcOn()?40+PCS.h+lab+46+70:110,W=Math.max(L.R*mw+px*2,520,PCS.w+(P.pose==='gtl'?240:120)),ox=(W-(L.R*mw+px*2))/2+px,
  ind=P.coffret==='ind',pl=ind&&P.platine,PW=L.R*mw,pk=2,pit=[];let plH=0;
  if(pl){let cx=0,cy=0,rH=0;(P.platineItems||[]).forEach(o=>{const w=Math.min(PW-20,Math.max(30,o.l*pk)),h=Math.max(30,o.h*pk);if(cx&&cx+w>PW-20){cx=0;cy+=rH+14;rH=0}pit.push({o,x:cx,y:cy,w,h});cx+=w+14;rH=Math.max(rH,h)});plH=Math.max(150,cy+rH+44)}
  const plOff=pl?plH+20:0,H=top-lab-46+L.nb*rh+36+plOff+(L.over?L.over*rh+20:0)+120;let b=FDEFS;const ex=ox-30,ew=L.R*mw+60;
- const EH=L.nb*rh+36+plOff;
- b+=`<rect x="${ex}" y="${top-lab-46}" width="${ew}" height="${EH}" rx="${ind?6:16}" fill="url(#${ind?'gInd':'gEnc'})" stroke="${ind?'#8f9594':'#b9bec5'}" stroke-width="${ind?2:1.2}" filter="url(#fSh)"/>`
+ const EH=L.nb*rh+36+plOff,ey=top-lab-46;
+ b+=poseBg(W,H,ex,ew,ey,EH+(L.over?L.over*rh+20:0));
+ if(pcOn()){const px1=(W-PCS.w)/2,py1=40;b+=`<path d="M${W/2-8} ${py1+PCS.h} C${W/2-8} ${ey-30} ${W/2-20} ${ey-20} ${W/2-20} ${ey+6}" stroke="#8a4a1f" stroke-width="5" fill="none"/><path d="M${W/2+8} ${py1+PCS.h} C${W/2+8} ${ey-30} ${W/2+20} ${ey-20} ${W/2+20} ${ey+6}" stroke="#1f63d6" stroke-width="5" fill="none"/>`+drawPC(px1,py1,PCS)}
+ b+=`<rect x="${ex}" y="${top-lab-46}" width="${ew}" height="${EH}" rx="${ind?6:16}" fill="url(#${ind?'gInd':'gEnc'})" stroke="${ind?'#8f9594':'#b9bec5'}" stroke-width="${ind?2:1.2}" ${P.pose==='encastre'?'':'filter="url(#fSh)"'}/>`
   +(ind?[0.15,0.5,0.85].map(f=>`<rect x="${ex-6}" y="${top-lab-46+EH*f-14}" width="8" height="28" rx="2" fill="#9aa09f" stroke="#7d8382" stroke-width=".8"/>`).join(''):'')
   +`<rect x="${ex+9}" y="${top-lab-37}" width="${ew-18}" height="${L.nb*rh+18}" rx="${ind?3:10}" fill="url(#gPl)" stroke="#d3d7dc" stroke-width="1"/>`
   +[ex+20,ex+ew-20].map(xx=>[top-lab-28,top-lab-46+L.nb*rh+18].map(yy=>`<circle cx="${xx}" cy="${yy}" r="3.4" fill="#e3e6ea" stroke="#a7adb5" stroke-width=".8"/><path d="M${xx-2} ${yy} h4" stroke="#8d939b" stroke-width=".8"/>`).join('')).join('');
@@ -392,13 +426,13 @@ function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,
     +devFace(it,x,y,w,mh)+(!EXP&&SEL&&((SEL.t==='c'&&it.t==='q'&&it.c&&it.c.id===SEL.id)||(SEL.t==='g'&&it.t==='id'&&it.g&&it.g.id===SEL.id))?`<rect x="${x-1.5}" y="${hy-3}" width="${w+3}" height="${y+mh-hy+6}" rx="4" fill="rgba(21,70,201,.08)" stroke="#1546c9" stroke-width="3"/>`:'')+'</g>';x+=w;used+=it.m});
   for(let k=used;k<L.R;k++){const X=ox+k*mw;b+=`<rect x="${X+.6}" y="${y}" width="${mw-1.2}" height="${mh}" rx="2" fill="url(#gBlank)" stroke="#bfc4ca" stroke-width=".7"/><path d="M${X+mw/2-5} ${y+mh/2} h10" stroke="#c9cdd2" stroke-width="1.2"/>`}});
  const pct=Math.round(L.free/L.total*100),ty=top+L.nb*rh+(L.over?L.over*rh+40:0)+20;
- b+=Tx(24,H-62,ENV(L).toUpperCase(),'class="ti"')+Tx(24,H-44,L.over?`${L.used} modules à loger pour ${L.total} : coffret trop petit`:`${L.used} modules occupés · ${L.free} disponibles (${pct} %, minimum ${L.thr*100} %${P.locatif?' en locatif':''}) · AGCP en GTL`);
+ b+=Tx(24,H-62,ENV(L).toUpperCase(),'class="ti"')+Tx(24,H-44,L.over?`${L.used} modules à loger pour ${L.total} : coffret trop petit`:`${L.used} modules occupés · ${L.free} disponibles (${pct} %, minimum ${L.thr*100} %${P.locatif?' en locatif':''}) · ${P.pc&&P.agcpOn!==false?'AGCP sur le panneau de contrôle':'AGCP en GTL'}`);
  return sheet(W,H,b)}
 
 /* ---------- matériel ---------- */
-const ENV=L=>P.coffret==='ind'?`Armoire industrielle ${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules${P.platine?' avec platine':''}`:`Coffret ${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules`;
+const ENV=L=>P.coffret==='ind'?`Armoire industrielle ${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules${P.platine?' avec platine':''}`:`Coffret ${P.pose==='encastre'?'encastré ':''}${L.nb} rangée${L.nb>1?'s':''} de ${L.R} modules`;
 function matData(){reps();const L=layoutRows(),m=new Map(),add=k=>m.set(k,(m.get(k)||0)+1);
- add(ENV(L));if(P.coffret==='ind'&&P.platine)P.platineItems.forEach(x=>add(`Sur platine : ${x.nom} (${x.l}×${x.h} mm)`));add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
+ add(ENV(L));if(P.pose==='gtl')add('GTL – gaine technique logement 600 mm (avec goulottes)');if(P.pc)add('Panneau de contrôle (comptage)');if(P.pc&&P.linky!==false)add('Compteur Linky (fourni par le distributeur)');if(P.coffret==='ind'&&P.platine)P.platineItems.forEach(x=>add(`Sur platine : ${x.nom} (${x.l}×${x.h} mm)`));if(!P.pc||P.agcpOn!==false)add(`Disjoncteur de branchement ${P.agcp} 500 mA (fourni par le distributeur)`);
  if(P.parafoudre)add(`Parafoudre ${tri()?'3P+N':'1P+N'}`);
  P.groupes.forEach(g=>{add(`Interrupteur différentiel ${tri()?'4P':'2P'} ${g.cal} A ${g.sens} mA type ${g.classe}`);g.circuits.forEach(c=>{add(`Disjoncteur ${c.poles} courbe ${c.courbe} ${c.cal} A ${fPdc(pdcOf(c))}`);if(c.aux)add(AUXN[c.aux])})});
  const cab=new Map();P.groupes.forEach(g=>g.circuits.forEach(c=>{const k='Câble R2V / conducteurs '+cable(c)+' mm²';cab.set(k,(cab.get(k)||0)+1)}));
@@ -431,7 +465,7 @@ function renderEd(){if(PANEL&&SEL){const ok=SEL.t==='c'?P.groupes.some(g=>g.circ
  <button class="add" data-ac="${gi}">+ Ajouter un circuit</button></div>`).join('');
  const ph=tri()?(()=>{const n={L1:0,L2:0,L3:0};P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')n[c.ph]++}));return `<div class="mut" style="margin-top:6px">Répartition monophasée : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3}</div>`})():'';
  $('#ed').innerHTML=`<div class="card"><div class="gh"><h2 style="flex:1">${esc(P.nom)}</h2><button class="lnk" id="eP">Modifier</button></div>
- <div class="acts" style="margin:6px 0 10px"><button class="pri" style="margin-left:0" id="eCat">Choisir le matériel dans la liste</button>${P.coffret==='ind'&&P.platine?`<button id="ePl">Platine (${P.platineItems.length})</button>`:''}</div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · ${P.coffret==='ind'?'armoire industrielle':'coffret'} ${P.nbRangees&&P.nbRangees!=='auto'?P.nbRangees+' rangée'+(P.nbRangees>1?'s':''):'automatique'} de ${P.rangee} modules${P.coffret==='ind'&&P.platine?' + platine':''}${P.locatif?' · logement locatif':''}</div>${ph}<div style="margin-top:8px">${freeBadge()}</div></div>
+ <div class="acts" style="margin:6px 0 10px"><button class="pri" style="margin-left:0" id="eCat">Choisir le matériel dans la liste</button>${P.coffret==='ind'&&P.platine?`<button id="ePl">Platine (${P.platineItems.length})</button>`:''}</div><div class="mut">${esc([P.client,P.adresse].filter(Boolean).join(' · ')||'Client non renseigné')}</div><div class="mut">${tri()?'Triphasé 400 V':'Monophasé 230 V'} · AGCP ${esc(P.agcp)} · ${P.parafoudre?'avec':'sans'} parafoudre · ${({saillie:'pose en saillie',gtl:'en GTL',encastre:'encastré'})[P.pose]||'pose en saillie'}${P.pc?' · panneau de contrôle'+(P.linky!==false?' + Linky':'')+(P.agcpOn!==false?' + AGCP':''):''} · ${P.coffret==='ind'?'armoire industrielle':'coffret'} ${P.nbRangees&&P.nbRangees!=='auto'?P.nbRangees+' rangée'+(P.nbRangees>1?'s':''):'automatique'} de ${P.rangee} modules${P.coffret==='ind'&&P.platine?' + platine':''}${P.locatif?' · logement locatif':''}</div>${ph}<div style="margin-top:8px">${freeBadge()}</div></div>
  ${gl}<button class="add" id="aG" style="background:var(--card)">+ Ajouter un interrupteur différentiel</button>
  ${al.length?`<div class="al"><b>Points à vérifier (${al.length})</b><ul>${al.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:6px;opacity:.8">Contrôles indicatifs, ils ne remplacent pas la NF C 15-100.</div></div>`:'<div class="ok">Aucun point bloquant détecté (contrôles indicatifs NF C 15-100).</div>'}`;
  $('#eP').onclick=projSheet;$('#eCat').onclick=catSheet;if($('#ePl'))$('#ePl').onclick=platSheet;$('#aG').onclick=()=>{snap();P.groupes.push(grp());changed()};
@@ -509,6 +543,9 @@ function projSheet(){openSheet('Informations du tableau',`<div class="f">
  <label class="w">Adresse du chantier<input type="text" data-k="adresse" value="${esc(P.adresse)}" maxlength="90"></label>
  <label>Alimentation<select data-k="alim">${opt(['mono','tri'],P.alim,v=>v==='mono'?'Monophasé 230 V':'Triphasé 400 V')}</select></label>
  <label>Disjoncteur de branchement<select data-k="agcp">${opt(tri()?['10/30 A','30/60 A']:['15/45 A','30/60 A'],P.agcp)}</select></label>
+ <label class="w">Pose du tableau<select data-k="pose">${opt(['saillie','gtl','encastre'],P.pose,v=>({saillie:'En saillie (sur le mur)',gtl:'Dans une GTL (gaine technique logement)',encastre:'Encastré dans la cloison'})[v])}</select></label>
+ <label class="chk w"><input type="checkbox" data-k="pc"${P.pc?' checked':''}> Panneau de contrôle (comptage) au-dessus du tableau</label>
+ ${P.pc?`<label class="chk"><input type="checkbox" data-k="linky"${P.linky!==false?' checked':''}> Compteur Linky</label><label class="chk"><input type="checkbox" data-k="agcpOn"${P.agcpOn!==false?' checked':''}> AGCP (disjoncteur de branchement)</label>`:''}
  <label class="w">Type d’enveloppe<select data-k="coffret">${opt(['res','ind'],P.coffret,v=>v==='res'?'Coffret modulaire (logement, petit tertiaire)':'Armoire industrielle (rails + platine)')}</select></label>
  <label>Nombre de rangées<select data-k="nbRangees">${opt(['auto',...Array.from({length:P.coffret==='ind'?10:4},(_,i)=>String(i+1))],P.nbRangees||'auto',v=>v==='auto'?'Automatique':v+' rangée'+(v>1?'s':''))}</select></label>
  <label>Modules par rangée<select data-k="rangee" data-n="1">${opt(P.coffret==='ind'?[24,36]:[13,18,24],P.rangee)}</select></label>
@@ -516,7 +553,7 @@ function projSheet(){openSheet('Informations du tableau',`<div class="f">
  <label>Pouvoir de coupure des disjoncteurs<select data-k="pdc">${opt(PDCS,P.pdc,fPdc)}</select></label>
  <label class="chk w"><input type="checkbox" data-k="locatif"${P.locatif?' checked':''}> Logement locatif (réserve 20 % au lieu de 30 %)</label>
  <label class="chk"><input type="checkbox" data-k="parafoudre"${P.parafoudre?' checked':''}> Parafoudre</label></div>
- <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='coffret'){if(P.coffret==='ind'){if(![24,36].includes(+P.rangee))P.rangee=24}else{if(![13,18,24].includes(+P.rangee))P.rangee=13;if(+P.nbRangees>4)P.nbRangees='4'}changed();setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='platine'){setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>c.poles='1P+N'));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
+ <div class="acts"><button class="pri" id="pOk">Terminé</button></div>`,s=>{bind(s,P,k=>{if(k==='coffret'){if(P.coffret==='ind'){if(![24,36].includes(+P.rangee))P.rangee=24}else{if(![13,18,24].includes(+P.rangee))P.rangee=13;if(+P.nbRangees>4)P.nbRangees='4'}changed();setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='platine'||k==='pc'){setTimeout(()=>{const b0=base;projSheet();base=b0})}if(k==='alim'){P.agcp=tri()?'10/30 A':'15/45 A';if(tri()){let n=0;P.groupes.forEach(g=>g.circuits.forEach(c=>{if(c.poles!=='3P+N')c.ph=['L1','L2','L3'][n++%3]}))}if(!tri())P.groupes.forEach(g=>g.circuits.forEach(c=>c.poles='1P+N'));setTimeout(()=>{const b0=base;projSheet();base=b0})}});s.querySelector('#pOk').onclick=closeSheet})}
 
 /* ---------- liste du matériel → conception ---------- */
 const IDCAT=[['40-30-AC','Interrupteur diff. 40 A 30 mA type AC'],['40-30-A','Interrupteur diff. 40 A 30 mA type A'],['63-30-AC','Interrupteur diff. 63 A 30 mA type AC'],['63-30-A','Interrupteur diff. 63 A 30 mA type A'],['40-30-F','Interrupteur diff. 40 A 30 mA type F'],['40-30-Hpi','Interrupteur diff. 40 A 30 mA type Hpi']];
@@ -566,8 +603,14 @@ function renderCat(){const c=$('#cat');if(!c)return;const it=(attrs,t,lab,sub)=>
  <h4>Interrupteurs différentiels</h4>${IDCAT.map(([k,l])=>it(`data-new="id" data-cfg="${k}"`,'id',l.replace('Interrupteur diff. ',''),'Interrupteur différentiel')).join('')}
  <h4>Disjoncteurs (${esc(fPdc(P.pdc))})</h4>${Object.entries(KINDS).map(([k,v])=>it(`data-new="q" data-k="${k}"`,'q',v[0],'C'+v[1]+' A · '+v[2].replace('.',',')+' mm²')).join('')}
  <h4>Auxiliaires</h4>${AUXCAT.map(([k,l])=>it(`data-new="${k}"`,k,l,'À déposer sur un disjoncteur')).join('')}
+ <h4>Installation</h4><label class="cpdc">Pose du tableau<select id="catPose">${opt(['saillie','gtl','encastre'],P.pose,v=>({saillie:'En saillie',gtl:'Dans une GTL',encastre:'Encastré'})[v])}</select></label>
+ <label class="ck"><input type="checkbox" id="catPc"${P.pc?' checked':''}> Panneau de contrôle</label>
+ <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catLky"${P.linky!==false?' checked':''}> Compteur Linky</label>
+ <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catAg"${P.agcpOn!==false?' checked':''}> AGCP (disjoncteur de branchement)</label>
  <h4>Protection</h4><button class="ci" id="catPf">${chipSvg('id')}<span><b>${P.parafoudre?'Retirer':'Ajouter'} le parafoudre</b><small>Type 2</small></span></button>`;
- c.querySelector('#catPdc').onchange=e=>{snap();P.pdc=e.target.value;changed()};c.querySelector('#catPf').onclick=()=>{snap();P.parafoudre=!P.parafoudre;changed()}}
+ c.querySelector('#catPdc').onchange=e=>{snap();P.pdc=e.target.value;changed()};
+ c.querySelector('#catPose').onchange=e=>{snap();P.pose=e.target.value;lastView='';changed()};
+ [['#catPc','pc'],['#catLky','linky'],['#catAg','agcpOn']].forEach(([id,k])=>c.querySelector(id).onchange=e=>{snap();P[k]=e.target.checked;lastView='';changed()});c.querySelector('#catPf').onclick=()=>{snap();P.parafoudre=!P.parafoudre;changed()}}
 function renderBac(){const b=$('#bac');if(!b)return;const n=P.stock.length;b.hidden=view!=='fac'||!n;if(!n){b.innerHTML='';return}
  b.innerHTML=`<div class="bh"><b>Bac : ${n} appareil${n>1?'s':''} à placer</b><button class="lnk" id="bAll">Tout placer automatiquement</button><button class="lnk" id="bClr">Vider le bac</button></div><div class="bl">${P.stock.map(o=>`<button class="chip" data-stock="${esc(o.sid)}">${chipSvg(o.t)}${esc(stockLab(o))}</button>`).join('')}</div>`;
  b.querySelector('#bAll').onclick=()=>{snap();const spec={circ:[...P.groupes.flatMap(g=>g.circuits),...P.stock.filter(o=>o.t==='q').map(o=>o.c)],ids:[...P.groupes.map(g=>({...g,circuits:[]})),...P.stock.filter(o=>o.t==='id').map(o=>o.g)].map(g=>grp({cal:g.cal,sens:g.sens,classe:g.classe})),auto:false};P.stock=[];P.groupes=autoDesign(spec);changed()};
