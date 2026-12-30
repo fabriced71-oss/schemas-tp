@@ -30,6 +30,13 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .brand small{font:400 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--mut)}
 .hb{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 .hb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.hb.chk{background:#1d7a3a;border-color:#1d7a3a;color:#fff;font-weight:600}
+.ctl h4{margin:16px 0 6px;font:600 17px "IBM Plex Sans Condensed",sans-serif}.ctl ul{list-style:none;margin:0;padding:0}.ctl li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.ctl li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#fff}
+.ctl li.ok,.ctl li.err,.ctl li.warn,.ctl li.info{background:none;color:inherit;border-radius:0;padding:7px 0}.ctl .err i{background:#c0392b}.ctl .warn i{background:#d9822b}.ctl .ok i{background:#1d7a3a}.ctl .info i{background:#1546c9}
+.ctl .sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.ctl .sum span{padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.ctl .verdict{border-radius:12px;padding:12px 14px;font-weight:600;margin:6px 0}
+.ctl table{font-size:13.5px}.ctl td.v{font-weight:700;white-space:nowrap}
 .hb:disabled{opacity:.4}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(2vw,10px) 0;scroll-snap-type:x mandatory}
 nav.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mut);font-weight:600;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:16px}
@@ -55,10 +62,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 m
 <header>
   <div class="brand">Schémas de tableau <small id="pname">—</small></div>
   <button class="hb" id="bUndo" disabled title="Annuler">↶ Annuler</button>
+  <button class="hb chk" id="bChk">✔ Vérifier le tableau</button>
   <button class="hb" id="bProj">Projets</button>
   <button class="hb pri" id="bExp">Exporter</button>
 </header>
-<div class="steps" id="steps"><button data-st="1"><b>1</b> Choisir le matériel</button><button data-st="2"><b>2</b> Placer dans le coffret</button><button data-st="3"><b>3</b> Vérifier les schémas</button><button data-st="4"><b>4</b> Exporter en PDF</button></div>
+<div class="steps" id="steps"><button data-st="1"><b>1</b> Choisir le matériel</button><button data-st="2"><b>2</b> Placer dans le coffret</button><button data-st="3"><b>3</b> Voir les schémas</button><button data-st="5"><b>4</b> Vérifier le tableau</button><button data-st="4"><b>5</b> Exporter en PDF</button></div>
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-v="fac" aria-selected="true">Façade du coffret</button>
   <button role="tab" data-v="uni" aria-selected="false">Unifilaire</button>
@@ -655,8 +663,8 @@ async function save(name,blob,msg){if(!DL){try{const u=URL.createObjectURL(blob)
 function svgFor(){return view==='mat'?drawFac():curSVG()}
 function png(){return new Promise((res,rej)=>{const svg=svgFor(),m=svg.match(/data-w="(\d+)" data-h="(\d+)"/),w=+m[1],h=+m[2],k=2,img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
  img.onload=()=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(),'image/png')};img.onerror=rej;img.src=url})}
-const folio=v=>{EXP=true;try{return v==='uni'?drawUni():v==='mul'?drawMul():v==='mat'?drawMat():drawFac()}finally{EXP=false}};
-const LAB={fac:'la façade',uni:'l’unifilaire',mul:'le multifilaire',mat:'la liste du matériel'};
+const folio=v=>{EXP=true;try{return v==='uni'?drawUni():v==='mul'?drawMul():v==='mat'?drawMat():v==='ctl'?drawCtl():drawFac()}finally{EXP=false}};
+const LAB={fac:'la façade',uni:'l’unifilaire',mul:'le multifilaire',mat:'la liste du matériel',ctl:'le contrôle final'};
 function raster(svg,type,q){return new Promise((res,rej)=>{const m=svg.match(/data-w="(\d+)" data-h="(\d+)"/),w=+m[1],h=+m[2],k=Math.min(3,3200/Math.max(w,h)),img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
  img.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res({url:c.toDataURL(type,q),w,h})};img.onerror=rej;img.src=url})}
 function loadPDF(){if(window.jspdf)return Promise.resolve(window.jspdf.jsPDF);return new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=()=>window.jspdf?res(window.jspdf.jsPDF):rej();t.onerror=rej;document.head.appendChild(t)})}
@@ -668,14 +676,14 @@ async function sharePDF(blob,name,msg){const f=new File([blob],name,{type:'appli
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:P.nom,text:'Schémas du tableau électrique : '+P.nom});msg.textContent='PDF partagé.'}catch(e){msg.textContent=e&&e.name==='AbortError'?'Partage annulé.':'Le partage n’est pas disponible ici : téléchargez le PDF puis joignez-le à votre mail.'}}
  else msg.textContent='Le partage direct n’est pas disponible sur cet appareil : téléchargez le PDF puis joignez-le à votre mail.'}
 $('#bExp').onclick=()=>{const v0=view,lab=LAB[v0],canSh=!!navigator.canShare&&!AF_ON;
- openSheet('Exporter',`<p class="msg" style="margin-top:0"><b>PDF</b> : à envoyer par mail ou à garder. Le dossier complet contient la façade, l’unifilaire, le multifilaire et la liste du matériel, une page A4 chacun.</p>
- <div class="acts" style="flex-direction:column;align-items:stretch"><button class="pri" style="margin-left:0" id="xPdf">PDF du dossier complet (4 pages)</button>${canSh?'<button id="xShare">Envoyer le PDF par mail ou message…</button>':''}<button id="xPdf1">PDF de ${esc(lab)} seulement</button></div>
+ openSheet('Exporter',`<p class="msg" style="margin-top:0"><b>PDF</b> : à envoyer par mail ou à garder. Le dossier complet contient la façade, l’unifilaire, le multifilaire, la liste du matériel et le contrôle final, une page A4 chacun.</p>
+ <div class="acts" style="flex-direction:column;align-items:stretch"><button class="pri" style="margin-left:0" id="xPdf">PDF du dossier complet (5 pages)</button>${canSh?'<button id="xShare">Envoyer le PDF par mail ou message…</button>':''}<button id="xPdf1">PDF de ${esc(lab)} seulement</button></div>
  <p class="msg">Autres formats (folio affiché : ${esc(lab)}) :</p>
  <div class="acts" style="flex-direction:column;align-items:stretch;margin-top:4px"><button id="xPng">Image PNG</button><button id="xSvg">Dessin SVG (à retoucher)</button><button id="xJson">Fichier projet (.json) pour le rouvrir ailleurs</button><button id="xCopy">Copier le projet dans le presse-papiers</button></div><div class="msg" id="xMsg" role="status"></div>`,s=>{
   const msg=s.querySelector('#xMsg'),busy=t=>msg.textContent=t;
   const pdf=async(vs,name,share)=>{busy('Préparation du PDF…');try{const b=await makePDF(vs);share?sharePDF(b,name,msg):save(name,b,msg)}catch(e){busy('Impossible de créer le PDF (connexion nécessaire la première fois).')}};
-  s.querySelector('#xPdf').onclick=()=>pdf(['fac','uni','mul','mat'],base0()+'-dossier.pdf');
-  if(canSh)s.querySelector('#xShare').onclick=()=>pdf(['fac','uni','mul','mat'],base0()+'-dossier.pdf',true);
+  s.querySelector('#xPdf').onclick=()=>pdf(['fac','uni','mul','mat','ctl'],base0()+'-dossier.pdf');
+  if(canSh)s.querySelector('#xShare').onclick=()=>pdf(['fac','uni','mul','mat','ctl'],base0()+'-dossier.pdf',true);
   s.querySelector('#xPdf1').onclick=()=>pdf([v0],base0()+'-'+{fac:'facade',uni:'unifilaire',mul:'multifilaire',mat:'materiel'}[v0]+'.pdf');
   const fv=v0==='mat'?'mat':v0,fn=ext=>base0()+'-'+{fac:'facade',uni:'unifilaire',mul:'multifilaire',mat:'materiel'}[fv]+'.'+ext;
   s.querySelector('#xPng').onclick=async()=>{busy('Préparation de l’image…');try{const r=await raster(folio(fv),'image/png');const bl=await (await fetch(r.url)).blob();drawFac();save(fn('png'),bl,msg)}catch(e){busy('Impossible de créer l’image.')}};
@@ -763,6 +771,69 @@ st.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd){e.preventDefaul
 st.addEventListener('touchend',()=>{pd=0});
 const ro=new ResizeObserver(()=>{});ro.observe(st);
 
+/* ---------- contrôle final du tableau (règles usuelles NF C 15-100, indicatif) ---------- */
+const KR={plaque:[32,'6'],four:[20,'2.5'],lavelinge:[20,'2.5'],lavevaisselle:[20,'2.5'],sechelinge:[20,'2.5'],congel:[20,'2.5'],cumulus:[20,'2.5'],vmc:[2,'1.5'],volets:[16,'1.5'],irve:[40,'10'],pac:[32,'6']};
+const DEDIE=['plaque','four','lavelinge','lavevaisselle','sechelinge','congel','cumulus','irve','pac','clim','vmc'];
+const agMax=()=>+(String(P.agcp).match(/(\d+)\s*A/)||[0,45])[1];
+function ctlRun(){reps();const C={sec:[],int:[],pdc:[],amo:[],reg:[]},rows=[],add=(c,l,t)=>C[c].push({l,t}),ind=P.coffret==='ind',all=P.groupes.flatMap(g=>g.circuits.map(c=>({c,g})));
+ if(!all.length)add('reg','err','Aucun circuit dans le tableau.');
+ all.forEach(({c,g})=>{const id=`${c._r} ${c.nom}`,mx=MAXCAL[c.sec],v=[];const E=(cat,t)=>{add(cat,'err',t);v.push('err')},W=(cat,t)=>{add(cat,'warn',t);v.push('warn')};
+  if(mx<c.cal)E('sec',`${id} : disjoncteur ${c.cal} A sur ${c.sec.replace('.',',')} mm² — section insuffisante (maximum ${mx} A, câble non protégé contre les surcharges).`);
+  if((c.kind==='prises'||c.kind==='prises16')&&c.cal>20)E('int',`${id} : circuit de prises protégé à ${c.cal} A — 20 A maximum (16 A en 1,5 mm²).`);
+  if(c.kind==='eclairage'&&c.cal>16)E('int',`${id} : circuit d’éclairage à ${c.cal} A — 16 A maximum.`);
+  if(c.kind==='eclairage'&&c.pts>8)E('reg',`${id} : ${c.pts} points lumineux — 8 maximum par circuit.`);
+  if((c.kind==='prises'||c.kind==='prises16')&&c.pts>(c.sec==='1.5'?8:12))E('reg',`${id} : ${c.pts} socles — ${c.sec==='1.5'?'8 maximum en 1,5 mm² / 16 A':'12 maximum en 2,5 mm² / 20 A'}.`);
+  const kr=KR[c.kind];if(kr&&(c.cal!==kr[0]||c.sec!==kr[1])&&!(mx<c.cal))W('int',`${id} : valeurs usuelles pour ce circuit spécialisé ${kr[0]} A / ${kr[1].replace('.',',')} mm² (ici ${c.cal} A / ${c.sec.replace('.',',')} mm²) — à justifier par la puissance de l’appareil.`);
+  if(c.courbe==='D'&&!['pac','clim'].includes(c.kind))W('int',`${id} : courbe D réservée aux forts courants d’appel (moteurs) — courbe C usuelle.`);
+  const pv=pdcOf(c);if(ind)W('pdc',`${id} : pouvoir de coupure ${fPdc(pv)} — à comparer à l’Icc présumé au point d’installation (calcul obligatoire en industriel).`);
+  if(c.aux==='km'&&c.cal>20)E('amo',`${id} : contacteur 20 A en aval d’un disjoncteur ${c.cal} A — contacteur sous-dimensionné.`);
+  if(c.aux==='tl'&&c.cal>16)E('amo',`${id} : télérupteur 16 A en aval d’un disjoncteur ${c.cal} A — télérupteur sous-dimensionné.`);
+  if(c.aux==='mn'&&c.cal>16)W('amo',`${id} : minuterie en aval d’un disjoncteur ${c.cal} A — vérifier le calibre de la minuterie.`);
+  if(c.kind==='cumulus'&&c.aux!=='km')W('reg',`${id} : chauffe-eau sans contacteur jour/nuit — recommandé pour la commande heures creuses.`);
+  if(NEEDA.includes(c.kind)&&g.classe==='AC')E('amo',`${id} : placé sous ${g._r} type AC — un différentiel type A (ou F) est exigé pour ce circuit.`);
+  if(c.cal>g.cal)E('amo',`${id} : disjoncteur ${c.cal} A en aval de ${g._r} ${g.cal} A — calibre du différentiel insuffisant.`);
+  if(c.poles==='3P+N'&&!tri())E('reg',`${id} : circuit triphasé sur une alimentation monophasée.`);
+  rows.push({r:c._r,n:c.nom,p:c.courbe+c.cal+' A',s:c.sec.replace('.',',')+' mm²',k:fPdc(pv),g:g._r+' '+g.cal+' A '+g.classe,v:v.includes('err')?'err':v.includes('warn')?'warn':'ok'})});
+ const nSec=all.filter(({c})=>MAXCAL[c.sec]>=c.cal).length;if(all.length)add('sec','ok',`${nSec} circuit${nSec>1?'s':''} sur ${all.length} : section du câble compatible avec le calibre du disjoncteur (1,5 mm² ≤ 16 A · 2,5 mm² ≤ 20 A · 4 mm² ≤ 25 A · 6 mm² ≤ 32 A · 10 mm² ≤ 50 A).`);
+ if(!ind&&all.length){const low=all.filter(({c})=>+pdcOf(c)<4.5);add('pdc',low.length?'warn':'ok',low.length?`${low.length} disjoncteur(s) sous 4,5 kA.`:`Disjoncteurs ${[...new Set(all.map(({c})=>fPdc(pdcOf(c))))].join(' / ')} : supérieur aux 3 kA exigés en aval d’un AGCP en logement (4,5 kA ou plus conseillés).`);
+  if(tri())add('pdc','info','Triphasé : vérifier que le pouvoir de coupure tient compte de l’Icc du branchement (6 kA souvent retenu).')}
+ P.groupes.forEach(g=>{if(g.circuits.length>8)add('amo','err',`${g._r} : ${g.circuits.length} circuits — 8 circuits maximum par interrupteur différentiel 30 mA.`);
+  if(g.sens!==30)add('amo','warn',`${g._r} : ${g.sens} mA — en logement, tous les circuits terminaux doivent être protégés par un DDR 30 mA.`);
+  const heavy=g.circuits.filter(c=>['chauffage','plaque','irve','pac'].includes(c.kind)).length;if(g.cal<63&&heavy>=2)add('int','warn',`${g._r} ${g.cal} A : porte ${heavy} circuits de forte puissance (chauffage, plaque, borne…) — vérifier si un calibre 63 A est nécessaire.`);
+  if(!g.circuits.length)add('reg','warn',`${g._r} : différentiel sans circuit.`)});
+ const n30=P.groupes.filter(g=>g.sens===30).length;if(!ind)add('amo',n30>=2?'ok':'err',n30>=2?`${n30} interrupteurs différentiels 30 mA (2 minimum en logement).`:'Moins de 2 interrupteurs différentiels 30 mA : 2 minimum en logement.');
+ const spread=k=>{const L=all.filter(x=>x.c.kind===k||(k==='prises'&&x.c.kind==='prises16'));if(L.length>=2&&new Set(L.map(x=>x.g)).size<2)add('amo','warn',`Tous les circuits ${k==='prises'?'de prises':'d’éclairage'} sont sur le même différentiel — les répartir sur au moins 2 ID pour garder du courant en cas de défaut.`)};spread('eclairage');spread('prises');
+ add('amo','ok',`Sélectivité différentielle : AGCP 500 mA (type S) en amont des différentiels 30 mA.`);
+ if(!ind&&P.groupes.length)add('amo','info',`Calibre des interrupteurs différentiels (40 A ou 63 A) : à choisir selon la surface du logement et le type de chauffage (tableau de la NF C 15-100).`);
+ const L=layoutRows(),pct=Math.round(L.free/L.total*100);if(L.over)add('reg','err',`Coffret trop petit : il manque ${L.over} rangée(s).`);else add('reg',L.free/L.total>=L.thr?'ok':'err',`Réserve : ${L.free} module(s) libres sur ${L.total} (${pct} %) — ${L.thr*100} % minimum${P.locatif?' en logement locatif':''}.`);
+ if(P.stock.length)add('reg','err',`${P.stock.length} appareil(s) encore dans le bac, non placés dans le coffret.`);
+ if(tri()){const n={L1:0,L2:0,L3:0};all.forEach(({c})=>{if(c.poles!=='3P+N')n[c.ph]++});const d=Math.max(...Object.values(n))-Math.min(...Object.values(n));add('reg',d>2?'warn':'ok',`Répartition sur les phases : L1 ${n.L1} · L2 ${n.L2} · L3 ${n.L3} circuits${d>2?' — à équilibrer':''}.`)}
+ const ded=DEDIE.filter(k=>all.some(x=>x.c.kind===k));if(!ind&&all.length)add('reg','info',ded.length?`Circuits spécialisés présents : ${ded.map(k=>KINDS[k][0].toLowerCase()).join(', ')}. Vérifier qu’aucun autre appareil ne partage ces circuits.`:'Aucun circuit spécialisé : en logement, plaque, four, lave-linge, lave-vaisselle et chauffe-eau électrique ont chacun leur circuit.');
+ if(!P.parafoudre)add('reg','info','Pas de parafoudre : obligatoire selon la zone (densité de foudroiement) et l’analyse du risque foudre — à vérifier.');
+ if(P.pc&&P.pose!=='gtl'&&!ind)add('reg','info','En logement neuf, le tableau et le panneau de contrôle se placent dans une GTL (largeur 600 mm minimum).');
+ const n={err:0,warn:0,ok:0,info:0};Object.values(C).flat().forEach(x=>n[x.l]++);return{C,rows,n}}
+const CTLC=[['sec','Sections des fils'],['int','Intensités et calibres'],['pdc','Pouvoir de coupure'],['amo','Amont / aval (différentiels, coordination, sélectivité)'],['reg','Règles d’installation']];
+const ICO={err:'✕',warn:'!',ok:'✓',info:'i'},VLAB={err:'Non conforme',warn:'À vérifier',ok:'Conforme'};
+function ctlSheet(){const K=ctlRun(),n=K.n;
+ const verdict=n.err?['#fdecea','#a12a1f',`Tableau non conforme : ${n.err} non-conformité${n.err>1?'s':''} à corriger.`]:n.warn?['#fff4e5','#9a5a12',`Pas de non-conformité, ${n.warn} point${n.warn>1?'s':''} à vérifier.`]:['#e3f4e6','#1d6b31','Tableau conforme aux contrôles effectués.'];
+ openSheet('Contrôle final du tableau',`<div class="ctl"><div class="verdict" style="background:${verdict[0]};color:${verdict[1]}">${esc(verdict[2])}</div>
+ <div class="sum"><span style="background:#fdecea;color:#a12a1f">${n.err} non conforme</span><span style="background:#fff4e5;color:#9a5a12">${n.warn} à vérifier</span><span style="background:#e3f4e6;color:#1d6b31">${n.ok} conforme</span><span style="background:var(--accbg);color:var(--acc)">${n.info} info</span></div>
+ ${CTLC.map(([k,t])=>K.C[k].length?`<h4>${esc(t)}</h4><ul>${K.C[k].slice().sort((a,b)=>['err','warn','ok','info'].indexOf(a.l)-['err','warn','ok','info'].indexOf(b.l)).map(x=>`<li class="${x.l}"><i aria-hidden="true">${ICO[x.l]}</i><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'').join('')}
+ <h4>Circuit par circuit</h4><div class="scroll"><table class="stack"><thead><tr><th>Repère</th><th>Désignation</th><th>Protection</th><th>Section</th><th>PdC</th><th>Différentiel</th><th>Verdict</th></tr></thead><tbody>${K.rows.map(r=>`<tr><td>${esc(r.r)}</td><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td>${esc(r.s)}</td><td>${esc(r.k)}</td><td>${esc(r.g)}</td><td class="v" style="color:${r.v==='err'?'#c0392b':r.v==='warn'?'#b5651d':'#1d7a3a'}">${VLAB[r.v]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="msg">Contrôle indicatif fondé sur les règles usuelles de la NF C 15-100 ; il ne remplace ni la note de calcul ni la vérification par un professionnel ou le Consuel.</p>
+ <div class="acts"><button id="kPdf">PDF du contrôle</button><button class="pri" id="kOk">Fermer</button></div><div class="msg" id="kMsg"></div></div>`,sh=>{
+  $('#bk .sheet').style.width='min(860px,100%)';sh.querySelector('#kOk').onclick=closeSheet;
+  sh.querySelector('#kPdf').onclick=async()=>{const m=sh.querySelector('#kMsg');m.textContent='Préparation du PDF…';try{save(base0()+'-controle.pdf',await makePDF(['ctl']),m)}catch(e){m.textContent='Impossible de créer le PDF (connexion nécessaire la première fois).'}}})}
+function drawCtl(){const K=ctlRun(),n=K.n,W=1000;let y=50,b=Tx(30,y,'CONTRÔLE FINAL DU TABLEAU','class="ti"');y+=20;
+ b+=Tx(30,y,`${n.err} non conforme · ${n.warn} à vérifier · ${n.ok} conforme · ${n.info} info — contrôle indicatif selon les règles usuelles de la NF C 15-100`,'style="font-size:11px;fill:#444"');y+=10;
+ const col={err:'#c0392b',warn:'#d9822b',ok:'#1d7a3a',info:'#1546c9'};
+ CTLC.forEach(([k,t])=>{if(!K.C[k].length)return;y+=26;b+=Tx(30,y,t.toUpperCase(),'style="font-size:12.5px;font-weight:700"')+Ln(30,y+5,W-30,y+5,'stroke-width=".8"');y+=6;
+  K.C[k].forEach(x=>{const ln=wrapTxt(x.t,150,3);y+=16;b+=`<circle cx="40" cy="${y-4}" r="6" fill="${col[x.l]}" stroke="none"/><text x="40" y="${y-1}" text-anchor="middle" style="font-size:8px;font-weight:700;fill:#fff">${ICO[x.l]}</text>`+ln.map((l,i)=>Tx(54,y+i*13,l,'style="font-size:11px"')).join('');y+=(ln.length-1)*13})});
+ y+=30;b+=Tx(30,y,'CIRCUIT PAR CIRCUIT','style="font-size:12.5px;font-weight:700"');const cx=[30,80,330,440,530,610,820],hd=['Repère','Désignation','Protection','Section','PdC','Différentiel','Verdict'];y+=18;
+ b+=hd.map((h,i)=>Tx(cx[i],y,h,'class="sm" style="font-size:10px"')).join('')+Ln(30,y+5,W-30,y+5,'stroke-width=".8"');
+ K.rows.forEach(r=>{y+=18;b+=[r.r,trunc(r.n,32),r.p,r.s,r.k,r.g].map((v,i)=>Tx(cx[i],y,v,'style="font-size:11px"')).join('')+Tx(cx[6],y,VLAB[r.v],`style="font-size:11px;font-weight:700;fill:${col[r.v]}"`)+Ln(30,y+5,W-30,y+5,'stroke="#ddd" stroke-width=".6"')});
+ const H=Math.max(y+130,1300);return sheet(W,H,b+cartouche(W,H,'Contrôle'))}
+
 /* ---------- mode contrôle anti-fraude (lien ?af=1) : même protocole que les jeux et QCM de l’Atelier ---------- */
 const AF_ON=/[?&]af=1\b/.test(location.search)||location.hash==='#antifraude';
 const AFK='schemas-af-v1',AF_APP='Schémas de tableau (contrôle)',AF_TP='eidf-applis-5c8e21a7f04d',AF_NT='https://eidf-suivi.netlify.app/r/';
@@ -794,16 +865,17 @@ function afLockUI(){if(!AF||!AF.lock)return;afOverlay(`<h2>Appli bloquée</h2><p
   const deb=()=>{if(o.querySelector('#afK').value.trim()===afCode(AF.sid,AF.lock.lk)){AF.lock=null;afSave();afPost('deblocage');afClose();afVeille()}else o.querySelector('#afM').textContent='Code incorrect.'};
   o.querySelector('#afD').onclick=deb;o.querySelector('#afK').addEventListener('keydown',e=>{if(e.key==='Enter')deb()});
   o.querySelector('#afQ').onclick=e=>{afPost('demande',{lk:AF.lock.lk});afAlerte('demande le code de déblocage');e.target.disabled=true;o.querySelector('#afM').textContent='Demande envoyée à votre formateur.'}})}
-function afRendre(){reps();const nC=P.groupes.reduce((a,g)=>a+g.circuits.length,0),nA=alerts().length;
+function afRendre(){reps();const nC=P.groupes.reduce((a,g)=>a+g.circuits.length,0),CK=ctlRun(),nA=CK.n.err+CK.n.warn;
  afOverlay(`<h2>Rendre votre travail ?</h2><p>${nC} circuit${nC>1?'s':''} · ${P.groupes.length} différentiel${P.groupes.length>1?'s':''} · ${P.stock.length?P.stock.length+' appareil(s) encore dans le bac · ':''}${nA} point${nA>1?'s':''} à vérifier.</p><p>Après l’envoi, votre formateur reçoit le résultat. Vous pourrez encore exporter le PDF.</p>
  <div class="bt"><button class="pri" id="afOk">Oui, rendre</button><button id="afNo">Continuer le travail</button></div><p id="afM" role="status"></p>`,o=>{
   o.querySelector('#afNo').onclick=afClose;
-  o.querySelector('#afOk').onclick=async e=>{e.target.disabled=true;o.querySelector('#afM').textContent='Envoi…';const ok=await afPost('score',{score:nA?nA+' point(s) à vérifier':'aucun point à vérifier',total:nC+' circuits',res:'travail rendu en '+Math.round((Date.now()-AF.start)/60000)+' min'+(AF.out?' · '+AF.out+' sortie(s)':'')});
+  o.querySelector('#afOk').onclick=async e=>{e.target.disabled=true;o.querySelector('#afM').textContent='Envoi…';const ok=await afPost('score',{score:CK.n.err?CK.n.err+' non-conformité(s), '+CK.n.warn+' à vérifier':CK.n.warn?CK.n.warn+' point(s) à vérifier':'contrôle conforme',total:nC+' circuits',res:'travail rendu en '+Math.round((Date.now()-AF.start)/60000)+' min'+(AF.out?' · '+AF.out+' sortie(s)':'')});
    AF.done=true;afSave();try{afWl?.release()}catch(_){}afBanner();afClose();toast(ok?'Travail rendu à votre formateur.':'Travail enregistré ; l’envoi au formateur a échoué (pas de réseau).');$('#bExp').click()}})}
 if(AF_ON){document.addEventListener('visibilitychange',()=>{if(document.hidden)afBlock('sortie de l’appli');else if(AF&&!AF.done&&!AF.lock)afVeille()});addEventListener('pagehide',()=>afBlock('sortie de la page'))}
 function afBoot(){if(!AF_ON)return;if(!AF||!AF.sid){afLogin();return}if(!AF.done&&AF.pid&&projects[AF.pid]&&P.id!==AF.pid){P=norm(structuredClone(projects[AF.pid]));isSample=false}afBanner();if(AF.done)return;if(AF.lock)afLockUI();else afBlock('rechargement de la page')}
 $('#steps').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const n=b.dataset.st;
- if(n==='1')catSheet();else if(n==='2'){view='fac';syncTabs();renderBoard();renderBac()}else if(n==='3'){view='uni';syncTabs();renderBoard();renderBac()}else $('#bExp').click()};
+ if(n==='1')catSheet();else if(n==='2'){view='fac';syncTabs();renderBoard();renderBac()}else if(n==='3'){view='uni';syncTabs();renderBoard();renderBac()}else if(n==='5')ctlSheet();else $('#bExp').click()};
+$('#bChk').onclick=ctlSheet;
 render();afBoot();if(AF_ON&&AF&&AF.sid)render();
 
 /* ---------- compte et téléchargement (si disponibles) ---------- */
