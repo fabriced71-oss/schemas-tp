@@ -99,6 +99,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <button id="zOut" aria-label="Dézoomer">−</button>
     <button id="zFit">Ajuster</button>
     <button id="zIn" aria-label="Zoomer">+</button>
+    <button id="zRow" style="padding:0 12px">＋ Rangée libre</button>
     <span id="fmz"></span><span class="st" id="status">Exemple — non enregistré</span>
   </div>
   <div class="pal" id="pal" aria-label="Appareillage à glisser dans le coffret">
@@ -225,9 +226,12 @@ function facItems(){const it=[];let t=0;if(P.parafoudre)it.push({grp:-1,t:'pf',m
  P.groupes.forEach((g,gi)=>{it.push({grp:gi,t:'id',g,m:modG(),rep:g._r,top:g.cal+' A',sub:g.sens+' mA '+g.classe,des:'Diff. '+g.sens+' mA type '+g.classe,bf:t,af:t+1});t++;
   g.circuits.forEach(ci=>{it.push({grp:gi,t:'q',c:ci,g,m:modC(ci),rep:ci._r,top:ci.courbe+ci.cal,des:ci.nom,bf:t,af:t+1});if(ci.aux)it.push({grp:gi,t:ci.aux,c:ci,m:1,rep:ci._a,top:ci.aux.toUpperCase(),des:ci.nom,bf:t+1,af:t+1});t++})});it.forEach((x,i)=>x.ix=i);return it}
 function layoutRows(){const R=+P.rangee,it=facItems(),rows=[[]];let free=R;const gsz={};it.forEach(x=>gsz[x.grp]=(gsz[x.grp]||0)+x.m);let last=null;
- it.forEach(x=>{if(x.grp!==last&&gsz[x.grp]<=R&&gsz[x.grp]>free&&rows.at(-1).length){rows.push([]);free=R}last=x.grp;if(x.m>free){rows.push([]);free=R}rows.at(-1).push(x);free-=x.m});
- const used=it.reduce((a,x)=>a+x.m,0),thr=P.locatif?0.2:0.3,need=used?rows.length:0,sug=Math.max(1,Math.ceil(used/(R*(1-thr))));
- const fixed=P.nbRangees&&P.nbRangees!=='auto',nb=fixed?+P.nbRangees:Math.max(need,sug,1);if(!used)rows.length=0;while(rows.length<nb)rows.push([]);
+ let nBl=0;const cur=()=>rows.at(-1),fresh=()=>{if(cur().length||cur().blank){rows.push([]);free=R}};
+ it.forEach(x=>{if(x.grp!==last&&x.grp>=0){const g=P.groupes[x.grp],k0=Math.max(0,+(g.blankBefore||0));if(g.nr||k0)fresh();for(let k=0;k<k0;k++){fresh();cur().blank={g:x.grp,id:g.id};nBl++}if(k0)fresh()}
+  if(x.grp!==last&&gsz[x.grp]<=R&&gsz[x.grp]>free&&cur().length){rows.push([]);free=R}last=x.grp;if(x.m>free){rows.push([]);free=R}cur().push(x);free-=x.m});
+ for(let k=0;k<Math.max(0,+(P.rowsFree||0));k++){fresh();cur().blank={end:true};nBl++}
+ const used=it.reduce((a,x)=>a+x.m,0),thr=P.locatif?0.2:0.3,need=(used||nBl)?rows.length:0,sug=Math.max(1,Math.ceil(used/(R*(1-thr))));
+ const fixed=P.nbRangees&&P.nbRangees!=='auto',nb=fixed?+P.nbRangees:Math.max(need,sug,1);if(!used&&!nBl)rows.length=0;while(rows.length<nb)rows.push([]);
  const total=nb*R;return{rows,used,total,R,nb,fixed,thr,sug,over:Math.max(0,need-nb),free:Math.max(0,total-used)}}
 function freeInfo(){const L=layoutRows(),pct=Math.round(L.free/L.total*100),ok=!L.over&&L.free/L.total>=L.thr;return{L,pct,ok}}
 function freeBadge(){const{L,pct,ok}=freeInfo();return `<span class="fm ${ok?'good':'bad'}" title="Réserve minimale : ${L.thr*100} %${P.locatif?' (logement locatif)':''}"><svg viewBox="0 0 22 26" width="18" height="22" aria-hidden="true"><rect x="1" y="1" width="20" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="8" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg><b>${L.over?0:L.free}</b> module${L.free>1?'s':''} disponible${L.free>1?'s':''} sur ${L.total} · ${L.over?'coffret trop petit':pct+' %'} <small>(mini ${L.thr*100} %)</small></span>`}
@@ -414,7 +418,7 @@ function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,
    +ln.map((l,k)=>`<text x="${X+w/2}" y="${Y+26+k*11}" text-anchor="middle" style="font-size:9.5px;font-weight:600">${esc(l)}</text>`).join('')+`<text x="${X+w/2}" y="${Y+h-6}" text-anchor="middle" class="sm">${o.l}×${o.h} mm</text>`})}
  if(L.over)b+=`<rect x="${ex}" y="${top+L.nb*rh-20+plOff}" width="${ew}" height="${L.over*rh+10}" rx="14" fill="#fdecea" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.4"/>`;
  FG={items:[],rows:[],tokN:P.groupes.reduce((a,g)=>a+1+g.circuits.length,0),px:ox,mh};
- L.rows.forEach((row,ri)=>{const y=top+ri*rh+(ri>=L.nb?30+plOff:0),fr={y,y0:y-lab-22,y1:y-lab-22+rh,items:[]},hy=y-lab-6,out=ri>=L.nb;FG.rows.push(fr);
+ L.rows.forEach((row,ri)=>{const y=top+ri*rh+(ri>=L.nb?30+plOff:0),fr={y,y0:y-lab-22,y1:y-lab-22+rh,items:[],blank:row.blank||null},hy=y-lab-6,out=ri>=L.nb;FG.rows.push(fr);
   b+=`<rect x="${ox-5}" y="${hy}" width="${L.R*mw+10}" height="${lab}" rx="3" fill="#fff" stroke="${out?'#c0392b':'#c4c9cf'}" stroke-width=".9"/><rect x="${ox-3}" y="${hy+2}" width="${L.R*mw+6}" height="5" rx="2" fill="#fff" opacity=".5" stroke="none"/>`
    +`<rect x="${ox-5}" y="${y-4}" width="${L.R*mw+10}" height="${mh+8}" rx="3" fill="url(#gSlot)" stroke="none"/>`
    +`<text transform="translate(${ex+16} ${y+mh/2}) rotate(-90)" text-anchor="middle" style="font-size:9px;fill:${out?'#c0392b':'#8a9099'};font-weight:600">${out?'HORS COFFRET':'R'+(ri+1)}</text>`;
@@ -424,6 +428,8 @@ function drawFac(){reps();const L=layoutRows(),mw=38,mh=112,lab=32,rh=lab+mh+52,
    b+=`<g class="dev" data-i="${it.ix}"><rect x="${x}" y="${hy}" width="${w}" height="${lab}" fill="transparent" stroke="none"/>`+(x>ox?`<path d="M${x} ${hy+3} v${lab-6}" stroke="#d6d9de" stroke-width=".7"/>`:'')
     +`<text x="${x+w/2}" y="${hy+10}" text-anchor="middle" style="font-size:7.5px;font-weight:700;fill:#1546c9">${esc(it.rep)}</text>`+ln.map((l,k)=>`<text x="${x+w/2}" y="${hy+19+k*8}" text-anchor="middle" style="font-size:6.4px">${esc(l)}</text>`).join('')
     +devFace(it,x,y,w,mh)+(!EXP&&SEL&&((SEL.t==='c'&&it.t==='q'&&it.c&&it.c.id===SEL.id)||(SEL.t==='g'&&it.t==='id'&&it.g&&it.g.id===SEL.id))?`<rect x="${x-1.5}" y="${hy-3}" width="${w+3}" height="${y+mh-hy+6}" rx="4" fill="rgba(21,70,201,.08)" stroke="#1546c9" stroke-width="3"/>`:'')+'</g>';x+=w;used+=it.m});
+  if(row.blank){const hy2=y-lab-6;b+=`<text x="${ox+L.R*mw/2}" y="${hy2+19}" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:#1d6b31">RANGÉE LIBRE — réserve</text>`;
+   if(!EXP)b+=`<g class="rowx" data-bl="${row.blank.end?'end':'g:'+row.blank.id}" style="cursor:pointer"><rect x="${ox+L.R*mw-78}" y="${hy2+6}" width="74" height="20" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width=".8"/><text x="${ox+L.R*mw-41}" y="${hy2+19.5}" text-anchor="middle" style="font-size:9px;font-weight:700;fill:#a12a1f">✕ Retirer</text></g>`}
   for(let k=used;k<L.R;k++){const X=ox+k*mw;b+=`<rect x="${X+.6}" y="${y}" width="${mw-1.2}" height="${mh}" rx="2" fill="url(#gBlank)" stroke="#bfc4ca" stroke-width=".7"/><path d="M${X+mw/2-5} ${y+mh/2} h10" stroke="#c9cdd2" stroke-width="1.2"/>`}});
  const pct=Math.round(L.free/L.total*100),ty=top+L.nb*rh+(L.over?L.over*rh+40:0)+20;
  b+=Tx(24,H-62,ENV(L).toUpperCase(),'class="ti"')+Tx(24,H-44,L.over?`${L.used} modules à loger pour ${L.total} : coffret trop petit`:`${L.used} modules occupés · ${L.free} disponibles (${pct} %, minimum ${L.thr*100} %${P.locatif?' en locatif':''}) · ${P.pc&&P.agcpOn!==false?'AGCP sur le panneau de contrôle':'AGCP en GTL'}`);
@@ -456,7 +462,7 @@ function curSVG(){return view==='uni'?drawUni():view==='mul'?drawMul():drawFac()
 function applyScale(){const s=$('#stage svg');if(!s)return;s.setAttribute('width',Math.round(s.dataset.w*scale));s.setAttribute('height',Math.round(s.dataset.h*scale))}
 function fit(){const s=$('#stage svg');if(!s)return;scale=Math.max(.25,Math.min(2,($('#stage').clientWidth-24)/s.dataset.w));applyScale()}
 let lastView='';
-function renderBoard(){const m=view==='mat';$('#pal').hidden=view!=='fac';$('#stage').hidden=m;$('#mat').hidden=!m;$('#zbar').querySelectorAll('button').forEach(b=>b.hidden=m);
+function renderBoard(){const m=view==='mat';if($('#zRow'))setTimeout(()=>{$('#zRow').hidden=view!=='fac'});$('#pal').hidden=view!=='fac';$('#stage').hidden=m;$('#mat').hidden=!m;$('#zbar').querySelectorAll('button').forEach(b=>b.hidden=m);
  if(m){$('#mat').innerHTML=matHTML();$('#cpMat').onclick=()=>{const t=[...$('#mat').querySelectorAll('table')[0].rows].slice(1).map(r=>r.cells[1].textContent+' × '+r.cells[0].textContent).join('\n');navigator.clipboard.writeText(t).then(()=>$('#cpMat').textContent='Copié ✓',()=>$('#cpMat').textContent='Copie refusée')};return}
  $('#stage').innerHTML=curSVG();if(lastView!==view){lastView=view;fit()}else applyScale()}
 function renderEd(){if(PANEL&&SEL){const ok=SEL.t==='c'?P.groupes.some(g=>g.circuits.some(c=>c.id===SEL.id)):P.groupes.some(g=>g.id===SEL.id);if(ok&&isDesk())return;commitPanel();PANEL=null;SEL=null;base=null}
@@ -527,7 +533,9 @@ function grpSheet(gi){const g=P.groupes[gi];reps();SEL={t:'g',id:g.id};
  show(g._r+' — interrupteur différentiel',`<div class="f">
  <label>Calibre<select data-k="cal" data-n="1">${opt([25,40,63,80],g.cal,v=>v+' A')}</select></label>
  <label>Sensibilité<select data-k="sens" data-n="1">${opt([30,300],g.sens,v=>v+' mA')}</select></label>
- <label class="w">Type<select data-k="classe">${opt(['AC','A','F','Hpi'],g.classe,v=>'Type '+v)}</select></label></div>
+ <label class="w">Type<select data-k="classe">${opt(['AC','A','F','Hpi'],g.classe,v=>'Type '+v)}</select></label>
+ <label class="chk w"><input type="checkbox" data-k="nr"${g.nr?' checked':''}> Commencer ce différentiel sur une nouvelle rangée</label>
+ <label class="w">Rangées libres avant ce différentiel<select data-k="blankBefore" data-n="1">${opt([0,1,2],g.blankBefore||0,v=>v?v+' rangée'+(v>1?'s':'')+' libre'+(v>1?'s':''):'Aucune')}</select></label></div>
  <p class="msg">Type A conseillé pour plaque de cuisson, lave-linge et borne de recharge.</p>
  <div class="acts"><button id="gU">↑ Monter</button><button id="gD">↓ Descendre</button><button class="del" id="gX">Supprimer</button><button class="pri" id="gOk">Terminé</button></div><div id="gC"></div>`,s=>{
   bind(s,g);const re=i=>{changed();const b0=base;grpSheet(i);base=b0};
@@ -607,9 +615,10 @@ function renderCat(){const c=$('#cat');if(!c)return;const it=(attrs,t,lab,sub)=>
  <label class="ck"><input type="checkbox" id="catPc"${P.pc?' checked':''}> Panneau de contrôle</label>
  <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catLky"${P.linky!==false?' checked':''}> Compteur Linky</label>
  <label class="ck"${P.pc?'':' hidden'}><input type="checkbox" id="catAg"${P.agcpOn!==false?' checked':''}> AGCP (disjoncteur de branchement)</label>
+ <button class="ci" id="catRow" style="margin-top:6px">${chipSvg('q')}<span><b>Ajouter une rangée libre</b><small>Réserve vide en bas du coffret</small></span></button>
  <h4>Protection</h4><button class="ci" id="catPf">${chipSvg('id')}<span><b>${P.parafoudre?'Retirer':'Ajouter'} le parafoudre</b><small>Type 2</small></span></button>`;
  c.querySelector('#catPdc').onchange=e=>{snap();P.pdc=e.target.value;changed()};
- c.querySelector('#catPose').onchange=e=>{snap();P.pose=e.target.value;lastView='';changed()};
+ c.querySelector('#catRow').onclick=addFreeRow;c.querySelector('#catPose').onchange=e=>{snap();P.pose=e.target.value;lastView='';changed()};
  [['#catPc','pc'],['#catLky','linky'],['#catAg','agcpOn']].forEach(([id,k])=>c.querySelector(id).onchange=e=>{snap();P[k]=e.target.checked;lastView='';changed()});c.querySelector('#catPf').onclick=()=>{snap();P.parafoudre=!P.parafoudre;changed()}}
 function renderBac(){const b=$('#bac');if(!b)return;const n=P.stock.length;b.hidden=view!=='fac'||!n;if(!n){b.innerHTML='';return}
  b.innerHTML=`<div class="bh"><b>Bac : ${n} appareil${n>1?'s':''} à placer</b><button class="lnk" id="bAll">Tout placer automatiquement</button><button class="lnk" id="bClr">Vider le bac</button></div><div class="bl">${P.stock.map(o=>`<button class="chip" data-stock="${esc(o.sid)}">${chipSvg(o.t)}${esc(stockLab(o))}</button>`).join('')}</div>`;
@@ -701,6 +710,13 @@ function dragMove(x,y){const g=$('#ghost');g.style.left=x+'px';g.style.top=y+'px
  const r=st.getBoundingClientRect();if(y<r.top+40)st.scrollTop-=14;else if(y>r.bottom-40)st.scrollTop+=14;if(x<r.left+40)st.scrollLeft-=14;else if(x>r.right-40)st.scrollLeft+=14}
 function dragEnd(){const d=DR;DR=null;$('#ghost').hidden=true;if(!d)return;const t=d.t;if(!t){toast('Déposez l’appareil dans le coffret.');renderBoard();return}doDrop(d.src,t)}
 function doDrop(src,t){const before=clean(P),q=seqOf();let open=null;const T=src.kind!=='item'?src.t:src.it.t;
+ if(t.row&&t.row.blank){if(T!=='id'){toast('Dans une rangée libre, déposez d’abord un interrupteur différentiel.');renderBoard();return}
+  const bl=t.row.blank,owner=bl.end?null:P.groupes.find(g=>g.id===bl.id);let ng;
+  if(src.kind==='item'&&src.it.g===owner){owner.blankBefore=Math.max(0,(owner.blankBefore||0)-1);owner.nr=true}
+  else{if(src.kind==='item'){ng=src.it.g;const a=q.findIndex(k=>k.g===ng);let n=1;while(a+n<q.length&&q[a+n].t!=='id')n++;const blk=q.splice(a,n);const b=owner?q.findIndex(k=>k.g===owner):q.length;q.splice(b,0,...blk)}
+   else{if(src.kind==='stock'){const o=P.stock.find(x=>x.sid===src.sid);if(!o){renderBoard();return}ng=o.g;P.stock=P.stock.filter(x=>x!==o)}else ng=src.cfg?cfgGrp(src.cfg):grp();const b=owner?q.findIndex(k=>k.g===owner):q.length;q.splice(b,0,{t:'id',g:ng})}
+   fromSeq(q);ng.nr=true;if(owner){owner.blankBefore=Math.max(0,(owner.blankBefore||0)-1);owner.nr=true}else P.rowsFree=Math.max(0,(P.rowsFree||0)-1)}
+  hist.push(before);if(hist.length>60)hist.shift();$('#bUndo').disabled=false;changed();toast('Différentiel placé dans la rangée libre.');return}
  if(src.kind==='stock'){const o=P.stock.find(x=>x.sid===src.sid);if(!o){renderBoard();return}if(o.t==='id')q.splice(t.bf,0,{t:'id',g:o.g});else{let b=t.bf;if(b===0&&q[0]&&q[0].t==='id')b=1;q.splice(b,0,{t:'q',c:o.c})}fromSeq(q);P.stock=P.stock.filter(x=>x!==o);hist.push(before);if(hist.length>60)hist.shift();$('#bUndo').disabled=false;changed();return}
  if(isAux(src)){if(!t.c){toast('Déposez le '+NEWLAB[T].toLowerCase()+' sur un disjoncteur.');renderBoard();return}if(src.kind==='item'&&src.it.c!==t.c)src.it.c.aux='';t.c.aux=T}
  else if(src.kind==='item'&&T==='q'){const a=q.findIndex(k=>k.c===src.it.c);let b=t.bf;const [tok]=q.splice(a,1);if(b>a)b--;if(b===0&&q[0]&&q[0].t==='id')b=1;q.splice(b,0,tok);fromSeq(q)}
@@ -710,6 +726,9 @@ function doDrop(src,t){const before=clean(P),q=seqOf();let open=null;const T=src
  else{renderBoard();return}
  if(clean(P)===before){renderBoard();return}hist.push(before);if(hist.length>60)hist.shift();$('#bUndo').disabled=false;changed();
  if(open){const gi=P.groupes.findIndex(g=>g.circuits.includes(open));kindSheet(gi,P.groupes[gi].circuits.indexOf(open))}}
+const maxRows=()=>P.coffret==='ind'?10:4;
+function addFreeRow(){snap();P.rowsFree=(P.rowsFree||0)+1;if(P.nbRangees&&P.nbRangees!=='auto'&&+P.nbRangees<maxRows())P.nbRangees=String(+P.nbRangees+1);view='fac';syncTabs();changed();toast('Rangée libre ajoutée en bas du coffret.')}
+function removeBlank(k){snap();if(k==='end')P.rowsFree=Math.max(0,(P.rowsFree||0)-1);else{const g=P.groupes.find(x=>x.id===k.slice(2));if(g)g.blankBefore=Math.max(0,(g.blankBefore||0)-1)}if(P.nbRangees&&P.nbRangees!=='auto'&&+P.nbRangees>1)P.nbRangees=String(+P.nbRangees-1);changed()}
 function quickAdd(t){if(t==='id'){snap();P.groupes.push(grp());changed();toast('Interrupteur différentiel ajouté en fin de coffret.')}else if(t==='q'){if(!P.groupes.length){snap();P.groupes.push(grp());changed()}kindSheet(P.groupes.length-1)}else toast('Glissez le '+NEWLAB[t].toLowerCase()+' sur un disjoncteur du coffret.')}
 const labOf=it=>it.rep+(it.top&&it.t!=='pf'?' · '+it.top:'');
 const pal=$('#pal');
@@ -732,11 +751,12 @@ st.addEventListener('touchstart',e=>{clearTimeout(lpT);pend=null;if(view!=='fac'
 st.addEventListener('touchmove',e=>{const p=e.touches[0];if(DR){e.preventDefault();dragMove(p.clientX,p.clientY)}else if(pend&&Math.hypot(p.clientX-pend.x,p.clientY-pend.y)>10){clearTimeout(lpT);pend=null}},{passive:false});
 st.addEventListener('touchend',e=>{clearTimeout(lpT);if(DR){e.preventDefault();dragEnd()}else if(pend&&pend.src.kind==='item'){e.preventDefault();selectItem(pend.src.it)}pend=null});
 st.addEventListener('touchcancel',()=>{clearTimeout(lpT);pend=null;if(DR){DR=null;$('#ghost').hidden=true;renderBoard()}});
+st.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.rowx');if(r&&view==='fac')removeBlank(r.dataset.bl)});
 st.addEventListener('contextmenu',e=>{if(view==='fac'&&e.target.closest&&e.target.closest('g.dev'))e.preventDefault()});
 
 /* ---------- onglets, zoom, pincement ---------- */
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderBoard();renderBac()};
-$('#zIn').onclick=()=>{scale=Math.min(4,scale*1.25);applyScale()};$('#zOut').onclick=()=>{scale=Math.max(.2,scale/1.25);applyScale()};$('#zFit').onclick=fit;
+$('#zRow').onclick=addFreeRow;$('#zIn').onclick=()=>{scale=Math.min(4,scale*1.25);applyScale()};$('#zOut').onclick=()=>{scale=Math.max(.2,scale/1.25);applyScale()};$('#zFit').onclick=fit;
 let pd=0,ps0=1;
 st.addEventListener('touchstart',e=>{if(e.touches.length===2){pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);ps0=scale}},{passive:true});
 st.addEventListener('touchmove',e=>{if(e.touches.length===2&&pd){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.2,Math.min(4,ps0*d/pd));applyScale()}},{passive:false});
