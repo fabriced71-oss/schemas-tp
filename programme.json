@@ -980,7 +980,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-30T12:45:01.000Z",
+ "updatedAt": "2027-01-02T19:30:15.421Z",
  "bundledAdded": [
   "eeb_s1j1",
   "c_epi_s1",
@@ -1191,6 +1191,22 @@
    "desc": "Jeu individuel en 3D sur téléphone ou ordinateur : équiper une maison en construction avant la visite de contrôle (prise de terre, séjour, cuisine, chambre, volumes de la salle de bains, tableau). Plans tirés au hasard, remarques expliquées. Classement des 10 meilleurs et remise à zéro dans « Suivi des élèves ». Le jeu se bloque si l’élève le quitte.",
    "url": "https://fabriced71-oss.github.io/schemas-tp/applis/maison-a-brancher/index.html",
    "vis": true
+  },
+  {
+   "id": "app_compte",
+   "titre": "« À ton compte » – AVEC anti-fraude (en classe)",
+   "type": "Autre",
+   "desc": "Jeu individuel en 3D sur téléphone ou ordinateur : l’élève crée son personnage et son entreprise avec 15 000 €, visite les clients, cherche la panne au multimètre, fait le devis (marge, TVA), tient les délais, mange à midi, répare et investit. Classement des 10 meilleures entreprises et remise à zéro dans « Suivi des élèves ». Le jeu se bloque si l’élève le quitte : code de déblocage dans « Suivi des élèves ».",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/a-ton-compte/index.html",
+   "vis": true
+  },
+  {
+   "id": "app_compte_libre",
+   "titre": "« À ton compte » – SANS anti-fraude (libre)",
+   "type": "Autre",
+   "desc": "Jeu individuel en 3D sur téléphone ou ordinateur : l’élève crée son personnage et son entreprise avec 15 000 €, visite les clients, cherche la panne au multimètre, fait le devis (marge, TVA), tient les délais, mange à midi, répare et investit. Classement des 10 meilleures entreprises et remise à zéro dans « Suivi des élèves ». L’élève peut quitter et reprendre quand il veut. Classement séparé.",
+   "url": "https://fabriced71-oss.github.io/schemas-tp/applis/a-ton-compte/index.html?libre=1",
+   "vis": false
   }
  ],
  "appsInstalled": [
@@ -1219,7 +1235,9 @@
   "app_qcmivmc",
   "app_nuit",
   "app_maisonneuve",
-  "app_schemas_tableau_af"
+  "app_schemas_tableau_af",
+  "app_compte",
+  "app_compte_libre"
  ],
  "appRes": {
   "app_habrevbs": {
